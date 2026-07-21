@@ -1,0 +1,2288 @@
+<title>Career Clarity — Chapter One: Understanding the Stuckness</title>
+
+<style>
+  :root {
+    --paper: #F5F2EA;
+    --paper-warm: #FAF7F0;
+    --ink: #1E1D1B;
+    --slate: #4B4A45;
+    --dust: #A9A59C;
+    --rule: #D8D2C4;
+    --teal-deep: #1B4340;
+    --teal-mid: #3A6862;
+    --teal-soft: #C9D8D4;
+    --sienna: #B45733;
+    --wheat: #E8C475;
+    --wheat-soft: #F3E4B6;
+
+    --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Palatino', 'Georgia', 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+    --measure: 40rem;
+    --gutter: 2.25rem;
+    --rail: 15rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14181A;
+      --paper-warm: #191E20;
+      --ink: #EDE7DA;
+      --slate: #B8B1A2;
+      --dust: #6E695E;
+      --rule: #2F3436;
+      --teal-deep: #7FCFC4;
+      --teal-mid: #A6DBD2;
+      --teal-soft: #244742;
+      --sienna: #E38358;
+      --wheat: #EED89A;
+      --wheat-soft: #3D3721;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181A;
+    --paper-warm: #191E20;
+    --ink: #EDE7DA;
+    --slate: #B8B1A2;
+    --dust: #6E695E;
+    --rule: #2F3436;
+    --teal-deep: #7FCFC4;
+    --teal-mid: #A6DBD2;
+    --teal-soft: #244742;
+    --sienna: #E38358;
+    --wheat: #EED89A;
+    --wheat-soft: #3D3721;
+  }
+  :root[data-theme="light"] {
+    --paper: #F5F2EA;
+    --paper-warm: #FAF7F0;
+    --ink: #1E1D1B;
+    --slate: #4B4A45;
+    --dust: #A9A59C;
+    --rule: #D8D2C4;
+    --teal-deep: #1B4340;
+    --teal-mid: #3A6862;
+    --teal-soft: #C9D8D4;
+    --sienna: #B45733;
+    --wheat: #E8C475;
+    --wheat-soft: #F3E4B6;
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  *:focus-visible {
+    outline: 2px solid var(--sienna);
+    outline-offset: 3px;
+  }
+
+  /* ============================================================
+     TOPBAR — sticky in-session navigation
+     ============================================================ */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.55rem 1rem;
+    background: color-mix(in oklab, var(--paper) 88%, transparent);
+    -webkit-backdrop-filter: saturate(1.2) blur(10px);
+    backdrop-filter: saturate(1.2) blur(10px);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+  }
+  .topbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .topbar-brand em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--slate);
+  }
+  .topbar-brand .sep {
+    color: var(--dust);
+    margin: 0 0.55rem;
+  }
+  .topbar-brand .loc {
+    color: var(--slate);
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.82rem;
+  }
+  .topbar-nav {
+    display: flex;
+    gap: 0.1rem;
+    justify-self: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar-nav::-webkit-scrollbar { display: none; }
+  .topbar-nav a {
+    color: var(--slate);
+    text-decoration: none;
+    padding: 0.45rem 0.7rem;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .topbar-nav a:hover {
+    background: var(--paper-warm);
+    color: var(--ink);
+  }
+  .topbar-nav a.active {
+    color: var(--sienna);
+    background: var(--wheat-soft);
+  }
+  .topbar-nav .k {
+    display: inline-block;
+    font-size: 0.6rem;
+    color: var(--dust);
+    margin-left: 0.35rem;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+  }
+  .topbar-tools {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .topbar-btn {
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--slate);
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.7rem;
+    border-radius: 2px;
+    transition: color 0.12s, border-color 0.12s, background 0.12s;
+  }
+  .topbar-btn:hover {
+    color: var(--ink);
+    border-color: var(--dust);
+  }
+  .topbar-btn.on {
+    color: var(--paper);
+    background: var(--sienna);
+    border-color: var(--sienna);
+  }
+  :root[data-theme="dark"] .topbar-btn.on { color: var(--paper); }
+  @media (max-width: 780px) {
+    .topbar { grid-template-columns: 1fr auto; }
+    .topbar-nav { display: none; }
+  }
+
+  /* ============================================================
+     UTILITY
+     ============================================================ */
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    font-weight: 600;
+  }
+  .rule {
+    height: 1px;
+    background: var(--rule);
+    border: 0;
+    margin: 0;
+  }
+  .tabnum { font-variant-numeric: tabular-nums; }
+
+  /* ============================================================
+     PAGE FRAME
+     ============================================================ */
+  .page {
+    max-width: 66rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem 5rem;
+  }
+
+  /* ============================================================
+     COVER
+     ============================================================ */
+  .cover {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0 3.5rem;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .cover-mark {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color: var(--slate);
+  }
+  .cover-mark .brand {
+    font-family: var(--sans);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    color: var(--ink);
+  }
+  .cover-mark .brand em {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--slate);
+  }
+  .cover-chapter {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.75rem;
+    align-items: end;
+  }
+  .cover-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(4rem, 12vw, 8rem);
+    line-height: 0.85;
+    color: var(--sienna);
+    letter-spacing: -0.02em;
+  }
+  .cover-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .cover-deck {
+    max-width: 42rem;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: var(--slate);
+    margin: 0;
+  }
+  .cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-top: 1rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    color: var(--slate);
+  }
+  .cover-meta strong {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    margin-bottom: 0.35rem;
+  }
+
+  /* ============================================================
+     QUICKFIND — in-session lookup
+     ============================================================ */
+  .quickfind {
+    margin: 2.5rem 0 0;
+    padding: 1.5rem 1.5rem 1.75rem;
+    background: var(--wheat-soft);
+    border-radius: 2px;
+    position: relative;
+  }
+  .quickfind-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+  }
+  .quickfind-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.35rem;
+    margin: 0.2rem 0 0;
+  }
+  .quickfind-help {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--slate);
+  }
+  .quickfind-help kbd {
+    font-family: var(--sans);
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.72rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .quickfind-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .chip {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  }
+  .chip:hover {
+    border-color: var(--sienna);
+    transform: translateY(-1px);
+  }
+  .chip:active { transform: translateY(0); }
+  .chip small {
+    font-family: var(--sans);
+    font-style: normal;
+    color: var(--slate);
+    margin-left: 0.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* highlight flash when jumping to a tool */
+  @keyframes toolflash {
+    0%   { background-color: transparent; }
+    25%  { background-color: color-mix(in oklab, var(--wheat) 55%, transparent); }
+    100% { background-color: transparent; }
+  }
+  .flash {
+    animation: toolflash 1.6s ease-out;
+    border-radius: 4px;
+  }
+
+  /* ============================================================
+     SECTION SCAFFOLDING
+     ============================================================ */
+  section {
+    padding: 3.75rem 0 0.5rem;
+    scroll-margin-top: 4.5rem; /* account for sticky topbar */
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 2.25rem;
+    max-width: var(--measure);
+  }
+  .section-num {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sienna);
+    font-weight: 700;
+  }
+  h2.section-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .section-lede {
+    margin: 0.5rem 0 0;
+    color: var(--slate);
+    font-size: 1.05rem;
+    max-width: var(--measure);
+  }
+
+  .prose { max-width: var(--measure); }
+  .prose p { margin: 0 0 1rem; }
+  .prose p + h3 { margin-top: 1.75rem; }
+  .prose h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.15rem;
+    letter-spacing: -0.005em;
+    margin: 2rem 0 0.6rem;
+  }
+  .prose h3::before {
+    content: '';
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    background: var(--teal-deep);
+    border-radius: 50%;
+    margin-right: 0.65rem;
+    transform: translateY(-0.15rem);
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, var(--rail));
+    gap: var(--gutter);
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .body { grid-template-columns: 1fr; }
+  }
+  .margin-note {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--slate);
+    padding: 0.9rem 1rem 1rem;
+    border-left: 2px solid var(--sienna);
+    background: var(--paper-warm);
+    position: sticky;
+    top: 4.5rem;
+  }
+  .margin-note .label {
+    display: block;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ============================================================
+     DIAGNOSTIC TABLE
+     ============================================================ */
+  .diag { display: grid; gap: 0.75rem; margin: 0; }
+  .diag-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.25rem;
+    padding: 1rem 1.15rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    align-items: baseline;
+    cursor: pointer;
+    transition: border-color 0.12s ease, transform 0.12s ease;
+  }
+  .diag-row:hover {
+    border-color: var(--sienna);
+  }
+  .diag-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .diag-quote::before { content: '“'; color: var(--sienna); }
+  .diag-quote::after { content: '”'; color: var(--sienna); }
+  .diag-tools {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--slate);
+    line-height: 1.5;
+  }
+  .diag-tools strong {
+    display: block;
+    color: var(--ink);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+  }
+  @media (max-width: 640px) {
+    .diag-row { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+
+  /* ============================================================
+     QUESTION DECK
+     ============================================================ */
+  .qs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0.75rem;
+    counter-reset: q;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .qs li {
+    counter-increment: q;
+    padding: 1.15rem 1.1rem 1.25rem;
+    border: 1px solid var(--rule);
+    background: var(--paper-warm);
+    border-radius: 2px;
+    position: relative;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .qs li::before {
+    content: counter(q, decimal-leading-zero);
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    color: var(--sienna);
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ============================================================
+     TOOL PAGE
+     ============================================================ */
+  .tool { padding: 4.5rem 0 1rem; scroll-margin-top: 4.5rem; }
+  .tool-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 2rem;
+  }
+  .tool-index {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 2.75rem;
+    line-height: 1;
+    color: var(--sienna);
+    letter-spacing: -0.02em;
+  }
+  .tool-kicker {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .tool-name {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .tool-actions {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .tool-btn {
+    background: transparent;
+    border: 1px solid var(--rule);
+    color: var(--slate);
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.6rem;
+    border-radius: 2px;
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .tool-btn:hover { color: var(--sienna); border-color: var(--sienna); }
+  @media print { .tool-actions { display: none; } }
+  @media (max-width: 640px) {
+    .tool-header { grid-template-columns: auto 1fr; }
+    .tool-actions { grid-column: 1 / -1; }
+  }
+
+  .tool-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1rem 1.5rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--teal-soft);
+    color: var(--ink);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+  }
+  .tool-meta dt {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .tool-meta dd { margin: 0; line-height: 1.4; }
+
+  .tool-visual {
+    margin: 2rem 0 2.25rem;
+    padding: 1.5rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow-x: auto;
+  }
+  .tool-visual-cap {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0.75rem 0 0;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  /* ============================================================
+     CURRENT REALITY BARS
+     ============================================================ */
+  .bars { display: grid; gap: 0.65rem; min-width: 32rem; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 11rem 1fr 3rem;
+    gap: 1rem;
+    align-items: center;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+  }
+  .bar-label { color: var(--ink); }
+  .bar-track {
+    position: relative;
+    height: 14px;
+    background: transparent;
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar-fill {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    bottom: 2px;
+    background: var(--teal-mid);
+    border-radius: 1px;
+  }
+  .bar-fill.low { background: var(--sienna); }
+  .bar-fill.mid { background: var(--wheat); }
+  .bar-score {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    color: var(--slate);
+    text-align: right;
+    font-size: 0.85rem;
+  }
+  .bar-score b { color: var(--ink); font-weight: 600; }
+  .bar-scale {
+    display: grid;
+    grid-template-columns: 11rem 1fr 3rem;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    color: var(--dust);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .bar-scale-track { display: flex; justify-content: space-between; }
+
+  /* ============================================================
+     ENERGY AUDIT
+     ============================================================ */
+  .energy {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    min-width: 32rem;
+  }
+  @media (max-width: 640px) {
+    .energy { grid-template-columns: 1fr; min-width: 0; }
+  }
+  .energy-col {
+    padding: 1.15rem 1rem 1.25rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--dust);
+    border-radius: 2px;
+  }
+  .energy-col.up   { border-top-color: var(--teal-mid); }
+  .energy-col.mid  { border-top-color: var(--wheat); }
+  .energy-col.down { border-top-color: var(--sienna); }
+  .energy-cat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+  }
+  .energy-cat-name {
+    font-family: var(--sans);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--ink);
+  }
+  .energy-cat-glyph {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--slate);
+  }
+  .energy-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .energy-list li {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    padding: 0.4rem 0.6rem;
+    background: var(--paper-warm);
+    border-radius: 2px;
+    border-left: 2px solid var(--rule);
+    color: var(--slate);
+  }
+  .energy-col.up   .energy-list li { border-left-color: var(--teal-mid); color: var(--ink); }
+  .energy-col.mid  .energy-list li { border-left-color: var(--wheat); }
+  .energy-col.down .energy-list li { border-left-color: var(--sienna); color: var(--ink); }
+
+  /* ============================================================
+     WHEEL OF CAREER — interactive
+     ============================================================ */
+  .wheel-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .wheel-wrap { grid-template-columns: 1fr; }
+  }
+  .wheel-frame {
+    display: grid;
+    justify-items: center;
+  }
+  .wheel-frame svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  .wheel-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+  }
+  .wheel-btn {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--slate);
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.7rem;
+    border-radius: 2px;
+  }
+  .wheel-btn:hover { color: var(--sienna); border-color: var(--sienna); }
+  .wheel-btn.primary {
+    background: var(--sienna);
+    color: var(--paper);
+    border-color: var(--sienna);
+  }
+  :root[data-theme="dark"] .wheel-btn.primary { color: var(--paper); }
+  .wheel-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-top: 0.6rem;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--slate);
+  }
+  .swatch {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+    border-radius: 2px;
+  }
+  .swatch.low  { background: var(--sienna); }
+  .swatch.mid  { background: var(--wheat); }
+  .swatch.high { background: var(--teal-mid); }
+
+  .wheel-readout {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.85rem 0.9rem 1rem;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+  }
+  .wheel-readout-head {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .wheel-readout-head .total {
+    font-family: var(--sans);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .wheel-readout ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+  .wheel-readout li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    padding: 0.35rem 0.4rem;
+    border-radius: 2px;
+    cursor: pointer;
+    align-items: baseline;
+    transition: background 0.1s;
+  }
+  .wheel-readout li:hover { background: var(--paper-warm); }
+  .wheel-readout li .cat { color: var(--ink); }
+  .wheel-readout li .sc {
+    font-variant-numeric: tabular-nums;
+    color: var(--slate);
+    font-weight: 700;
+  }
+  .wheel-readout li .sc.low  { color: var(--sienna); }
+  .wheel-readout li .sc.mid  { color: var(--wheat); }
+  .wheel-readout li .sc.high { color: var(--teal-mid); }
+  .wheel-hint {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--slate);
+    font-size: 0.85rem;
+    text-align: center;
+    margin: 0.75rem 0 0;
+  }
+
+  /* Interactive SVG bits */
+  .grid       { fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+  .grid.outer { stroke-dasharray: none; stroke: var(--dust); }
+  .axis       { stroke: var(--dust); stroke-width: 0.75; }
+  .axis-hit   { stroke: transparent; stroke-width: 26; cursor: pointer; }
+  .axis-hit:hover { stroke: color-mix(in oklab, var(--sienna) 12%, transparent); }
+  .lbl { font-family: var(--sans); font-size: 11px; fill: var(--slate); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .plot { fill: var(--teal-mid); fill-opacity: 0.18; stroke: var(--teal-deep); stroke-width: 1.75; stroke-linejoin: round; transition: d 0.2s ease; pointer-events: none; }
+  .dot-low  { fill: var(--sienna);    stroke: var(--paper); stroke-width: 1.5; pointer-events: none; }
+  .dot-mid  { fill: var(--wheat);     stroke: var(--paper); stroke-width: 1.5; pointer-events: none; }
+  .dot-high { fill: var(--teal-deep); stroke: var(--paper); stroke-width: 1.5; pointer-events: none; }
+  .tick     { font-family: var(--sans); font-size: 9px; fill: var(--dust); font-variant-numeric: tabular-nums; }
+  .center   { fill: var(--paper); stroke: var(--rule); }
+  .cursor-preview { fill: var(--sienna); fill-opacity: 0.5; pointer-events: none; }
+
+  /* ============================================================
+     WNWM
+     ============================================================ */
+  .wnwm {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    min-width: 32rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  @media (max-width: 640px) {
+    .wnwm { grid-template-columns: 1fr; min-width: 0; }
+    .wnwm-col + .wnwm-col { border-left: 0; border-top: 1px solid var(--rule); }
+  }
+  .wnwm-col + .wnwm-col { border-left: 1px solid var(--rule); }
+  .wnwm-col { padding: 1.25rem 1.15rem 1.5rem; }
+  .wnwm-head {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .wnwm-col.good .wnwm-head { color: var(--teal-mid); }
+  .wnwm-col.bad  .wnwm-head { color: var(--sienna); }
+  .wnwm-col.miss .wnwm-head { color: var(--slate); }
+  .wnwm-sub {
+    display: block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--dust);
+    margin-top: 0.15rem;
+  }
+  .wnwm-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.65rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .wnwm-list li::before {
+    content: '—';
+    color: var(--dust);
+    margin-right: 0.5rem;
+  }
+
+  /* ============================================================
+     PULL QUOTE
+     ============================================================ */
+  .pull {
+    margin: 3rem 0 3rem;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+  .pull p {
+    margin: 0 auto;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+    color: var(--ink);
+    max-width: 42rem;
+  }
+  .pull cite {
+    display: block;
+    margin-top: 1rem;
+    font-style: normal;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    font-weight: 700;
+  }
+
+  /* ============================================================
+     JOURNEY FOOTER
+     ============================================================ */
+  .journey {
+    margin-top: 4rem;
+    padding: 2.25rem 1.75rem;
+    background: var(--teal-deep);
+    color: var(--paper-warm);
+    border-radius: 2px;
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]) .journey {
+      background: var(--teal-soft);
+      color: var(--ink);
+    }
+  }
+  :root[data-theme="dark"] .journey {
+    background: var(--teal-soft);
+    color: var(--ink);
+  }
+  :root[data-theme="light"] .journey {
+    background: var(--teal-deep);
+    color: var(--paper-warm);
+  }
+  .journey-title {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin: 0 0 1.25rem;
+  }
+  .journey-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  @media (max-width: 720px) {
+    .journey-row { grid-template-columns: repeat(2, 1fr); }
+  }
+  .journey-cell {
+    padding: 0.9rem 0.85rem 1rem;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    font-family: var(--serif);
+    font-size: 0.92rem;
+    line-height: 1.25;
+    opacity: 0.75;
+  }
+  .journey-cell.current {
+    background: var(--wheat);
+    color: var(--ink);
+    opacity: 1;
+  }
+  .journey-cell .num {
+    display: block;
+    font-style: italic;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+    opacity: 0.85;
+  }
+
+  /* ============================================================
+     CLOSE
+     ============================================================ */
+  .close { padding: 4rem 0 1rem; scroll-margin-top: 4.5rem; }
+  .bridge {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--wheat-soft);
+    border-radius: 2px;
+    align-items: center;
+  }
+  .bridge-arrow {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 2rem;
+    color: var(--sienna);
+    line-height: 1;
+  }
+  .bridge p {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+  .bridge p strong { font-weight: 600; }
+
+  /* ============================================================
+     SESSION MODE — focus on tools only
+     ============================================================ */
+  body.session .cover,
+  body.session .section-framing,
+  body.session .section-questions,
+  body.session .pull,
+  body.session .journey {
+    display: none;
+  }
+  body.session .quickfind {
+    margin-top: 1.5rem;
+  }
+  body.session .section-diag { padding-top: 1.75rem; }
+  body.session .close { padding-top: 2rem; }
+
+  .session-hint {
+    display: none;
+    margin: 1rem 0 0;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--slate);
+  }
+  body.session .session-hint { display: block; }
+
+  /* ============================================================
+     KEYBOARD HELP OVERLAY
+     ============================================================ */
+  .kbd-overlay {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in oklab, var(--ink) 45%, transparent);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 1rem;
+  }
+  .kbd-overlay.open { display: flex; }
+  .kbd-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 1.5rem 1.75rem;
+    max-width: 28rem;
+    width: 100%;
+    color: var(--ink);
+    font-family: var(--sans);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .kbd-card h3 {
+    margin: 0 0 1rem;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.2rem;
+  }
+  .kbd-card dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.45rem 1rem;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .kbd-card dt {
+    font-family: var(--sans);
+  }
+  .kbd-card dt kbd {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.75rem;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .kbd-card dd { margin: 0; color: var(--slate); }
+  .kbd-card .close-hint {
+    margin-top: 1.25rem;
+    font-size: 0.78rem;
+    color: var(--slate);
+    text-align: center;
+  }
+
+  /* ============================================================
+     TOASTS
+     ============================================================ */
+  .toast {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(1rem);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    padding: 0.55rem 1rem;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 150;
+  }
+  .toast.show { opacity: 0.96; transform: translateX(-50%) translateY(0); }
+
+  /* ============================================================
+     REDUCED MOTION
+     ============================================================ */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .flash { animation: none; }
+    .chip { transition: none; }
+  }
+
+  /* ============================================================
+     PRINT
+     ============================================================ */
+  @media print {
+    :root {
+      --paper: #ffffff;
+      --paper-warm: #ffffff;
+      --ink: #111111;
+      --slate: #333333;
+      --rule: #cccccc;
+      --teal-deep: #1B4340;
+      --teal-mid: #3A6862;
+      --teal-soft: #F0F0EA;
+      --sienna: #944527;
+      --wheat: #C9A24B;
+      --wheat-soft: #F5EDD9;
+    }
+    html { font-size: 12pt; background: #fff; }
+    .page { padding: 0; max-width: none; }
+    .topbar, .tool-actions, .wheel-controls, .kbd-overlay, .toast,
+    .quickfind, .session-hint { display: none !important; }
+    section { page-break-inside: avoid; }
+    .tool { page-break-before: always; }
+    .margin-note { position: static; page-break-inside: avoid; }
+    .journey { color: #111 !important; background: #F5EDD9 !important; }
+    .journey-cell { background: #fff; opacity: 1; border: 1px solid #ddd; }
+    .journey-cell.current { background: #C9A24B; }
+  }
+</style>
+
+<!-- ================================================================
+     STICKY TOP NAV — always visible during session
+     ================================================================ -->
+<header class="topbar" role="banner">
+  <div class="topbar-brand">
+    Beyond <em>by Vera</em>
+    <span class="sep">/</span>
+    <span class="loc">Chapter I &middot; The Stuckness</span>
+  </div>
+  <nav class="topbar-nav" aria-label="Chapter sections">
+    <a href="#section-diag"      data-nav>Diagnostic <span class="k">D</span></a>
+    <a href="#section-questions" data-nav>Questions <span class="k">Q</span></a>
+    <a href="#tool-1"            data-nav>Reality <span class="k">1</span></a>
+    <a href="#tool-2"            data-nav>Energy <span class="k">2</span></a>
+    <a href="#tool-3"            data-nav>Wheel <span class="k">3</span></a>
+    <a href="#tool-4"            data-nav>WNWM <span class="k">4</span></a>
+    <a href="#section-close"     data-nav>Close <span class="k">C</span></a>
+  </nav>
+  <div class="topbar-tools">
+    <button class="topbar-btn" id="sessionBtn" title="Session mode (S) — hide framing, show only the tools">Session</button>
+    <button class="topbar-btn" id="themeBtn"   title="Toggle theme (T)">Theme</button>
+    <button class="topbar-btn" onclick="window.print()" title="Print (P)">Print</button>
+    <button class="topbar-btn" id="helpBtn"    title="Keyboard shortcuts (?)">?</button>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ================================================================
+       COVER
+       ================================================================ -->
+  <header class="cover">
+    <div class="cover-mark">
+      <span class="brand">Beyond <em>by Vera</em></span>
+      <span class="eyebrow">A coach's field manual</span>
+    </div>
+
+    <div class="cover-chapter">
+      <div class="cover-num">I.</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:0.5rem;">Chapter One &middot; Stage One</div>
+        <h1 class="cover-title">Understanding the Stuckness</h1>
+      </div>
+    </div>
+
+    <p class="cover-deck">
+      Before a client can move, they need to see clearly what is holding them.
+      This chapter gives you four instruments for that first, honest look —
+      to help the client turn a vague sense that "something is off" into a
+      specific, workable diagnosis you can build the rest of the coaching on.
+    </p>
+
+    <div class="cover-meta">
+      <div><strong>Use when</strong>The client cannot yet name why they feel stuck.</div>
+      <div><strong>Time in session</strong>45 – 75 minutes, depending on the tool.</div>
+      <div><strong>Outcome</strong>A specific, named source of dissatisfaction.</div>
+      <div><strong>Bridges to</strong>Chapter Two — Success and Values.</div>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       QUICKFIND — in-session lookup, right below the topbar
+       ================================================================ -->
+  <section class="quickfind" aria-label="Quick find">
+    <div class="quickfind-head">
+      <div>
+        <span class="eyebrow">Quick find &middot; in-session lookup</span>
+        <h2>When the client says…</h2>
+      </div>
+      <div class="quickfind-help">
+        Click a phrase to jump to the right tool. Press <kbd>/</kbd> to focus, <kbd>?</kbd> for all shortcuts.
+      </div>
+    </div>
+    <div class="quickfind-chips">
+      <button class="chip" data-jump="#tool-1">I don't know why I feel stuck <small>Reality</small></button>
+      <button class="chip" data-jump="#tool-1">Everything feels wrong <small>Reality</small></button>
+      <button class="chip" data-jump="#tool-2">I'm exhausted, I don't know by what <small>Energy</small></button>
+      <button class="chip" data-jump="#tool-3">I need to see it to think about it <small>Wheel</small></button>
+      <button class="chip" data-jump="#tool-4">I just want to leave <small>WNWM</small></button>
+      <button class="chip" data-jump="#tool-4">There's nothing here for me <small>WNWM</small></button>
+      <button class="chip" data-jump="#section-questions">I don't know where to start <small>Questions</small></button>
+    </div>
+    <p class="session-hint">Session mode is on. Framing and pull-quotes are hidden. Press <kbd>S</kbd> to exit.</p>
+  </section>
+
+  <!-- ================================================================
+       FRAMING
+       ================================================================ -->
+  <section class="section-framing">
+    <div class="section-head">
+      <span class="section-num">01 &middot; Framing</span>
+      <h2 class="section-title">The job of this chapter</h2>
+      <p class="section-lede">
+        A client who is stuck often arrives already fluent in what is
+        <em>wrong</em>, but not yet fluent in why. Chapter One slows that
+        conversation down. The tools here are diagnostic, not directional —
+        their purpose is only to locate the ache.
+      </p>
+    </div>
+
+    <div class="body">
+      <div class="prose">
+        <h3>The coaching outcome</h3>
+        <p>
+          Support a client in moving from feeling stuck, uncertain, or
+          disconnected from their career to choosing a clearer direction and
+          creating practical next steps. Chapter One serves the first half of
+          that arc: seeing the situation clearly enough that a direction can
+          eventually emerge.
+        </p>
+
+        <h3>Example client situation</h3>
+        <p>
+          A senior professional had reached a point where their role looked
+          successful from the outside but no longer felt meaningful. Through
+          coaching, they clarified what mattered most, identified the kind of
+          work and environment they wanted, explored possible career directions
+          and created a practical transition plan.
+        </p>
+        <p>
+          <em>Outcome:</em> greater clarity, renewed confidence, and a decision
+          aligned with their values.
+        </p>
+
+        <h3>What this chapter is not</h3>
+        <p>
+          It is not a change-making chapter. Not yet. Resist the pull — yours
+          and the client's — to jump into options, values, or action plans before
+          the stuckness is properly named. Skipping this stage is the most common
+          reason later sessions stall.
+        </p>
+      </div>
+
+      <aside class="margin-note">
+        <span class="label">Coach's note</span>
+        Watch for the client who wants to "get to the solution."
+        Their urgency is often the very pattern producing the stuckness.
+        Slow the room down. One well-diagnosed problem beats three impatient plans.
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       DIAGNOSTIC ROUTER
+       ================================================================ -->
+  <section id="section-diag" class="section-diag">
+    <div class="section-head">
+      <span class="section-num">02 &middot; When to open this chapter</span>
+      <h2 class="section-title">If the client says this, reach for these tools</h2>
+      <p class="section-lede">
+        Match the words you hear in the first ten minutes to the row below.
+        Click a row to jump to the tool it points to.
+      </p>
+    </div>
+
+    <div class="diag">
+      <div class="diag-row" data-jump="#tool-1">
+        <div class="diag-quote">I feel stuck, but I don't know why.</div>
+        <div class="diag-tools">
+          <strong>Reach for</strong>
+          Current Reality Mapping &middot; Wheel of Career &middot; Working, Not Working, Missing &middot; Energy Audit
+        </div>
+      </div>
+      <div class="diag-row" data-jump="#tool-1">
+        <div class="diag-quote">Everything feels wrong, and I can't explain what.</div>
+        <div class="diag-tools">
+          <strong>Reach for</strong>
+          Current Reality Mapping — build a shared vocabulary first, then narrow.
+        </div>
+      </div>
+      <div class="diag-row" data-jump="#tool-2">
+        <div class="diag-quote">I'm exhausted, but I can't tell you exactly by what.</div>
+        <div class="diag-tools">
+          <strong>Reach for</strong>
+          Energy Audit — two weeks of tracking before the next session.
+        </div>
+      </div>
+      <div class="diag-row" data-jump="#tool-3">
+        <div class="diag-quote">I want to see it — I can't hold this in my head.</div>
+        <div class="diag-tools">
+          <strong>Reach for</strong>
+          Wheel of Career — a single-page visual they can sit with.
+        </div>
+      </div>
+      <div class="diag-row" data-jump="#tool-4">
+        <div class="diag-quote">I just want to leave. There's nothing here for me.</div>
+        <div class="diag-tools">
+          <strong>Reach for</strong>
+          Working, Not Working, Missing — check whether "all of it" is really all of it.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       COACHING QUESTIONS
+       ================================================================ -->
+  <section id="section-questions" class="section-questions">
+    <div class="section-head">
+      <span class="section-num">03 &middot; Session-opening questions</span>
+      <h2 class="section-title">Ask before you reach for any tool</h2>
+      <p class="section-lede">
+        Any of these can open the chapter. Choose two or three; let the
+        client's answer decide the next. Do not run the whole list — the
+        goal is a real conversation, not a questionnaire.
+      </p>
+    </div>
+
+    <ul class="qs">
+      <li>What feels most difficult about your current situation?</li>
+      <li>When did you first notice that the role no longer felt right?</li>
+      <li>What are you tolerating that you no longer want to tolerate?</li>
+      <li>What is missing from your work?</li>
+      <li>Which parts of your work still feel satisfying?</li>
+      <li>What have you already tried?</li>
+      <li>What would happen if nothing changed for another year?</li>
+      <li>What do you believe is keeping you stuck?</li>
+    </ul>
+  </section>
+
+  <div class="pull">
+    <p>Clarity does not begin with a plan. It begins with an accurate name for what is quietly wrong.</p>
+    <cite>Working principle &middot; Chapter One</cite>
+  </div>
+
+  <!-- ================================================================
+       TOOL 1 — CURRENT REALITY MAPPING
+       ================================================================ -->
+  <section id="tool-1" class="tool">
+    <div class="tool-header">
+      <div class="tool-index">01</div>
+      <div>
+        <div class="tool-kicker">Tool one &middot; Diagnostic</div>
+        <h2 class="tool-name">Current Reality Mapping</h2>
+      </div>
+      <div class="tool-actions">
+        <button class="tool-btn" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <dl class="tool-meta">
+      <div>
+        <dt>What it is</dt>
+        <dd>A structured 1–10 scan across ten dimensions of the client's working life.</dd>
+      </div>
+      <div>
+        <dt>Best used when</dt>
+        <dd>The client says "everything feels wrong" but cannot say exactly what.</dd>
+      </div>
+      <div>
+        <dt>Outcome</dt>
+        <dd>General frustration becomes a specific, named problem to work with.</dd>
+      </div>
+    </dl>
+
+    <div class="body">
+      <div class="prose">
+        <h3>How to use it</h3>
+        <p>
+          Read the ten areas below out loud. For each one, ask the client
+          for a score from 1 to 10 — 1 is deeply unsatisfying, 10 is fully
+          right. Do not let them qualify or explain yet; get the numbers
+          first, then explore.
+        </p>
+        <p>Once the ten scores are on the page, ask, in this order:</p>
+
+        <h3>Follow-up questions</h3>
+        <p>
+          <em>Why did you give this score?</em> — before defending or
+          justifying the number, ask what evidence produced it.<br>
+          <em>What would move this by one point?</em> — the smallest useful
+          improvement is more revealing than the ideal state.<br>
+          <em>Which area is affecting the others most?</em> — often one low
+          score is quietly dragging several others down.<br>
+          <em>Which one needs attention first?</em> — this is where the
+          coaching will start.
+        </p>
+      </div>
+
+      <aside class="margin-note">
+        <span class="label">Watch for</span>
+        A client who scores everything a 4 or a 5 is often flattening the
+        picture to avoid the sharpest problem. Ask which area they were
+        most tempted to lie about.
+      </aside>
+    </div>
+
+    <div class="tool-visual" aria-label="Current Reality Mapping — sample scores">
+      <div class="bars">
+        <div class="bar-row">
+          <span class="bar-label">Role</span>
+          <span class="bar-track"><span class="bar-fill" style="width: 60%"></span></span>
+          <span class="bar-score"><b>6</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Responsibilities</span>
+          <span class="bar-track"><span class="bar-fill" style="width: 70%"></span></span>
+          <span class="bar-score"><b>7</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Motivation</span>
+          <span class="bar-track"><span class="bar-fill low" style="width: 30%"></span></span>
+          <span class="bar-score"><b>3</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Leadership</span>
+          <span class="bar-track"><span class="bar-fill" style="width: 60%"></span></span>
+          <span class="bar-score"><b>6</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Relationships</span>
+          <span class="bar-track"><span class="bar-fill" style="width: 70%"></span></span>
+          <span class="bar-score"><b>7</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Compensation</span>
+          <span class="bar-track"><span class="bar-fill" style="width: 80%"></span></span>
+          <span class="bar-score"><b>8</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Growth</span>
+          <span class="bar-track"><span class="bar-fill mid" style="width: 40%"></span></span>
+          <span class="bar-score"><b>4</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Meaning</span>
+          <span class="bar-track"><span class="bar-fill low" style="width: 30%"></span></span>
+          <span class="bar-score"><b>3</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Work environment</span>
+          <span class="bar-track"><span class="bar-fill mid" style="width: 50%"></span></span>
+          <span class="bar-score"><b>5</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Work–life balance</span>
+          <span class="bar-track"><span class="bar-fill mid" style="width: 40%"></span></span>
+          <span class="bar-score"><b>4</b>/10</span>
+        </div>
+        <div class="bar-scale" aria-hidden="true">
+          <span></span>
+          <span class="bar-scale-track"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></span>
+          <span></span>
+        </div>
+      </div>
+      <p class="tool-visual-cap">Illustrative — a senior professional who "looks successful"</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       TOOL 2 — ENERGY AUDIT
+       ================================================================ -->
+  <section id="tool-2" class="tool">
+    <div class="tool-header">
+      <div class="tool-index">02</div>
+      <div>
+        <div class="tool-kicker">Tool two &middot; Between-session</div>
+        <h2 class="tool-name">Energy Audit</h2>
+      </div>
+      <div class="tool-actions">
+        <button class="tool-btn" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <dl class="tool-meta">
+      <div>
+        <dt>What it is</dt>
+        <dd>A one-to-two-week log of the tasks, people, and situations that give or take energy.</dd>
+      </div>
+      <div>
+        <dt>Best used when</dt>
+        <dd>The client feels exhausted and disengaged but cannot say which parts of the role no longer fit.</dd>
+      </div>
+      <div>
+        <dt>Outcome</dt>
+        <dd>A clear picture of what to move toward — and what to redesign, delegate or leave behind.</dd>
+      </div>
+    </dl>
+
+    <div class="body">
+      <div class="prose">
+        <h3>How to run it</h3>
+        <p>
+          Ask the client to track their working days for one or two weeks.
+          At the end of each day, they place each meeting, task, person,
+          environment, and decision into one of three columns:
+          <em>energising</em>, <em>neutral</em>, or <em>draining</em>.
+        </p>
+        <p>
+          They should notice what time of day the entry happened, how long
+          it lasted, and what level of responsibility it involved. Then, at
+          the next session, walk through the log together.
+        </p>
+
+        <h3>Questions in the follow-up session</h3>
+        <p>
+          What patterns do you notice? What type of work gives you energy?
+          What drains you even when you perform well? What could be reduced,
+          delegated, or redesigned? What needs to be present in your next
+          role?
+        </p>
+      </div>
+
+      <aside class="margin-note">
+        <span class="label">Coach's note</span>
+        Draining does not mean bad. Some draining work is meaningful and
+        worth doing. The audit shows the ratio — and whether the ratio
+        can be lived with.
+      </aside>
+    </div>
+
+    <div class="tool-visual" aria-label="Energy Audit — sample entries">
+      <div class="energy">
+        <div class="energy-col up">
+          <div class="energy-cat">
+            <span class="energy-cat-name">Energising</span>
+            <span class="energy-cat-glyph">move toward</span>
+          </div>
+          <ul class="energy-list">
+            <li>Deep 1:1 client work</li>
+            <li>Mentoring a junior on strategy</li>
+            <li>Writing the quarterly narrative</li>
+            <li>Small-group workshops</li>
+            <li>Early mornings, no meetings</li>
+          </ul>
+        </div>
+        <div class="energy-col mid">
+          <div class="energy-cat">
+            <span class="energy-cat-name">Neutral</span>
+            <span class="energy-cat-glyph">audit, then decide</span>
+          </div>
+          <ul class="energy-list">
+            <li>Weekly team stand-up</li>
+            <li>Email triage</li>
+            <li>Quarterly OKR review</li>
+            <li>Recurring vendor calls</li>
+            <li>Admin and expenses</li>
+          </ul>
+        </div>
+        <div class="energy-col down">
+          <div class="energy-cat">
+            <span class="energy-cat-name">Draining</span>
+            <span class="energy-cat-glyph">reduce, redesign, delegate</span>
+          </div>
+          <ul class="energy-list">
+            <li>Cross-team escalations</li>
+            <li>Political stakeholder meetings</li>
+            <li>Board reporting cycles</li>
+            <li>All-day back-to-back calls</li>
+            <li>Long commute days</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tool-visual-cap">A week's entries from a senior client — patterns emerge, not single events</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       TOOL 3 — WHEEL OF CAREER (interactive)
+       ================================================================ -->
+  <section id="tool-3" class="tool">
+    <div class="tool-header">
+      <div class="tool-index">03</div>
+      <div>
+        <div class="tool-kicker">Tool three &middot; Live-scorable visual</div>
+        <h2 class="tool-name">Wheel of Career</h2>
+      </div>
+      <div class="tool-actions">
+        <button class="tool-btn" onclick="copyScores()">Copy scores</button>
+        <button class="tool-btn" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <dl class="tool-meta">
+      <div>
+        <dt>What it is</dt>
+        <dd>A visual satisfaction map across ten career dimensions.</dd>
+      </div>
+      <div>
+        <dt>Best used when</dt>
+        <dd>The client thinks visually — or is struggling to articulate their dissatisfaction verbally.</dd>
+      </div>
+      <div>
+        <dt>Outcome</dt>
+        <dd>The imbalance becomes literally visible; the shape does the persuading.</dd>
+      </div>
+    </dl>
+
+    <div class="body">
+      <div class="prose">
+        <h3>How to use it</h3>
+        <p>
+          Read each of the ten categories. The client scores from 1 to 10.
+          <strong>Click any point along an axis in the wheel below to set that dimension's score</strong> —
+          the polygon and readout update live. Share your screen with the
+          client, or turn the laptop toward them.
+        </p>
+
+        <h3>Follow-up questions</h3>
+        <p>
+          What stands out? Which score surprises you? Which area is creating
+          the most dissatisfaction? Which single improvement would have the
+          greatest impact — not the biggest score, but the biggest ripple?
+        </p>
+      </div>
+
+      <aside class="margin-note">
+        <span class="label">Coach's note</span>
+        A perfectly-round low wheel (all fours) is not a wheel to be
+        fixed — it is often a life that has never asked for more. That is
+        a different conversation. Head toward values, not tasks.
+      </aside>
+    </div>
+
+    <div class="tool-visual" aria-label="Wheel of Career — interactive">
+      <div class="wheel-wrap">
+
+        <div class="wheel-frame">
+          <svg id="wheel" viewBox="0 0 500 460" role="img" aria-labelledby="wheelTitle">
+            <title id="wheelTitle">Wheel of Career — click any axis to score</title>
+
+            <!-- grid decagons at 2/4/6/8/10 -->
+            <polygon class="grid"       points="250,198 268.81,192.89 280.44,207.99 280.44,252.01 268.81,267.11 250,262 231.19,267.11 219.56,252.01 219.56,207.99 231.19,192.89"/>
+            <polygon class="grid"       points="250,166 287.62,155.78 310.87,185.99 310.87,274.01 287.62,304.22 250,294 212.38,304.22 189.13,274.01 189.13,185.99 212.38,155.78"/>
+            <polygon class="grid"       points="250,134 306.43,118.67 341.31,163.98 341.31,296.02 306.43,341.33 250,326 193.57,341.33 158.69,296.02 158.69,163.98 193.57,118.67"/>
+            <polygon class="grid"       points="250,102 325.24,81.56 371.74,141.98 371.74,318.02 325.24,378.44 250,358 174.76,378.44 128.26,318.02 128.26,141.98 174.76,81.56"/>
+            <polygon class="grid outer" points="250,70 344.05,44.44 402.17,119.97 402.17,340.03 344.05,415.56 250,390 155.95,415.56 97.83,340.03 97.83,119.97 155.95,44.44"/>
+
+            <!-- visible axes -->
+            <line class="axis" x1="250" y1="230" x2="250"    y2="70"/>
+            <line class="axis" x1="250" y1="230" x2="344.05" y2="100.56"/>
+            <line class="axis" x1="250" y1="230" x2="402.17" y2="180.56"/>
+            <line class="axis" x1="250" y1="230" x2="402.17" y2="279.44"/>
+            <line class="axis" x1="250" y1="230" x2="344.05" y2="359.44"/>
+            <line class="axis" x1="250" y1="230" x2="250"    y2="390"/>
+            <line class="axis" x1="250" y1="230" x2="155.95" y2="359.44"/>
+            <line class="axis" x1="250" y1="230" x2="97.83"  y2="279.44"/>
+            <line class="axis" x1="250" y1="230" x2="97.83"  y2="180.56"/>
+            <line class="axis" x1="250" y1="230" x2="155.95" y2="100.56"/>
+
+            <!-- ticks along top axis -->
+            <text class="tick" x="255" y="200">2</text>
+            <text class="tick" x="255" y="168">4</text>
+            <text class="tick" x="255" y="136">6</text>
+            <text class="tick" x="255" y="104">8</text>
+            <text class="tick" x="255" y="72">10</text>
+
+            <!-- INVISIBLE clickable axis strips (wider) -->
+            <g id="hits">
+              <line class="axis-hit" data-axis="0" x1="250" y1="230" x2="250"    y2="70"/>
+              <line class="axis-hit" data-axis="1" x1="250" y1="230" x2="344.05" y2="100.56"/>
+              <line class="axis-hit" data-axis="2" x1="250" y1="230" x2="402.17" y2="180.56"/>
+              <line class="axis-hit" data-axis="3" x1="250" y1="230" x2="402.17" y2="279.44"/>
+              <line class="axis-hit" data-axis="4" x1="250" y1="230" x2="344.05" y2="359.44"/>
+              <line class="axis-hit" data-axis="5" x1="250" y1="230" x2="250"    y2="390"/>
+              <line class="axis-hit" data-axis="6" x1="250" y1="230" x2="155.95" y2="359.44"/>
+              <line class="axis-hit" data-axis="7" x1="250" y1="230" x2="97.83"  y2="279.44"/>
+              <line class="axis-hit" data-axis="8" x1="250" y1="230" x2="97.83"  y2="180.56"/>
+              <line class="axis-hit" data-axis="9" x1="250" y1="230" x2="155.95" y2="100.56"/>
+            </g>
+
+            <!-- hover preview dot -->
+            <circle id="preview" class="cursor-preview" r="6" cx="-50" cy="-50" style="display:none"/>
+
+            <!-- filled score polygon -->
+            <polygon id="wheelPoly" class="plot" points=""/>
+
+            <!-- score dots (positions and classes set by JS) -->
+            <g id="dots"></g>
+
+            <!-- center dot -->
+            <circle class="center" cx="250" cy="230" r="3"/>
+
+            <!-- labels -->
+            <text class="lbl" x="250" y="52"  text-anchor="middle">Purpose</text>
+            <text class="lbl" x="358" y="90"  text-anchor="start">Income</text>
+            <text class="lbl" x="412" y="184" text-anchor="start">Growth</text>
+            <text class="lbl" x="412" y="283" text-anchor="start">Recognition</text>
+            <text class="lbl" x="358" y="380" text-anchor="start">Autonomy</text>
+            <text class="lbl" x="250" y="418" text-anchor="middle">Leadership</text>
+            <text class="lbl" x="142" y="380" text-anchor="end">Relationships</text>
+            <text class="lbl" x="88"  y="283" text-anchor="end">Creativity</text>
+            <text class="lbl" x="88"  y="184" text-anchor="end">Flexibility</text>
+            <text class="lbl" x="142" y="90"  text-anchor="end">Well-being</text>
+          </svg>
+
+          <div class="wheel-controls">
+            <button class="wheel-btn primary" onclick="clearWheel()">New client</button>
+            <button class="wheel-btn" onclick="resetWheel()">Load example</button>
+          </div>
+          <div class="wheel-legend" aria-hidden="true">
+            <span><span class="swatch high"></span>8 – 10 &middot; alive</span>
+            <span><span class="swatch mid"></span>5 – 7 &middot; workable</span>
+            <span><span class="swatch low"></span>1 – 4 &middot; needs attention</span>
+          </div>
+        </div>
+
+        <div class="wheel-readout" aria-live="polite">
+          <div class="wheel-readout-head">
+            <span>Scores</span>
+            <span class="total">Total <b id="totalScore">51</b>/100</span>
+          </div>
+          <ul id="readoutList"></ul>
+          <p class="wheel-hint">Click a row to reset a single axis</p>
+        </div>
+
+      </div>
+      <p class="tool-visual-cap">Click along any axis to score — from centre (1) to outer edge (10)</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       TOOL 4 — WORKING / NOT WORKING / MISSING
+       ================================================================ -->
+  <section id="tool-4" class="tool">
+    <div class="tool-header">
+      <div class="tool-index">04</div>
+      <div>
+        <div class="tool-kicker">Tool four &middot; Fast, verbal</div>
+        <h2 class="tool-name">Working, Not Working, Missing</h2>
+      </div>
+      <div class="tool-actions">
+        <button class="tool-btn" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <dl class="tool-meta">
+      <div>
+        <dt>What it is</dt>
+        <dd>A three-column reflection that separates what to preserve, remove, and add.</dd>
+      </div>
+      <div>
+        <dt>Best used when</dt>
+        <dd>The client sees the whole situation as bad — or believes resignation is the only option.</dd>
+      </div>
+      <div>
+        <dt>Outcome</dt>
+        <dd>A more accurate picture: something is worth keeping, something is negotiable, something is truly absent.</dd>
+      </div>
+    </dl>
+
+    <div class="body">
+      <div class="prose">
+        <h3>How to use it</h3>
+        <p>
+          Ask the three questions in order, without letting the client
+          re-enter one column while writing in another. Complete the
+          <em>Working</em> column first — it is the hardest for a stuck
+          client, and setting the tone of what is worth honouring changes
+          the rest of the conversation.
+        </p>
+        <p>
+          Then <em>Not Working</em>. Then <em>Missing</em> — this is often
+          the most revealing column, because it names what is absent rather
+          than what is broken. What is absent is usually what the next
+          chapter of coaching is about.
+        </p>
+      </div>
+      <aside class="margin-note">
+        <span class="label">Watch for</span>
+        A client whose "Missing" column is longer than the other two
+        combined is not primarily dissatisfied — they are under-fed.
+        Consider whether Chapter Three (values &amp; success) should come
+        before any change conversation.
+      </aside>
+    </div>
+
+    <div class="tool-visual" aria-label="Working, Not Working, Missing — sample entries">
+      <div class="wnwm">
+        <div class="wnwm-col good">
+          <div class="wnwm-head">Working
+            <span class="wnwm-sub">what is worth keeping</span>
+          </div>
+          <ul class="wnwm-list">
+            <li>Salary and stability</li>
+            <li>Trusted, close-knit team</li>
+            <li>External reputation</li>
+            <li>Flexible schedule</li>
+            <li>Strong manager relationship</li>
+          </ul>
+        </div>
+        <div class="wnwm-col bad">
+          <div class="wnwm-head">Not working
+            <span class="wnwm-sub">what causes frustration</span>
+          </div>
+          <ul class="wnwm-list">
+            <li>Lack of autonomy on strategy</li>
+            <li>Organisational politics</li>
+            <li>Repetitive, low-craft work</li>
+            <li>Approval-heavy culture</li>
+            <li>Being the "reliable one" by default</li>
+          </ul>
+        </div>
+        <div class="wnwm-col miss">
+          <div class="wnwm-head">Missing
+            <span class="wnwm-sub">what is needed but absent</span>
+          </div>
+          <ul class="wnwm-list">
+            <li>Creative, generative work</li>
+            <li>A larger sense of meaning</li>
+            <li>Real developmental challenge</li>
+            <li>Peers at their own level</li>
+            <li>Room to say no</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tool-visual-cap">Complete the columns in order — do not jump between them</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       CLOSE
+       ================================================================ -->
+  <section id="section-close" class="close">
+    <div class="section-head">
+      <span class="section-num">Closing the chapter</span>
+      <h2 class="section-title">Before you move on</h2>
+      <p class="section-lede">
+        A chapter closes properly when the client can complete these three
+        sentences without hedging. If they can't yet, do not push to the
+        next chapter — one more session in the stuckness will save three
+        later.
+      </p>
+    </div>
+
+    <ul class="qs" style="margin-bottom: 2.25rem;">
+      <li>The part of my work that feels most alive right now is…</li>
+      <li>The part I have been quietly tolerating is…</li>
+      <li>The area I want to look at first, honestly, is…</li>
+    </ul>
+
+    <div class="bridge">
+      <div class="bridge-arrow">→</div>
+      <p>
+        <strong>Next: Chapter Two — Separating External Success from Internal Fulfilment.</strong>
+        Once the stuckness has a name, the next question is whose definition
+        of success the client has been living by.
+      </p>
+    </div>
+
+    <div class="journey" aria-label="The six-session career clarity journey">
+      <p class="journey-title">The six-session journey &middot; you are here</p>
+      <div class="journey-row">
+        <div class="journey-cell current"><span class="num">I.</span>Understanding the stuckness</div>
+        <div class="journey-cell"><span class="num">II.</span>Clarifying values &amp; redefining success</div>
+        <div class="journey-cell"><span class="num">III.</span>Strengths &amp; possibilities</div>
+        <div class="journey-cell"><span class="num">IV.</span>Exploring &amp; evaluating options</div>
+        <div class="journey-cell"><span class="num">V.</span>Fear, testing &amp; evidence</div>
+        <div class="journey-cell"><span class="num">VI.</span>Deciding &amp; the transition plan</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================================================================
+     KEYBOARD SHORTCUT OVERLAY
+     ================================================================ -->
+<div class="kbd-overlay" id="kbdOverlay" aria-hidden="true" role="dialog" aria-label="Keyboard shortcuts">
+  <div class="kbd-card">
+    <h3>Keyboard shortcuts</h3>
+    <dl>
+      <dt><kbd>1</kbd> – <kbd>4</kbd></dt><dd>Jump to Tool 1 – 4</dd>
+      <dt><kbd>D</kbd></dt><dd>Jump to Diagnostic (client-says table)</dd>
+      <dt><kbd>Q</kbd></dt><dd>Jump to Coaching Questions</dd>
+      <dt><kbd>C</kbd></dt><dd>Jump to Chapter Close</dd>
+      <dt><kbd>/</kbd></dt><dd>Focus Quick-Find chips</dd>
+      <dt><kbd>S</kbd></dt><dd>Toggle Session mode</dd>
+      <dt><kbd>T</kbd></dt><dd>Toggle theme (light &middot; dark)</dd>
+      <dt><kbd>P</kbd></dt><dd>Print</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close overlays</dd>
+    </dl>
+    <p class="close-hint">Click anywhere or press <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // -----------------------------------------------------------
+  // Theme (persist in localStorage)
+  // -----------------------------------------------------------
+  const THEME_KEY = 'careerclarity-theme';
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  }
+  document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light'
+                : cur === 'light' ? 'dark'
+                : (matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem(THEME_KEY, next);
+    showToast('Theme: ' + next);
+  }
+
+  // -----------------------------------------------------------
+  // Session mode (persist)
+  // -----------------------------------------------------------
+  const SESSION_KEY = 'careerclarity-session';
+  if (localStorage.getItem(SESSION_KEY) === '1') {
+    document.body.classList.add('session');
+    document.getElementById('sessionBtn').classList.add('on');
+  }
+  document.getElementById('sessionBtn').addEventListener('click', toggleSession);
+  function toggleSession() {
+    const on = document.body.classList.toggle('session');
+    document.getElementById('sessionBtn').classList.toggle('on', on);
+    localStorage.setItem(SESSION_KEY, on ? '1' : '0');
+    showToast(on ? 'Session mode: framing hidden' : 'Session mode: off');
+  }
+
+  // -----------------------------------------------------------
+  // Jump chips & diagnostic rows
+  // -----------------------------------------------------------
+  document.querySelectorAll('[data-jump]').forEach(el => {
+    el.setAttribute('tabindex', '0');
+    el.addEventListener('click', () => jumpTo(el.getAttribute('data-jump')));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jumpTo(el.getAttribute('data-jump')); }
+    });
+  });
+  function jumpTo(sel) {
+    const target = document.querySelector(sel);
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target.classList.remove('flash');
+    // reflow to restart animation
+    void target.offsetWidth;
+    target.classList.add('flash');
+  }
+
+  // -----------------------------------------------------------
+  // Active-section highlighting in topbar
+  // -----------------------------------------------------------
+  const navLinks = Array.from(document.querySelectorAll('.topbar-nav a[data-nav]'));
+  const sectionMap = new Map();
+  navLinks.forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) sectionMap.set(el, a);
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = sectionMap.get(entry.target);
+      if (!link) return;
+      if (entry.isIntersecting && entry.intersectionRatio > 0.15) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: [0.15, 0.5, 1] });
+  sectionMap.forEach((_, el) => io.observe(el));
+
+  // -----------------------------------------------------------
+  // Toast
+  // -----------------------------------------------------------
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  // -----------------------------------------------------------
+  // Wheel of Career — interactive
+  // -----------------------------------------------------------
+  const CATS = ['Purpose','Income','Growth','Recognition','Autonomy','Leadership','Relationships','Creativity','Flexibility','Well-being'];
+  const EXAMPLE = [4,8,5,7,3,6,7,3,4,4];
+  const CX = 250, CY = 230, R_UNIT = 16;
+  const angles = CATS.map((_, i) => -Math.PI/2 + i * (2 * Math.PI / CATS.length));
+  const units  = angles.map(a => ({ x: Math.cos(a), y: Math.sin(a) }));
+  let scores = EXAMPLE.slice();
+
+  const svg      = document.getElementById('wheel');
+  const poly     = document.getElementById('wheelPoly');
+  const dotsG    = document.getElementById('dots');
+  const preview  = document.getElementById('preview');
+  const readout  = document.getElementById('readoutList');
+  const totalEl  = document.getElementById('totalScore');
+
+  // pre-create dot circles
+  CATS.forEach((_, i) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('id', 'dot-' + i);
+    c.setAttribute('r', '5');
+    dotsG.appendChild(c);
+  });
+
+  function pointFor(i, score) {
+    const r = score * R_UNIT;
+    return { x: CX + r * units[i].x, y: CY + r * units[i].y };
+  }
+  function classFor(s) {
+    if (s >= 8) return 'dot-high';
+    if (s >= 5) return 'dot-mid';
+    return 'dot-low';
+  }
+  function scClassFor(s) {
+    if (s >= 8) return 'sc high';
+    if (s >= 5) return 'sc mid';
+    return 'sc low';
+  }
+  function redraw() {
+    const pts = scores.map((s, i) => pointFor(i, s || 0));
+    poly.setAttribute('points', pts.map(p => p.x.toFixed(2) + ',' + p.y.toFixed(2)).join(' '));
+    pts.forEach((p, i) => {
+      const dot = document.getElementById('dot-' + i);
+      if (scores[i] === 0) {
+        dot.setAttribute('style', 'display:none');
+      } else {
+        dot.setAttribute('style', '');
+        dot.setAttribute('cx', p.x.toFixed(2));
+        dot.setAttribute('cy', p.y.toFixed(2));
+        dot.setAttribute('class', classFor(scores[i]));
+      }
+    });
+    // readout
+    readout.innerHTML = '';
+    scores.forEach((s, i) => {
+      const li = document.createElement('li');
+      li.setAttribute('data-axis', i);
+      li.innerHTML = '<span class="cat">' + CATS[i] + '</span><span class="' + scClassFor(s) + '">' + (s || '—') + '</span>';
+      li.addEventListener('click', () => { scores[i] = 0; redraw(); });
+      readout.appendChild(li);
+    });
+    totalEl.textContent = scores.reduce((a,b) => a+b, 0);
+  }
+  redraw();
+
+  // click on any axis-hit line to score
+  function svgCoordsFromEvent(evt) {
+    const rect = svg.getBoundingClientRect();
+    // viewBox is 0 0 500 460
+    const x = ((evt.clientX - rect.left) / rect.width)  * 500;
+    const y = ((evt.clientY - rect.top)  / rect.height) * 460;
+    return { x, y };
+  }
+  document.querySelectorAll('.axis-hit').forEach(line => {
+    const axis = parseInt(line.dataset.axis, 10);
+    line.addEventListener('click', (e) => {
+      const { x, y } = svgCoordsFromEvent(e);
+      const d = Math.hypot(x - CX, y - CY);
+      const s = Math.max(1, Math.min(10, Math.round(d / R_UNIT)));
+      scores[axis] = s;
+      redraw();
+    });
+    line.addEventListener('mousemove', (e) => {
+      const { x, y } = svgCoordsFromEvent(e);
+      const d = Math.hypot(x - CX, y - CY);
+      const s = Math.max(1, Math.min(10, Math.round(d / R_UNIT)));
+      const p = pointFor(axis, s);
+      preview.setAttribute('cx', p.x);
+      preview.setAttribute('cy', p.y);
+      preview.style.display = '';
+    });
+    line.addEventListener('mouseleave', () => { preview.style.display = 'none'; });
+  });
+
+  function clearWheel() {
+    scores = new Array(CATS.length).fill(0);
+    redraw();
+    showToast('Wheel cleared — score by clicking each axis');
+  }
+  function resetWheel() {
+    scores = EXAMPLE.slice();
+    redraw();
+    showToast('Example scores loaded');
+  }
+  function copyScores() {
+    const lines = CATS.map((c, i) => c + ': ' + (scores[i] || 0) + '/10');
+    const total = scores.reduce((a,b) => a+b, 0);
+    const text = 'Wheel of Career — session scores\n' +
+                 lines.join('\n') + '\n\nTotal: ' + total + '/100';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast('Scores copied to clipboard'),
+        () => showToast('Could not copy')
+      );
+    } else {
+      showToast('Clipboard not available');
+    }
+  }
+  // expose so inline onclicks work
+  window.clearWheel = clearWheel;
+  window.resetWheel = resetWheel;
+  window.copyScores = copyScores;
+
+  // -----------------------------------------------------------
+  // Keyboard shortcuts
+  // -----------------------------------------------------------
+  const kbd = document.getElementById('kbdOverlay');
+  document.getElementById('helpBtn').addEventListener('click', () => kbd.classList.add('open'));
+  kbd.addEventListener('click', () => kbd.classList.remove('open'));
+
+  document.addEventListener('keydown', (e) => {
+    // ignore if typing in an input/textarea/contenteditable
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    switch (e.key) {
+      case '1': jumpTo('#tool-1'); break;
+      case '2': jumpTo('#tool-2'); break;
+      case '3': jumpTo('#tool-3'); break;
+      case '4': jumpTo('#tool-4'); break;
+      case 'd': case 'D': jumpTo('#section-diag'); break;
+      case 'q': case 'Q': jumpTo('#section-questions'); break;
+      case 'c': case 'C': jumpTo('#section-close'); break;
+      case 's': case 'S': toggleSession(); break;
+      case 't': case 'T': toggleTheme(); break;
+      case 'p': case 'P': window.print(); break;
+      case '?': kbd.classList.add('open'); break;
+      case '/':
+        e.preventDefault();
+        const firstChip = document.querySelector('.quickfind-chips .chip');
+        if (firstChip) { firstChip.scrollIntoView({ behavior: 'smooth', block: 'center' }); firstChip.focus(); }
+        break;
+      case 'Escape':
+        kbd.classList.remove('open');
+        break;
+    }
+  });
+</script>

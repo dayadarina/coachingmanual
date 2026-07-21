@@ -1,0 +1,134 @@
+<title>Career Clarity — a Coach's Field Manual</title>
+<style>
+  :root {
+    --paper: #F5F2EA; --paper-warm: #FAF7F0;
+    --ink: #1E1D1B; --slate: #4B4A45; --dust: #A9A59C; --rule: #D8D2C4;
+    --teal-deep: #1B4340; --teal-mid: #3A6862; --teal-soft: #C9D8D4;
+    --sienna: #B45733; --wheat: #E8C475; --wheat-soft: #F3E4B6;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14181A; --paper-warm: #191E20;
+      --ink: #EDE7DA; --slate: #B8B1A2; --dust: #6E695E; --rule: #2F3436;
+      --teal-deep: #7FCFC4; --teal-mid: #A6DBD2; --teal-soft: #244742;
+      --sienna: #E38358; --wheat: #EED89A; --wheat-soft: #3D3721;
+    }
+  }
+  html {
+    background: var(--paper); color: var(--ink);
+    font-family: var(--serif); font-size: 17px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { margin: 0; }
+  .wrap { max-width: 52rem; margin: 0 auto; padding: 5rem 1.75rem 4rem; }
+  .brand {
+    font-family: var(--sans); font-weight: 700;
+    letter-spacing: 0.09em; text-transform: uppercase;
+    font-size: 0.72rem; color: var(--ink);
+  }
+  .brand em {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    text-transform: none; letter-spacing: 0; color: var(--slate);
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 0.98; margin: 1.5rem 0 1rem;
+    letter-spacing: -0.02em; text-wrap: balance;
+  }
+  .deck {
+    font-size: 1.15rem; color: var(--slate);
+    max-width: 40rem; margin: 0 0 3.5rem;
+  }
+  .eyebrow {
+    font-family: var(--sans); font-size: 0.72rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sienna); font-weight: 700;
+    margin: 2.5rem 0 1rem;
+  }
+  .chapters {
+    display: grid; gap: 0.75rem; list-style: none; padding: 0; margin: 0;
+  }
+  .chapter {
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 1.25rem; align-items: baseline;
+    padding: 1.25rem 1.5rem;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule); border-radius: 2px;
+    text-decoration: none; color: var(--ink);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .chapter:hover { border-color: var(--sienna); transform: translateX(2px); }
+  .chapter.planned {
+    opacity: 0.55; cursor: default;
+    background: transparent;
+  }
+  .chapter.planned:hover { transform: none; border-color: var(--rule); }
+  .num {
+    font-family: var(--serif); font-style: italic;
+    font-size: 1.8rem; color: var(--sienna);
+    line-height: 1; letter-spacing: -0.02em; min-width: 2.5rem;
+  }
+  .title {
+    font-family: var(--serif); font-weight: 500;
+    font-size: 1.15rem;
+  }
+  .subtitle {
+    display: block;
+    font-family: var(--sans); font-size: 0.78rem;
+    color: var(--slate); margin-top: 0.15rem;
+    letter-spacing: 0.03em;
+  }
+  .arrow {
+    font-family: var(--serif); font-style: italic;
+    color: var(--sienna); font-size: 1.1rem;
+  }
+  .status {
+    font-family: var(--sans); font-size: 0.66rem;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--dust); font-weight: 700;
+  }
+  .note {
+    margin-top: 3rem; padding: 1.25rem 1.5rem;
+    background: var(--wheat-soft); border-radius: 2px;
+    font-family: var(--serif); font-style: italic;
+    color: var(--ink); font-size: 0.98rem;
+  }
+</style>
+<div class="wrap">
+  <div class="brand">Beyond <em>by Vera</em></div>
+  <h1>Career Clarity</h1>
+  <p class="deck">A coach's field manual — six chapters, built to be used in the room, not read afterwards.</p>
+
+  <div class="eyebrow">Chapters</div>
+  <ul class="chapters">
+    <li>
+      <a class="chapter" href="chapters/01-understanding-stuckness.html">
+        <span class="num">I.</span>
+        <span>
+          <span class="title">Understanding the Stuckness</span>
+          <span class="subtitle">Four diagnostic tools for the first honest look</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </li>
+    <li>
+      <a class="chapter" href="chapters/02-confidence-visibility.html">
+        <span class="num">II.</span>
+        <span>
+          <span class="title">Confidence and Visibility</span>
+          <span class="subtitle">Fifty-six tools across twelve parts — hesitation to sustainable visibility</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </li>
+    <li><span class="chapter planned"><span class="num">III.</span><span><span class="title">Strengths and Possibilities</span><span class="subtitle">Planned</span></span><span class="status">Soon</span></span></li>
+    <li><span class="chapter planned"><span class="num">IV.</span><span><span class="title">Exploring and Evaluating Options</span><span class="subtitle">Planned</span></span><span class="status">Soon</span></span></li>
+    <li><span class="chapter planned"><span class="num">V.</span><span><span class="title">Fear, Testing and Evidence</span><span class="subtitle">Planned</span></span><span class="status">Soon</span></span></li>
+    <li><span class="chapter planned"><span class="num">VI.</span><span><span class="title">Deciding and the Transition Plan</span><span class="subtitle">Planned</span></span><span class="status">Soon</span></span></li>
+  </ul>
+
+  <div class="note">Open any chapter, press <b>?</b> for keyboard shortcuts, and <b>S</b> for session mode. The manual is designed to be used live.</div>
+</div>
