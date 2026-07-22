@@ -1,12 +1,14 @@
-<title>Career Clarity — a Coach's Field Manual</title>
+<title>Career Clarity — A Coach's Field Manual</title>
+
 <style>
   :root {
     --paper: #F5F2EA; --paper-warm: #FAF7F0;
     --ink: #1E1D1B; --slate: #4B4A45; --dust: #A9A59C; --rule: #D8D2C4;
     --teal-deep: #1B4340; --teal-mid: #3A6862; --teal-soft: #C9D8D4;
     --sienna: #B45733; --wheat: #E8C475; --wheat-soft: #F3E4B6;
-    --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Palatino', 'Georgia', 'Times New Roman', serif;
     --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --measure: 40rem; --gutter: 2.25rem; --rail: 15rem;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -16,119 +18,4062 @@
       --sienna: #E38358; --wheat: #EED89A; --wheat-soft: #3D3721;
     }
   }
+  :root[data-theme="dark"] {
+    --paper: #14181A; --paper-warm: #191E20;
+    --ink: #EDE7DA; --slate: #B8B1A2; --dust: #6E695E; --rule: #2F3436;
+    --teal-deep: #7FCFC4; --teal-mid: #A6DBD2; --teal-soft: #244742;
+    --sienna: #E38358; --wheat: #EED89A; --wheat-soft: #3D3721;
+  }
+  :root[data-theme="light"] {
+    --paper: #F5F2EA; --paper-warm: #FAF7F0;
+    --ink: #1E1D1B; --slate: #4B4A45; --dust: #A9A59C; --rule: #D8D2C4;
+    --teal-deep: #1B4340; --teal-mid: #3A6862; --teal-soft: #C9D8D4;
+    --sienna: #B45733; --wheat: #E8C475; --wheat-soft: #F3E4B6;
+  }
   html {
     background: var(--paper); color: var(--ink);
-    font-family: var(--serif); font-size: 17px; line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
+    font-family: var(--serif); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
   body { margin: 0; }
-  .wrap { max-width: 52rem; margin: 0 auto; padding: 5rem 1.75rem 4rem; }
-  .brand {
-    font-family: var(--sans); font-weight: 700;
-    letter-spacing: 0.09em; text-transform: uppercase;
-    font-size: 0.72rem; color: var(--ink);
+  *:focus-visible { outline: 2px solid var(--sienna); outline-offset: 3px; }
+
+  /* -------- TOPBAR -------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    display: grid; grid-template-columns: auto 1fr auto;
+    align-items: center; gap: 1rem;
+    padding: 0.5rem 1rem;
+    background: color-mix(in oklab, var(--paper) 88%, transparent);
+    -webkit-backdrop-filter: saturate(1.2) blur(10px);
+    backdrop-filter: saturate(1.2) blur(10px);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans); font-size: 0.85rem;
   }
-  .brand em {
+  .topbar-brand {
+    font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.7rem; color: var(--ink); white-space: nowrap;
+  }
+  .topbar-brand em {
     font-family: var(--serif); font-style: italic; font-weight: 400;
     text-transform: none; letter-spacing: 0; color: var(--slate);
   }
-  h1 {
-    font-family: var(--serif); font-weight: 500;
-    font-size: clamp(2.4rem, 6vw, 4.2rem);
-    line-height: 0.98; margin: 1.5rem 0 1rem;
-    letter-spacing: -0.02em; text-wrap: balance;
+  .topbar-brand .sep { color: var(--dust); margin: 0 0.55rem; }
+  .topbar-brand .loc {
+    color: var(--slate); font-weight: 500; text-transform: none; letter-spacing: 0;
+    font-family: var(--serif); font-style: italic; font-size: 0.82rem;
   }
-  .deck {
-    font-size: 1.15rem; color: var(--slate);
-    max-width: 40rem; margin: 0 0 3.5rem;
+  .chapter-tabs {
+    display: flex; align-items: center; gap: 0.25rem; justify-self: center;
   }
+  .chapter-tab {
+    display: flex; align-items: baseline; gap: 0.55rem;
+    padding: 0.45rem 0.9rem; border-radius: 2px;
+    text-decoration: none; color: var(--slate);
+    transition: color 0.12s, background 0.12s;
+    border: 1px solid transparent;
+  }
+  .chapter-tab-num {
+    font-family: var(--serif); font-style: italic;
+    font-size: 1.15rem; color: var(--sienna); line-height: 1;
+  }
+  .chapter-tab-title {
+    font-family: var(--sans); font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.02em; white-space: nowrap;
+  }
+  .chapter-tab-title small {
+    display: block; font-family: var(--serif); font-style: italic;
+    font-weight: 400; font-size: 0.72rem; color: var(--slate);
+    margin-top: 0.05rem; letter-spacing: 0; text-transform: none;
+  }
+  .chapter-tab:hover { background: var(--paper-warm); color: var(--ink); }
+  .chapter-tab.active {
+    background: var(--wheat-soft); color: var(--ink);
+    border-color: var(--wheat);
+  }
+  @media (max-width: 900px) {
+    .chapter-tab-title small { display: none; }
+    .chapter-tab { padding: 0.4rem 0.7rem; }
+  }
+  @media (max-width: 640px) {
+    .topbar-brand .loc, .topbar-brand .sep { display: none; }
+  }
+
+  .topbar-tools { display: flex; gap: 0.35rem; }
+  .topbar-btn {
+    background: transparent; border: 1px solid var(--rule); color: var(--slate);
+    cursor: pointer; font-family: var(--sans);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.4rem 0.7rem; border-radius: 2px;
+  }
+  .topbar-btn:hover { color: var(--ink); border-color: var(--dust); }
+  .topbar-btn.on { color: var(--paper); background: var(--sienna); border-color: var(--sienna); }
+  :root[data-theme="dark"] .topbar-btn.on { color: var(--paper); }
+
+  /* -------- SUBNAV -------- */
+  .subnav {
+    position: sticky; top: 47px; z-index: 90;
+    padding: 0.35rem 1rem;
+    background: color-mix(in oklab, var(--paper) 92%, transparent);
+    -webkit-backdrop-filter: saturate(1.2) blur(10px);
+    backdrop-filter: saturate(1.2) blur(10px);
+    border-bottom: 1px solid var(--rule);
+    display: none;
+  }
+  .subnav.active { display: block; }
+  .subnav-inner {
+    display: flex; gap: 0.1rem;
+    overflow-x: auto; scrollbar-width: none;
+    max-width: 66rem; margin: 0 auto;
+  }
+  .subnav-inner::-webkit-scrollbar { display: none; }
+  .subnav a {
+    color: var(--slate); text-decoration: none;
+    padding: 0.4rem 0.7rem; border-radius: 2px;
+    font-family: var(--sans); font-weight: 600; font-size: 0.75rem;
+    white-space: nowrap; transition: background 0.12s, color 0.12s;
+  }
+  .subnav a:hover { background: var(--paper-warm); color: var(--ink); }
+  .subnav a.active { color: var(--sienna); background: var(--wheat-soft); }
+  .subnav a .k {
+    color: var(--dust); font-size: 0.6rem;
+    margin-left: 0.3rem; vertical-align: middle; font-variant-numeric: tabular-nums;
+  }
+
+  /* Chapter articles - only active is visible */
+  .chapter { display: none; }
+  .chapter.active { display: block; }
+
+  /* -------- UTILITY -------- */
   .eyebrow {
     font-family: var(--sans); font-size: 0.72rem;
     letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--sienna); font-weight: 700;
-    margin: 2.5rem 0 1rem;
+    color: var(--slate); font-weight: 600;
   }
-  .chapters {
-    display: grid; gap: 0.75rem; list-style: none; padding: 0; margin: 0;
+  .page { max-width: 66rem; margin: 0 auto; padding: 2.5rem 1.75rem 5rem; }
+
+  /* -------- COVER -------- */
+  .cover {
+    display: grid; grid-template-columns: 1fr; gap: 2rem;
+    padding: 2.5rem 0 3.5rem; border-bottom: 1px solid var(--rule);
   }
-  .chapter {
-    display: grid; grid-template-columns: auto 1fr auto;
-    gap: 1.25rem; align-items: baseline;
-    padding: 1.25rem 1.5rem;
-    background: var(--paper-warm);
-    border: 1px solid var(--rule); border-radius: 2px;
-    text-decoration: none; color: var(--ink);
-    transition: border-color 0.15s ease, transform 0.15s ease;
+  .cover-mark { display: flex; align-items: baseline; justify-content: space-between; color: var(--slate); }
+  .cover-mark .brand {
+    font-family: var(--sans); font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 0.78rem; color: var(--ink);
   }
-  .chapter:hover { border-color: var(--sienna); transform: translateX(2px); }
-  .chapter.planned {
-    opacity: 0.55; cursor: default;
-    background: transparent;
+  .cover-mark .brand em {
+    font-family: var(--serif); font-weight: 400; font-style: italic;
+    text-transform: none; letter-spacing: 0; color: var(--slate);
   }
-  .chapter.planned:hover { transform: none; border-color: var(--rule); }
-  .num {
-    font-family: var(--serif); font-style: italic;
-    font-size: 1.8rem; color: var(--sienna);
-    line-height: 1; letter-spacing: -0.02em; min-width: 2.5rem;
+  .cover-chapter { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: end; }
+  .cover-num {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(4rem, 12vw, 8rem); line-height: 0.85;
+    color: var(--sienna); letter-spacing: -0.02em;
   }
-  .title {
-    font-family: var(--serif); font-weight: 500;
-    font-size: 1.15rem;
+  .cover-title {
+    margin: 0; font-family: var(--serif); font-weight: 500;
+    font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.02;
+    letter-spacing: -0.015em; text-wrap: balance;
   }
-  .subtitle {
-    display: block;
-    font-family: var(--sans); font-size: 0.78rem;
-    color: var(--slate); margin-top: 0.15rem;
-    letter-spacing: 0.03em;
+  .cover-deck { max-width: 42rem; font-size: 1.15rem; line-height: 1.55; color: var(--slate); margin: 0; }
+  .cover-meta {
+    display: flex; flex-wrap: wrap; gap: 2rem; padding-top: 1rem;
+    font-family: var(--sans); font-size: 0.82rem; color: var(--slate);
   }
-  .arrow {
-    font-family: var(--serif); font-style: italic;
-    color: var(--sienna); font-size: 1.1rem;
+  .cover-meta strong {
+    display: block; font-weight: 600; color: var(--ink);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    font-size: 0.7rem; margin-bottom: 0.35rem;
   }
-  .status {
-    font-family: var(--sans); font-size: 0.66rem;
-    letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--dust); font-weight: 700;
-  }
-  .note {
-    margin-top: 3rem; padding: 1.25rem 1.5rem;
+
+  /* -------- QUICKFIND -------- */
+  .quickfind {
+    margin: 2.5rem 0 0; padding: 1.5rem 1.5rem 1.75rem;
     background: var(--wheat-soft); border-radius: 2px;
+  }
+  .quickfind-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap; margin-bottom: 0.9rem;
+  }
+  .quickfind-head h2 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin: 0.2rem 0 0; }
+  .quickfind-help { font-family: var(--sans); font-size: 0.75rem; color: var(--slate); }
+  .quickfind-help kbd {
+    font-family: var(--sans); background: var(--paper-warm);
+    border: 1px solid var(--rule); border-radius: 3px;
+    padding: 0.05rem 0.35rem; font-size: 0.72rem;
+    color: var(--ink); font-weight: 600;
+  }
+  .quickfind-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip {
+    background: var(--paper-warm); border: 1px solid var(--rule);
+    border-radius: 999px; padding: 0.45rem 0.95rem;
+    font-family: var(--serif); font-style: italic; font-size: 0.95rem;
+    color: var(--ink); cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .chip:hover { border-color: var(--sienna); transform: translateY(-1px); }
+  .chip small {
+    font-family: var(--sans); font-style: normal; color: var(--slate);
+    margin-left: 0.4rem; font-size: 0.72rem;
+    letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700;
+  }
+  .session-hint {
+    display: none; margin: 1rem 0 0;
+    font-family: var(--sans); font-size: 0.78rem; color: var(--slate);
+  }
+  body.session .session-hint { display: block; }
+
+  @keyframes toolflash {
+    0% { background-color: transparent; }
+    25% { background-color: color-mix(in oklab, var(--wheat) 55%, transparent); }
+    100% { background-color: transparent; }
+  }
+  .flash { animation: toolflash 1.6s ease-out; border-radius: 4px; }
+
+  /* -------- SECTIONS -------- */
+  section { padding: 3.75rem 0 0.5rem; scroll-margin-top: 6.5rem; }
+  .section-head {
+    display: grid; grid-template-columns: 1fr; gap: 0.75rem;
+    margin-bottom: 2.25rem; max-width: var(--measure);
+  }
+  .section-num {
+    font-family: var(--sans); font-size: 0.72rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sienna); font-weight: 700;
+  }
+  h2.section-title {
+    margin: 0; font-family: var(--serif); font-weight: 500;
+    font-size: clamp(1.6rem, 3.4vw, 2.15rem); line-height: 1.1;
+    letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .section-lede { margin: 0.5rem 0 0; color: var(--slate); font-size: 1.05rem; max-width: var(--measure); }
+
+  .prose { max-width: var(--measure); }
+  .prose p { margin: 0 0 1rem; }
+  .prose p + h3 { margin-top: 1.75rem; }
+  .prose h3 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: 1.15rem; letter-spacing: -0.005em;
+    margin: 2rem 0 0.6rem;
+  }
+  .prose h3::before {
+    content: ''; display: inline-block;
+    width: 0.55rem; height: 0.55rem;
+    background: var(--teal-deep); border-radius: 50%;
+    margin-right: 0.65rem; transform: translateY(-0.15rem);
+  }
+  .body {
+    display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, var(--rail));
+    gap: var(--gutter); align-items: start;
+  }
+  @media (max-width: 900px) { .body { grid-template-columns: 1fr; } }
+  .margin-note {
+    font-family: var(--sans); font-size: 0.85rem; line-height: 1.5;
+    color: var(--slate); padding: 0.9rem 1rem 1rem;
+    border-left: 2px solid var(--sienna);
+    background: var(--paper-warm); position: sticky; top: 6.5rem;
+  }
+  .margin-note .label {
+    display: block; font-weight: 700; color: var(--ink);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    font-size: 0.68rem; margin-bottom: 0.4rem;
+  }
+
+  /* -------- DIAG -------- */
+  .diag { display: grid; gap: 0.6rem; }
+  .diag-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.25rem; padding: 0.9rem 1.1rem;
+    background: var(--paper-warm); border: 1px solid var(--rule);
+    border-radius: 2px; align-items: baseline; cursor: pointer;
+    transition: border-color 0.12s ease;
+  }
+  .diag-row:hover { border-color: var(--sienna); }
+  .diag-quote {
     font-family: var(--serif); font-style: italic;
-    color: var(--ink); font-size: 0.98rem;
+    font-size: 1.05rem; color: var(--ink); line-height: 1.35;
+  }
+  .diag-quote::before { content: '"'; color: var(--sienna); }
+  .diag-quote::after  { content: '"'; color: var(--sienna); }
+  .diag-tools { font-family: var(--sans); font-size: 0.85rem; color: var(--slate); line-height: 1.5; }
+  .diag-tools strong {
+    display: block; color: var(--ink); font-size: 0.68rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 0.3rem; font-weight: 700;
+  }
+  @media (max-width: 640px) { .diag-row { grid-template-columns: 1fr; gap: 0.5rem; } }
+
+  /* -------- QUESTIONS -------- */
+  .qs {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0.75rem; counter-reset: q; margin: 0; padding: 0; list-style: none;
+  }
+  .qs li {
+    counter-increment: q; padding: 1.15rem 1.1rem 1.25rem;
+    border: 1px solid var(--rule); background: var(--paper-warm);
+    border-radius: 2px; font-size: 1rem; line-height: 1.4; color: var(--ink);
+  }
+  .qs li::before {
+    content: counter(q, decimal-leading-zero);
+    font-family: var(--sans); font-size: 0.7rem; color: var(--sienna);
+    letter-spacing: 0.14em; font-weight: 700; display: block; margin-bottom: 0.5rem;
+  }
+
+  /* -------- PULL -------- */
+  .pull {
+    margin: 3rem 0; padding: 2rem 1.5rem;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+  .pull p {
+    margin: 0 auto; max-width: 42rem;
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(1.25rem, 2.5vw, 1.6rem); line-height: 1.35;
+    letter-spacing: -0.005em; text-wrap: balance; color: var(--ink);
+  }
+  .pull cite {
+    display: block; margin-top: 1rem; font-style: normal;
+    font-family: var(--sans); font-size: 0.72rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--slate); font-weight: 700;
+  }
+
+  /* -------- PART -------- */
+  .part {
+    padding: 4rem 0 1rem; scroll-margin-top: 6.5rem;
+    border-top: 1px solid var(--rule); margin-top: 3.5rem;
+  }
+  .part:first-of-type { border-top: 0; margin-top: 0; }
+  .part-head {
+    display: grid; grid-template-columns: auto 1fr; gap: 1.25rem;
+    align-items: baseline; margin-bottom: 1.5rem;
+  }
+  .part-num {
+    font-family: var(--serif); font-style: italic;
+    font-size: 2rem; line-height: 1; color: var(--sienna); letter-spacing: -0.02em;
+  }
+  .part-kicker {
+    font-family: var(--sans); font-size: 0.7rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--slate); font-weight: 700; margin-bottom: 0.25rem;
+  }
+  .part-title {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(1.4rem, 2.8vw, 1.85rem); line-height: 1.1;
+    margin: 0; letter-spacing: -0.005em;
+  }
+  .part-questions {
+    padding: 1.1rem 1.25rem;
+    background: var(--paper-warm);
+    border-left: 3px solid var(--teal-mid);
+    border-radius: 2px; margin-bottom: 2rem;
+  }
+  .part-questions .label {
+    font-family: var(--sans); font-weight: 700;
+    font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--teal-deep); margin-bottom: 0.5rem;
+  }
+  .part-questions ul {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 0.3rem;
+    font-family: var(--serif); font-style: italic;
+    font-size: 0.95rem; color: var(--ink);
+  }
+  .part-questions ul li::before { content: '— '; color: var(--dust); font-style: normal; }
+
+  /* -------- TOOL -------- */
+  .tool { padding: 4.5rem 0 1rem; scroll-margin-top: 6.5rem; }
+  .part .tool { padding: 2.5rem 0 1rem; border-top: 1px dashed var(--rule); }
+  .part .tool:first-of-type { border-top: 0; padding-top: 1rem; }
+  .part .tool.headline { padding: 3.5rem 0 1rem; border-top-style: solid; }
+  .tool-header {
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 1.5rem; align-items: baseline;
+    padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule);
+    margin-bottom: 2rem;
+  }
+  .tool-index {
+    font-family: var(--serif); font-style: italic;
+    font-size: 2.75rem; line-height: 1; color: var(--sienna); letter-spacing: -0.02em;
+  }
+  .part .tool .tool-index { font-size: 1.85rem; }
+  .part .tool.headline .tool-index { font-size: 2.5rem; }
+  .tool-kicker {
+    font-family: var(--sans); font-size: 0.7rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--slate); font-weight: 700; margin-bottom: 0.3rem;
+  }
+  .tool-name {
+    margin: 0; font-family: var(--serif); font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .part .tool .tool-name { font-size: 1.25rem; }
+  .part .tool.headline .tool-name { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
+  .tool-actions { display: flex; gap: 0.35rem; }
+  .tool-btn {
+    background: transparent; border: 1px solid var(--rule); color: var(--slate);
+    cursor: pointer; font-family: var(--sans);
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.4rem 0.6rem; border-radius: 2px;
+  }
+  .tool-btn:hover { color: var(--sienna); border-color: var(--sienna); }
+  @media print { .tool-actions { display: none; } }
+  @media (max-width: 640px) {
+    .tool-header { grid-template-columns: auto 1fr; }
+    .tool-actions { grid-column: 1 / -1; }
+  }
+  .tool-meta {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 1rem 1.5rem; padding: 1.1rem 1.25rem;
+    background: var(--teal-soft); color: var(--ink);
+    border-radius: 2px; margin-bottom: 2rem;
+    font-family: var(--sans); font-size: 0.9rem;
+  }
+  .tool-meta dt {
+    font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--teal-deep); font-weight: 700; margin-bottom: 0.2rem;
+  }
+  .tool-meta dd { margin: 0; line-height: 1.4; }
+  .tool-visual {
+    margin: 2rem 0 2.25rem; padding: 1.5rem;
+    background: var(--paper-warm); border: 1px solid var(--rule);
+    border-radius: 2px; overflow-x: auto;
+  }
+  .tool-visual-cap {
+    font-family: var(--sans); font-size: 0.75rem; color: var(--slate);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin: 0.75rem 0 0; text-align: center; font-weight: 600;
+  }
+  .tool-list {
+    list-style: none; padding: 0.75rem 1rem 0.9rem;
+    background: var(--paper-warm); border: 1px solid var(--rule);
+    border-radius: 2px; margin: 0.5rem 0 1rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.35rem 1rem;
+    font-family: var(--sans); font-size: 0.87rem; color: var(--ink);
+  }
+  .tool-list li::before { content: '— '; color: var(--dust); }
+  .tool-list.wide { grid-template-columns: 1fr; }
+
+  /* -------- BARS -------- */
+  .bars { display: grid; gap: 0.65rem; min-width: 32rem; }
+  .bar-row {
+    display: grid; grid-template-columns: 11rem 1fr 3rem;
+    gap: 1rem; align-items: center;
+    font-family: var(--sans); font-size: 0.88rem;
+  }
+  .bar-label { color: var(--ink); }
+  .bar-track { position: relative; height: 14px; border-bottom: 1px solid var(--rule); }
+  .bar-fill { position: absolute; left: 0; top: 2px; bottom: 2px; background: var(--teal-mid); border-radius: 1px; }
+  .bar-fill.low { background: var(--sienna); }
+  .bar-fill.mid { background: var(--wheat); }
+  .bar-score {
+    font-family: var(--sans); font-variant-numeric: tabular-nums;
+    color: var(--slate); text-align: right; font-size: 0.85rem;
+  }
+  .bar-score b { color: var(--ink); font-weight: 600; }
+  .bar-scale {
+    display: grid; grid-template-columns: 11rem 1fr 3rem;
+    gap: 1rem; margin-top: 0.75rem;
+    font-family: var(--sans); font-size: 0.7rem; color: var(--dust);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .bar-scale-track { display: flex; justify-content: space-between; }
+
+  /* -------- ENERGY -------- */
+  .energy {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem; min-width: 32rem;
+  }
+  @media (max-width: 640px) { .energy { grid-template-columns: 1fr; min-width: 0; } }
+  .energy-col {
+    padding: 1.15rem 1rem 1.25rem; background: var(--paper);
+    border: 1px solid var(--rule); border-top: 3px solid var(--dust);
+    border-radius: 2px;
+  }
+  .energy-col.up   { border-top-color: var(--teal-mid); }
+  .energy-col.mid  { border-top-color: var(--wheat); }
+  .energy-col.down { border-top-color: var(--sienna); }
+  .energy-cat { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.85rem; }
+  .energy-cat-name {
+    font-family: var(--sans); font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    font-size: 0.72rem; color: var(--ink);
+  }
+  .energy-cat-glyph { font-family: var(--serif); font-style: italic; font-size: 0.85rem; color: var(--slate); }
+  .energy-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+  .energy-list li {
+    font-family: var(--sans); font-size: 0.85rem;
+    padding: 0.4rem 0.6rem; background: var(--paper-warm);
+    border-radius: 2px; border-left: 2px solid var(--rule);
+    color: var(--slate);
+  }
+  .energy-col.up   .energy-list li { border-left-color: var(--teal-mid); color: var(--ink); }
+  .energy-col.mid  .energy-list li { border-left-color: var(--wheat); }
+  .energy-col.down .energy-list li { border-left-color: var(--sienna); color: var(--ink); }
+
+  /* -------- WHEEL -------- */
+  .wheel-wrap {
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2rem; align-items: start;
+  }
+  @media (max-width: 780px) { .wheel-wrap { grid-template-columns: 1fr; } }
+  .wheel-frame { display: grid; justify-items: center; }
+  .wheel-frame svg { max-width: 100%; height: auto; display: block; }
+  .wheel-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 0.85rem; }
+  .wheel-btn {
+    background: var(--paper); border: 1px solid var(--rule); color: var(--slate);
+    cursor: pointer; font-family: var(--sans);
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.4rem 0.7rem; border-radius: 2px;
+  }
+  .wheel-btn:hover { color: var(--sienna); border-color: var(--sienna); }
+  .wheel-btn.primary { background: var(--sienna); color: var(--paper); border-color: var(--sienna); }
+  :root[data-theme="dark"] .wheel-btn.primary { color: var(--paper); }
+  .wheel-legend {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 0.75rem 1.25rem; margin-top: 0.6rem;
+    font-family: var(--sans); font-size: 0.75rem; color: var(--slate);
+  }
+  .swatch { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.4rem; vertical-align: middle; border-radius: 2px; }
+  .swatch.low  { background: var(--sienna); }
+  .swatch.mid  { background: var(--wheat); }
+  .swatch.high { background: var(--teal-mid); }
+  .wheel-readout {
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 2px; padding: 0.85rem 0.9rem 1rem;
+    font-family: var(--sans); font-size: 0.88rem;
+  }
+  .wheel-readout-head {
+    font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--slate); font-weight: 700; margin-bottom: 0.6rem;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .wheel-readout-head .total { font-family: var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .wheel-readout ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 0.15rem; }
+  .wheel-readout li {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 0.5rem; padding: 0.35rem 0.4rem;
+    border-radius: 2px; cursor: pointer;
+    align-items: baseline; transition: background 0.1s;
+  }
+  .wheel-readout li:hover { background: var(--paper-warm); }
+  .wheel-readout li .cat { color: var(--ink); }
+  .wheel-readout li .sc { font-variant-numeric: tabular-nums; color: var(--slate); font-weight: 700; }
+  .wheel-readout li .sc.low  { color: var(--sienna); }
+  .wheel-readout li .sc.mid  { color: var(--wheat); }
+  .wheel-readout li .sc.high { color: var(--teal-mid); }
+  .wheel-hint { font-family: var(--serif); font-style: italic; color: var(--slate); font-size: 0.85rem; text-align: center; margin: 0.75rem 0 0; }
+  .grid       { fill: none; stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 3; }
+  .grid.outer { stroke-dasharray: none; stroke: var(--dust); }
+  .axis       { stroke: var(--dust); stroke-width: 0.75; }
+  .axis-hit   { stroke: transparent; stroke-width: 26; cursor: pointer; }
+  .axis-hit:hover { stroke: color-mix(in oklab, var(--sienna) 12%, transparent); }
+  .lbl { font-family: var(--sans); font-size: 11px; fill: var(--slate); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+  .plot { fill: var(--teal-mid); fill-opacity: 0.18; stroke: var(--teal-deep); stroke-width: 1.75; stroke-linejoin: round; pointer-events: none; }
+  .dot-low  { fill: var(--sienna);    stroke: var(--paper); stroke-width: 1.5; pointer-events: none; }
+  .dot-mid  { fill: var(--wheat);     stroke: var(--paper); stroke-width: 1.5; pointer-events: none; }
+  .dot-high { fill: var(--teal-deep); stroke: var(--paper); stroke-width: 1.5; pointer-events: none; }
+  .tick     { font-family: var(--sans); font-size: 9px; fill: var(--dust); font-variant-numeric: tabular-nums; }
+  .center   { fill: var(--paper); stroke: var(--rule); }
+  .cursor-preview { fill: var(--sienna); fill-opacity: 0.5; pointer-events: none; }
+
+  /* -------- WNWM -------- */
+  .wnwm {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0; min-width: 32rem; background: var(--paper);
+    border: 1px solid var(--rule); border-radius: 2px; overflow: hidden;
+  }
+  @media (max-width: 640px) {
+    .wnwm { grid-template-columns: 1fr; min-width: 0; }
+    .wnwm-col + .wnwm-col { border-left: 0; border-top: 1px solid var(--rule); }
+  }
+  .wnwm-col + .wnwm-col { border-left: 1px solid var(--rule); }
+  .wnwm-col { padding: 1.25rem 1.15rem 1.5rem; }
+  .wnwm-head {
+    font-family: var(--sans); font-weight: 700;
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    margin-bottom: 0.5rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .wnwm-col.good .wnwm-head { color: var(--teal-mid); }
+  .wnwm-col.bad  .wnwm-head { color: var(--sienna); }
+  .wnwm-col.miss .wnwm-head { color: var(--slate); }
+  .wnwm-sub {
+    display: block; font-family: var(--serif); font-style: italic;
+    font-weight: 400; font-size: 0.8rem;
+    letter-spacing: 0; text-transform: none;
+    color: var(--dust); margin-top: 0.15rem;
+  }
+  .wnwm-list {
+    list-style: none; padding: 0; margin: 0.65rem 0 0;
+    display: flex; flex-direction: column; gap: 0.4rem;
+    font-family: var(--sans); font-size: 0.9rem; color: var(--ink);
+  }
+  .wnwm-list li::before { content: '—'; color: var(--dust); margin-right: 0.5rem; }
+
+  /* -------- FEAR TABLE -------- */
+  .fear-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.87rem; min-width: 42rem; }
+  .fear-table th {
+    text-align: left; padding: 0.6rem 0.8rem;
+    color: var(--slate); font-weight: 700;
+    font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fear-table td { padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--ink); line-height: 1.35; }
+  .fear-table td.act { font-family: var(--serif); font-style: italic; }
+  .fear-table td.pred { color: var(--sienna); }
+  .fear-table td.evid { color: var(--teal-deep); }
+
+  /* -------- LADDER -------- */
+  .ladder-wrap { display: grid; justify-items: center; }
+  .ladder { width: 100%; max-width: 34rem; display: flex; flex-direction: column-reverse; gap: 0.4rem; padding: 0.5rem 0; }
+  .rung {
+    display: grid; grid-template-columns: 3rem 1fr auto; gap: 0.9rem;
+    align-items: center; padding: 0.75rem 1rem;
+    background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--rule);
+    border-radius: 2px; cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .rung:hover { transform: translateX(4px); border-color: var(--sienna); }
+  .rung[data-band="safe"]    { border-left-color: var(--teal-mid); }
+  .rung[data-band="stretch"] { border-left-color: var(--wheat); }
+  .rung[data-band="bold"]    { border-left-color: var(--sienna); }
+  .rung-num { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--sienna); text-align: center; }
+  .rung-label { font-family: var(--sans); font-size: 0.92rem; color: var(--ink); }
+  .rung-tag { font-family: var(--sans); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); }
+  .rung.current { background: var(--wheat); border-color: var(--sienna); }
+  .rung.current .rung-tag { color: var(--sienna); }
+  .rung.next { background: color-mix(in oklab, var(--teal-soft) 70%, transparent); border-color: var(--teal-mid); }
+  .rung.next .rung-tag { color: var(--teal-deep); }
+  .ladder-caption { margin-top: 1rem; text-align: center; font-family: var(--sans); font-size: 0.76rem; color: var(--slate); letter-spacing: 0.06em; }
+
+  /* -------- CONTROL -------- */
+  .control { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+  @media (max-width: 640px) { .control { grid-template-columns: 1fr; } }
+  .control-panel { padding: 1.15rem 1.15rem 1.35rem; border-radius: 2px; border: 1px solid var(--rule); }
+  .control-panel.can { background: var(--teal-soft); border-color: var(--teal-mid); }
+  .control-panel.cannot { background: var(--paper); }
+  .control-title {
+    font-family: var(--sans); font-weight: 700;
+    font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+    margin-bottom: 0.65rem;
+  }
+  .control-panel.can .control-title { color: var(--teal-deep); }
+  .control-panel.cannot .control-title { color: var(--sienna); }
+  .control-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; font-family: var(--sans); font-size: 0.9rem; color: var(--ink); }
+  .control-list li { display: flex; gap: 0.5rem; align-items: baseline; }
+  .control-list li::before { content: '+'; color: var(--teal-deep); font-weight: 700; font-family: var(--sans); flex-shrink: 0; }
+  .control-panel.cannot .control-list li::before { content: '\00d7'; color: var(--sienna); }
+
+  /* -------- DIALOGUE -------- */
+  .dialogue { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; }
+  @media (max-width: 640px) {
+    .dialogue { grid-template-columns: 1fr; }
+    .dialogue-col + .dialogue-col { border-left: 0; border-top: 1px solid var(--rule); }
+  }
+  .dialogue-col { padding: 1.15rem 1.15rem 1.35rem; }
+  .dialogue-col + .dialogue-col { border-left: 1px solid var(--rule); }
+  .dialogue-col.critic { background: var(--paper); }
+  .dialogue-col.mentor { background: var(--teal-soft); }
+  .dialogue-title {
+    font-family: var(--sans); font-weight: 700;
+    font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    margin-bottom: 0.75rem; padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dialogue-col.critic .dialogue-title { color: var(--sienna); }
+  .dialogue-col.mentor .dialogue-title { color: var(--teal-deep); }
+  .dialogue-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; }
+  .dialogue-list li { font-family: var(--serif); font-style: italic; font-size: 0.98rem; color: var(--ink); line-height: 1.4; }
+  .dialogue-list li::before { content: '"'; color: var(--sienna); }
+  .dialogue-list li::after  { content: '"'; color: var(--sienna); }
+  .dialogue-col.mentor .dialogue-list li::before,
+  .dialogue-col.mentor .dialogue-list li::after { color: var(--teal-deep); }
+
+  /* -------- WEEK -------- */
+  .week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; min-width: 38rem; }
+  @media (max-width: 640px) { .week { grid-template-columns: 1fr; min-width: 0; } }
+  .day { padding: 1rem 0.85rem 1.15rem; background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid; border-radius: 2px; }
+  .day:nth-child(1) { border-top-color: var(--teal-mid); }
+  .day:nth-child(2) { border-top-color: var(--teal-mid); }
+  .day:nth-child(3) { border-top-color: var(--sienna); }
+  .day:nth-child(4) { border-top-color: var(--wheat); }
+  .day:nth-child(5) { border-top-color: var(--teal-deep); }
+  .day-name { font-family: var(--sans); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--slate); margin-bottom: 0.45rem; }
+  .day-action { font-family: var(--serif); font-size: 0.98rem; color: var(--ink); line-height: 1.35; }
+
+  /* -------- MATRIX -------- */
+  .matrix { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.87rem; min-width: 30rem; }
+  .matrix th, .matrix td { padding: 0.55rem 0.7rem; }
+  .matrix th { text-align: left; color: var(--slate); font-weight: 700; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; border-bottom: 1px solid var(--rule); }
+  .matrix th.score-h { text-align: center; }
+  .matrix td { border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+  .matrix td.name { color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 0.98rem; }
+  .matrix td.score { text-align: center; border-left: 1px solid var(--rule); color: var(--ink); font-weight: 700; }
+  .matrix td.total { color: var(--sienna); font-weight: 700; font-size: 1.05rem; text-align: center; border-left: 1px solid var(--rule); }
+  .matrix .h1, .matrix .h2, .matrix .h3, .matrix .h4 { background: color-mix(in oklab, var(--sienna) 15%, transparent); }
+  .matrix .h5, .matrix .h6, .matrix .h7 { background: color-mix(in oklab, var(--wheat) 28%, transparent); }
+  .matrix .h8, .matrix .h9, .matrix .h10 { background: color-mix(in oklab, var(--teal-mid) 28%, transparent); }
+
+  /* -------- FLOW -------- */
+  .flow { display: grid; gap: 0.5rem; min-width: 32rem; }
+  .flow-row {
+    display: grid; grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 0.65rem; align-items: center;
+    padding: 0.85rem 1rem;
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 2px;
+  }
+  .flow-cell { font-family: var(--sans); font-size: 0.9rem; color: var(--ink); }
+  .flow-cell .lbl {
+    display: block; font-size: 0.64rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--slate); font-weight: 700; margin-bottom: 0.2rem;
+  }
+  .flow-arrow { color: var(--sienna); font-family: var(--serif); font-style: italic; font-size: 1.2rem; text-align: center; }
+  @media (max-width: 640px) {
+    .flow-row { grid-template-columns: 1fr; text-align: left; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+
+  /* -------- POSITIONING -------- */
+  .positioning { padding: 1.5rem 1.4rem; background: var(--teal-soft); border-radius: 2px; }
+  .positioning p { margin: 0 0 0.85rem; font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1.55; color: var(--ink); }
+  .positioning p:last-child { margin: 0; }
+  .positioning .slot { padding: 0.05rem 0.45rem; background: var(--wheat); color: var(--ink); border-radius: 2px; font-style: normal; font-family: var(--sans); font-size: 0.88rem; font-weight: 700; }
+  .positioning .example { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--teal-mid); font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--slate); }
+  .positioning .example strong {
+    display: block; font-style: normal; font-family: var(--sans);
+    font-weight: 700; font-size: 0.66rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--teal-deep); margin-bottom: 0.35rem;
+  }
+
+  /* -------- MINI TABLE -------- */
+  .mini-table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.85rem; background: var(--paper-warm); border-radius: 2px; }
+  .mini-table th, .mini-table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  .mini-table th { color: var(--slate); font-weight: 700; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .mini-table td { color: var(--ink); line-height: 1.35; }
+
+  /* -------- PILLARS -------- */
+  .pillars { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem 0.5rem 0.5rem; }
+  .pill { padding: 0.4rem 0.85rem; background: var(--wheat-soft); color: var(--ink); border-radius: 999px; font-family: var(--serif); font-style: italic; font-size: 0.9rem; }
+
+  /* -------- PLAN -------- */
+  .plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+  @media (max-width: 720px) { .plan { grid-template-columns: repeat(2, 1fr); } }
+  .plan-week { padding: 1.1rem 1rem 1.25rem; background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid; border-radius: 2px; }
+  .plan-week:nth-child(1) { border-top-color: var(--sienna); }
+  .plan-week:nth-child(2) { border-top-color: var(--wheat); }
+  .plan-week:nth-child(3) { border-top-color: var(--teal-mid); }
+  .plan-week:nth-child(4) { border-top-color: var(--teal-deep); }
+  .plan-name { font-family: var(--sans); font-weight: 700; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--slate); margin-bottom: 0.25rem; }
+  .plan-title { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink); margin-bottom: 0.6rem; }
+  .plan-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.28rem; font-family: var(--sans); font-size: 0.84rem; color: var(--slate); }
+  .plan-list li::before { content: '— '; color: var(--dust); }
+
+  /* -------- JOURNEY -------- */
+  .journey {
+    margin-top: 4rem; padding: 2.25rem 1.75rem;
+    background: var(--teal-deep); color: var(--paper-warm); border-radius: 2px;
+  }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]) .journey { background: var(--teal-soft); color: var(--ink); }
+  }
+  :root[data-theme="dark"] .journey { background: var(--teal-soft); color: var(--ink); }
+  :root[data-theme="light"] .journey { background: var(--teal-deep); color: var(--paper-warm); }
+  .journey-title { font-family: var(--sans); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 1.25rem; }
+  .journey-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
+  @media (max-width: 720px) { .journey-row { grid-template-columns: repeat(2, 1fr); } }
+  .journey-cell { padding: 0.9rem 0.85rem 1rem; background: rgba(255,255,255,0.06); border-radius: 2px; font-family: var(--serif); font-size: 0.92rem; line-height: 1.25; opacity: 0.75; }
+  .journey-cell.current { background: var(--wheat); color: var(--ink); opacity: 1; }
+  .journey-cell .num { display: block; font-style: italic; font-size: 0.75rem; letter-spacing: 0.08em; margin-bottom: 0.35rem; opacity: 0.85; }
+
+  /* -------- CLOSE -------- */
+  .close { padding: 4rem 0 1rem; scroll-margin-top: 6.5rem; }
+  .bridge { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; padding: 1.5rem; background: var(--wheat-soft); border-radius: 2px; align-items: center; }
+  .bridge-arrow { font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--sienna); line-height: 1; }
+  .bridge p { margin: 0; font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
+  .bridge p strong { font-weight: 600; }
+
+  /* -------- SESSION MODE -------- */
+  body.session .cover,
+  body.session .section-framing,
+  body.session .section-questions,
+  body.session .pull,
+  body.session .part-questions,
+  body.session .journey { display: none; }
+  body.session .quickfind { margin-top: 1.5rem; }
+  body.session .section-diag { padding-top: 1.75rem; }
+  body.session .close { padding-top: 2rem; }
+
+  /* -------- KBD -------- */
+  .kbd-overlay {
+    position: fixed; inset: 0;
+    background: color-mix(in oklab, var(--ink) 45%, transparent);
+    display: none; align-items: center; justify-content: center;
+    z-index: 200; padding: 1rem;
+  }
+  .kbd-overlay.open { display: flex; }
+  .kbd-card {
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 3px; padding: 1.5rem 1.75rem;
+    max-width: 30rem; width: 100%; color: var(--ink);
+    font-family: var(--sans);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .kbd-card h3 { margin: 0 0 1rem; font-family: var(--serif); font-weight: 500; font-size: 1.2rem; }
+  .kbd-card dl { display: grid; grid-template-columns: auto 1fr; gap: 0.45rem 1rem; margin: 0; font-size: 0.9rem; }
+  .kbd-card dt kbd { background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 3px; padding: 0.1rem 0.45rem; font-size: 0.75rem; color: var(--ink); font-weight: 700; }
+  .kbd-card dd { margin: 0; color: var(--slate); }
+  .kbd-card .close-hint { margin-top: 1.25rem; font-size: 0.78rem; color: var(--slate); text-align: center; }
+
+  /* -------- TOAST -------- */
+  .toast {
+    position: fixed; bottom: 1.25rem; left: 50%;
+    transform: translateX(-50%) translateY(1rem);
+    background: var(--ink); color: var(--paper);
+    font-family: var(--sans); font-size: 0.82rem;
+    padding: 0.55rem 1rem; border-radius: 2px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 150;
+  }
+  .toast.show { opacity: 0.96; transform: translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .flash, .chip, .rung { transition: none; animation: none; }
+  }
+
+  /* -------- PRINT -------- */
+  @media print {
+    :root {
+      --paper: #ffffff; --paper-warm: #ffffff;
+      --ink: #111111; --slate: #333333; --rule: #cccccc;
+      --teal-deep: #1B4340; --teal-mid: #3A6862; --teal-soft: #F0F0EA;
+      --sienna: #944527; --wheat: #C9A24B; --wheat-soft: #F5EDD9;
+    }
+    html { font-size: 12pt; background: #fff; }
+    .page { padding: 0; max-width: none; }
+    .topbar, .subnav, .tool-actions, .wheel-controls, .kbd-overlay, .toast,
+    .quickfind, .session-hint { display: none !important; }
+    .chapter { display: block !important; page-break-before: always; }
+    .chapter:first-child { page-break-before: auto; }
+    section, .tool, .part { page-break-inside: avoid; }
+    .part, .tool { page-break-before: auto; }
+    .margin-note { position: static; page-break-inside: avoid; }
+    .journey { color: #111 !important; background: #F5EDD9 !important; }
+    .journey-cell { background: #fff; opacity: 1; border: 1px solid #ddd; }
+    .journey-cell.current { background: #C9A24B; }
   }
 </style>
-<div class="wrap">
-  <div class="brand">Beyond <em>by Vera</em></div>
-  <h1>Career Clarity</h1>
-  <p class="deck">A coach's field manual — six chapters, built to be used in the room, not read afterwards.</p>
 
-  <div class="eyebrow">Chapters</div>
-  <ul class="chapters">
-    <li>
-      <a class="chapter" href="chapters/01-understanding-stuckness.html">
-        <span class="num">I.</span>
-        <span>
-          <span class="title">Understanding the Stuckness</span>
-          <span class="subtitle">Four diagnostic tools for the first honest look</span>
-        </span>
-        <span class="arrow">→</span>
-      </a>
-    </li>
-    <li>
-      <a class="chapter" href="chapters/02-confidence-visibility.html">
-        <span class="num">II.</span>
-        <span>
-          <span class="title">Confidence and Visibility</span>
-          <span class="subtitle">Fifty-six tools across twelve parts — hesitation to sustainable visibility</span>
-        </span>
-        <span class="arrow">→</span>
-      </a>
-    </li>
-    <li><span class="chapter planned"><span class="num">III.</span><span><span class="title">Strengths and Possibilities</span><span class="subtitle">Planned</span></span><span class="status">Soon</span></span></li>
-    <li><span class="chapter planned"><span class="num">IV.</span><span><span class="title">Exploring and Evaluating Options</span><span class="subtitle">Planned</span></span><span class="status">Soon</span></span></li>
-    <li><span class="chapter planned"><span class="num">V.</span><span><span class="title">Fear, Testing and Evidence</span><span class="subtitle">Planned</span></span><span class="status">Soon</span></span></li>
-    <li><span class="chapter planned"><span class="num">VI.</span><span><span class="title">Deciding and the Transition Plan</span><span class="subtitle">Planned</span></span><span class="status">Soon</span></span></li>
-  </ul>
+<header class="topbar" role="banner">
+  <div class="topbar-brand">
+    Career Clarity
+    <span class="sep">/</span>
+    <span class="loc">A coach's field manual</span>
+  </div>
+  <nav class="chapter-tabs" aria-label="Chapters">
+    <a class="chapter-tab" data-chapter="1" href="#chapter-1">
+      <span class="chapter-tab-num">I</span>
+      <span class="chapter-tab-title">The Stuckness<small>Diagnostic tools</small></span>
+    </a>
+    <a class="chapter-tab" data-chapter="2" href="#chapter-2">
+      <span class="chapter-tab-num">II</span>
+      <span class="chapter-tab-title">Confidence &amp; Visibility<small>56 tools · 12 parts</small></span>
+    </a>
+  </nav>
+  <div class="topbar-tools">
+    <button class="topbar-btn" id="sessionBtn" title="Session mode (S)">Session</button>
+    <button class="topbar-btn" id="themeBtn"   title="Theme (T)">Theme</button>
+    <button class="topbar-btn" onclick="window.print()" title="Print (P)">Print</button>
+    <button class="topbar-btn" id="helpBtn"    title="Keyboard shortcuts (?)">?</button>
+  </div>
+</header>
 
-  <div class="note">Open any chapter, press <b>?</b> for keyboard shortcuts, and <b>S</b> for session mode. The manual is designed to be used live.</div>
+<nav class="subnav" data-chapter="1" aria-label="Chapter one sections">
+  <div class="subnav-inner">
+    <a href="#c1-section-diag"      data-nav>Diagnostic <span class="k">D</span></a>
+    <a href="#c1-section-questions" data-nav>Questions <span class="k">Q</span></a>
+    <a href="#c1-tool-1"            data-nav>Reality <span class="k">1</span></a>
+    <a href="#c1-tool-2"            data-nav>Energy <span class="k">2</span></a>
+    <a href="#c1-tool-3"            data-nav>Wheel <span class="k">3</span></a>
+    <a href="#c1-tool-4"            data-nav>WNWM <span class="k">4</span></a>
+    <a href="#c1-section-close"     data-nav>Close <span class="k">C</span></a>
+  </div>
+</nav>
+
+<nav class="subnav" data-chapter="2" aria-label="Chapter two sections">
+  <div class="subnav-inner">
+    <a href="#c2-section-diag"       data-nav>Diagnostic <span class="k">D</span></a>
+    <a href="#c2-part-hesitation"    data-nav>Hesitation <span class="k">1</span></a>
+    <a href="#c2-part-confidence"    data-nav>Confidence <span class="k">2</span></a>
+    <a href="#c2-part-comparison"    data-nav>Comparison <span class="k">3</span></a>
+    <a href="#c2-part-positioning"   data-nav>Positioning <span class="k">4</span></a>
+    <a href="#c2-part-message"       data-nav>Message <span class="k">5</span></a>
+    <a href="#c2-part-judgment"      data-nav>Judgment <span class="k">6</span></a>
+    <a href="#c2-part-perfectionism" data-nav>Perfectionism <span class="k">7</span></a>
+    <a href="#c2-part-exposure"      data-nav>Exposure <span class="k">8</span></a>
+    <a href="#c2-part-consistency"   data-nav>Consistency <span class="k">9</span></a>
+    <a href="#c2-part-opportunity"   data-nav>Opportunity <span class="k">O</span></a>
+    <a href="#c2-section-close"      data-nav>Close <span class="k">C</span></a>
+  </div>
+</nav>
+
+<main class="page">
+  <article class="chapter" id="chapter-1" data-chapter="1">
+
+  <!-- ================================================================
+       COVER
+       ================================================================ -->
+  <header class="cover">
+    <div class="cover-mark">
+      <span class="brand">Career Clarity</span>
+      <span class="eyebrow">A coach's field manual</span>
+    </div>
+
+    <div class="cover-chapter">
+      <div class="cover-num">I.</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:0.5rem;">Chapter One &middot; Stage One</div>
+        <h1 class="cover-title">Understanding the Stuckness</h1>
+      </div>
+    </div>
+
+    <p class="cover-deck">
+      Before a client can move, they need to see clearly what is holding them.
+      This chapter gives you four instruments for that first, honest look —
+      to help the client turn a vague sense that "something is off" into a
+      specific, workable diagnosis you can build the rest of the coaching on.
+    </p>
+
+    <div class="cover-meta">
+      <div><strong>Use when</strong>The client cannot yet name why they feel stuck.</div>
+      <div><strong>Time in session</strong>45 – 75 minutes, depending on the tool.</div>
+      <div><strong>Outcome</strong>A specific, named source of dissatisfaction.</div>
+      <div><strong>Bridges to</strong>Chapter Two — Success and Values.</div>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       QUICKFIND — in-session lookup, right below the topbar
+       ================================================================ -->
+  <section class="quickfind" aria-label="Quick find">
+    <div class="quickfind-head">
+      <div>
+        <span class="eyebrow">Quick find &middot; in-session lookup</span>
+        <h2>When the client says…</h2>
+      </div>
+      <div class="quickfind-help">
+        Click a phrase to jump to the right tool. Press <kbd>/</kbd> to focus, <kbd>?</kbd> for all shortcuts.
+      </div>
+    </div>
+    <div class="quickfind-chips">
+      <button class="chip" data-jump="#c1-tool-1">I don't know why I feel stuck <small>Reality</small></button>
+      <button class="chip" data-jump="#c1-tool-1">Everything feels wrong <small>Reality</small></button>
+      <button class="chip" data-jump="#c1-tool-2">I'm exhausted, I don't know by what <small>Energy</small></button>
+      <button class="chip" data-jump="#c1-tool-3">I need to see it to think about it <small>Wheel</small></button>
+      <button class="chip" data-jump="#c1-tool-4">I just want to leave <small>WNWM</small></button>
+      <button class="chip" data-jump="#c1-tool-4">There's nothing here for me <small>WNWM</small></button>
+      <button class="chip" data-jump="#c1-section-questions">I don't know where to start <small>Questions</small></button>
+    </div>
+    <p class="session-hint">Session mode is on. Framing and pull-quotes are hidden. Press <kbd>S</kbd> to exit.</p>
+  </section>
+
+  <!-- ================================================================
+       FRAMING
+       ================================================================ -->
+  <section class="section-framing">
+    <div class="section-head">
+      <span class="section-num">01 &middot; Framing</span>
+      <h2 class="section-title">The job of this chapter</h2>
+      <p class="section-lede">
+        A client who is stuck often arrives already fluent in what is
+        <em>wrong</em>, but not yet fluent in why. Chapter One slows that
+        conversation down. The tools here are diagnostic, not directional —
+        their purpose is only to locate the ache.
+      </p>
+    </div>
+
+    <div class="body">
+      <div class="prose">
+        <h3>The coaching outcome</h3>
+        <p>
+          Support a client in moving from feeling stuck, uncertain, or
+          disconnected from their career to choosing a clearer direction and
+          creating practical next steps. Chapter One serves the first half of
+          that arc: seeing the situation clearly enough that a direction can
+          eventually emerge.
+        </p>
+
+        <h3>Example client situation</h3>
+        <p>
+          A senior professional had reached a point where their role looked
+          successful from the outside but no longer felt meaningful. Through
+          coaching, they clarified what mattered most, identified the kind of
+          work and environment they wanted, explored possible career directions
+          and created a practical transition plan.
+        </p>
+        <p>
+          <em>Outcome:</em> greater clarity, renewed confidence, and a decision
+          aligned with their values.
+        </p>
+
+        <h3>What this chapter is not</h3>
+        <p>
+          It is not a change-making chapter. Not yet. Resist the pull — yours
+          and the client's — to jump into options, values, or action plans before
+          the stuckness is properly named. Skipping this stage is the most common
+          reason later sessions stall.
+        </p>
+      </div>
+
+      <aside class="margin-note">
+        <span class="label">Coach's note</span>
+        Watch for the client who wants to "get to the solution."
+        Their urgency is often the very pattern producing the stuckness.
+        Slow the room down. One well-diagnosed problem beats three impatient plans.
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       DIAGNOSTIC ROUTER
+       ================================================================ -->
+  <section id="c1-section-diag" class="section-diag">
+    <div class="section-head">
+      <span class="section-num">02 &middot; When to open this chapter</span>
+      <h2 class="section-title">If the client says this, reach for these tools</h2>
+      <p class="section-lede">
+        Match the words you hear in the first ten minutes to the row below.
+        Click a row to jump to the tool it points to.
+      </p>
+    </div>
+
+    <div class="diag">
+      <div class="diag-row" data-jump="#c1-tool-1">
+        <div class="diag-quote">I feel stuck, but I don't know why.</div>
+        <div class="diag-tools">
+          <strong>Reach for</strong>
+          Current Reality Mapping &middot; Wheel of Career &middot; Working, Not Working, Missing &middot; Energy Audit
+        </div>
+      </div>
+      <div class="diag-row" data-jump="#c1-tool-1">
+        <div class="diag-quote">Everything feels wrong, and I can't explain what.</div>
+        <div class="diag-tools">
+          <strong>Reach for</strong>
+          Current Reality Mapping — build a shared vocabulary first, then narrow.
+        </div>
+      </div>
+      <div class="diag-row" data-jump="#c1-tool-2">
+        <div class="diag-quote">I'm exhausted, but I can't tell you exactly by what.</div>
+        <div class="diag-tools">
+          <strong>Reach for</strong>
+          Energy Audit — two weeks of tracking before the next session.
+        </div>
+      </div>
+      <div class="diag-row" data-jump="#c1-tool-3">
+        <div class="diag-quote">I want to see it — I can't hold this in my head.</div>
+        <div class="diag-tools">
+          <strong>Reach for</strong>
+          Wheel of Career — a single-page visual they can sit with.
+        </div>
+      </div>
+      <div class="diag-row" data-jump="#c1-tool-4">
+        <div class="diag-quote">I just want to leave. There's nothing here for me.</div>
+        <div class="diag-tools">
+          <strong>Reach for</strong>
+          Working, Not Working, Missing — check whether "all of it" is really all of it.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       COACHING QUESTIONS
+       ================================================================ -->
+  <section id="c1-section-questions" class="section-questions">
+    <div class="section-head">
+      <span class="section-num">03 &middot; Session-opening questions</span>
+      <h2 class="section-title">Ask before you reach for any tool</h2>
+      <p class="section-lede">
+        Any of these can open the chapter. Choose two or three; let the
+        client's answer decide the next. Do not run the whole list — the
+        goal is a real conversation, not a questionnaire.
+      </p>
+    </div>
+
+    <ul class="qs">
+      <li>What feels most difficult about your current situation?</li>
+      <li>When did you first notice that the role no longer felt right?</li>
+      <li>What are you tolerating that you no longer want to tolerate?</li>
+      <li>What is missing from your work?</li>
+      <li>Which parts of your work still feel satisfying?</li>
+      <li>What have you already tried?</li>
+      <li>What would happen if nothing changed for another year?</li>
+      <li>What do you believe is keeping you stuck?</li>
+    </ul>
+  </section>
+
+  <div class="pull">
+    <p>Clarity does not begin with a plan. It begins with an accurate name for what is quietly wrong.</p>
+    <cite>Working principle &middot; Chapter One</cite>
+  </div>
+
+  <!-- ================================================================
+       TOOL 1 — CURRENT REALITY MAPPING
+       ================================================================ -->
+  <section id="c1-tool-1" class="tool">
+    <div class="tool-header">
+      <div class="tool-index">01</div>
+      <div>
+        <div class="tool-kicker">Tool one &middot; Diagnostic</div>
+        <h2 class="tool-name">Current Reality Mapping</h2>
+      </div>
+      <div class="tool-actions">
+        <button class="tool-btn" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <dl class="tool-meta">
+      <div>
+        <dt>What it is</dt>
+        <dd>A structured 1–10 scan across ten dimensions of the client's working life.</dd>
+      </div>
+      <div>
+        <dt>Best used when</dt>
+        <dd>The client says "everything feels wrong" but cannot say exactly what.</dd>
+      </div>
+      <div>
+        <dt>Outcome</dt>
+        <dd>General frustration becomes a specific, named problem to work with.</dd>
+      </div>
+    </dl>
+
+    <div class="body">
+      <div class="prose">
+        <h3>How to use it</h3>
+        <p>
+          Read the ten areas below out loud. For each one, ask the client
+          for a score from 1 to 10 — 1 is deeply unsatisfying, 10 is fully
+          right. Do not let them qualify or explain yet; get the numbers
+          first, then explore.
+        </p>
+        <p>Once the ten scores are on the page, ask, in this order:</p>
+
+        <h3>Follow-up questions</h3>
+        <p>
+          <em>Why did you give this score?</em> — before defending or
+          justifying the number, ask what evidence produced it.<br>
+          <em>What would move this by one point?</em> — the smallest useful
+          improvement is more revealing than the ideal state.<br>
+          <em>Which area is affecting the others most?</em> — often one low
+          score is quietly dragging several others down.<br>
+          <em>Which one needs attention first?</em> — this is where the
+          coaching will start.
+        </p>
+      </div>
+
+      <aside class="margin-note">
+        <span class="label">Watch for</span>
+        A client who scores everything a 4 or a 5 is often flattening the
+        picture to avoid the sharpest problem. Ask which area they were
+        most tempted to lie about.
+      </aside>
+    </div>
+
+    <div class="tool-visual" aria-label="Current Reality Mapping — sample scores">
+      <div class="bars">
+        <div class="bar-row">
+          <span class="bar-label">Role</span>
+          <span class="bar-track"><span class="bar-fill" style="width: 60%"></span></span>
+          <span class="bar-score"><b>6</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Responsibilities</span>
+          <span class="bar-track"><span class="bar-fill" style="width: 70%"></span></span>
+          <span class="bar-score"><b>7</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Motivation</span>
+          <span class="bar-track"><span class="bar-fill low" style="width: 30%"></span></span>
+          <span class="bar-score"><b>3</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Leadership</span>
+          <span class="bar-track"><span class="bar-fill" style="width: 60%"></span></span>
+          <span class="bar-score"><b>6</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Relationships</span>
+          <span class="bar-track"><span class="bar-fill" style="width: 70%"></span></span>
+          <span class="bar-score"><b>7</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Compensation</span>
+          <span class="bar-track"><span class="bar-fill" style="width: 80%"></span></span>
+          <span class="bar-score"><b>8</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Growth</span>
+          <span class="bar-track"><span class="bar-fill mid" style="width: 40%"></span></span>
+          <span class="bar-score"><b>4</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Meaning</span>
+          <span class="bar-track"><span class="bar-fill low" style="width: 30%"></span></span>
+          <span class="bar-score"><b>3</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Work environment</span>
+          <span class="bar-track"><span class="bar-fill mid" style="width: 50%"></span></span>
+          <span class="bar-score"><b>5</b>/10</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Work–life balance</span>
+          <span class="bar-track"><span class="bar-fill mid" style="width: 40%"></span></span>
+          <span class="bar-score"><b>4</b>/10</span>
+        </div>
+        <div class="bar-scale" aria-hidden="true">
+          <span></span>
+          <span class="bar-scale-track"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></span>
+          <span></span>
+        </div>
+      </div>
+      <p class="tool-visual-cap">Illustrative — a senior professional who "looks successful"</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       TOOL 2 — ENERGY AUDIT
+       ================================================================ -->
+  <section id="c1-tool-2" class="tool">
+    <div class="tool-header">
+      <div class="tool-index">02</div>
+      <div>
+        <div class="tool-kicker">Tool two &middot; Between-session</div>
+        <h2 class="tool-name">Energy Audit</h2>
+      </div>
+      <div class="tool-actions">
+        <button class="tool-btn" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <dl class="tool-meta">
+      <div>
+        <dt>What it is</dt>
+        <dd>A one-to-two-week log of the tasks, people, and situations that give or take energy.</dd>
+      </div>
+      <div>
+        <dt>Best used when</dt>
+        <dd>The client feels exhausted and disengaged but cannot say which parts of the role no longer fit.</dd>
+      </div>
+      <div>
+        <dt>Outcome</dt>
+        <dd>A clear picture of what to move toward — and what to redesign, delegate or leave behind.</dd>
+      </div>
+    </dl>
+
+    <div class="body">
+      <div class="prose">
+        <h3>How to run it</h3>
+        <p>
+          Ask the client to track their working days for one or two weeks.
+          At the end of each day, they place each meeting, task, person,
+          environment, and decision into one of three columns:
+          <em>energising</em>, <em>neutral</em>, or <em>draining</em>.
+        </p>
+        <p>
+          They should notice what time of day the entry happened, how long
+          it lasted, and what level of responsibility it involved. Then, at
+          the next session, walk through the log together.
+        </p>
+
+        <h3>Questions in the follow-up session</h3>
+        <p>
+          What patterns do you notice? What type of work gives you energy?
+          What drains you even when you perform well? What could be reduced,
+          delegated, or redesigned? What needs to be present in your next
+          role?
+        </p>
+      </div>
+
+      <aside class="margin-note">
+        <span class="label">Coach's note</span>
+        Draining does not mean bad. Some draining work is meaningful and
+        worth doing. The audit shows the ratio — and whether the ratio
+        can be lived with.
+      </aside>
+    </div>
+
+    <div class="tool-visual" aria-label="Energy Audit — sample entries">
+      <div class="energy">
+        <div class="energy-col up">
+          <div class="energy-cat">
+            <span class="energy-cat-name">Energising</span>
+            <span class="energy-cat-glyph">move toward</span>
+          </div>
+          <ul class="energy-list">
+            <li>Deep 1:1 client work</li>
+            <li>Mentoring a junior on strategy</li>
+            <li>Writing the quarterly narrative</li>
+            <li>Small-group workshops</li>
+            <li>Early mornings, no meetings</li>
+          </ul>
+        </div>
+        <div class="energy-col mid">
+          <div class="energy-cat">
+            <span class="energy-cat-name">Neutral</span>
+            <span class="energy-cat-glyph">audit, then decide</span>
+          </div>
+          <ul class="energy-list">
+            <li>Weekly team stand-up</li>
+            <li>Email triage</li>
+            <li>Quarterly OKR review</li>
+            <li>Recurring vendor calls</li>
+            <li>Admin and expenses</li>
+          </ul>
+        </div>
+        <div class="energy-col down">
+          <div class="energy-cat">
+            <span class="energy-cat-name">Draining</span>
+            <span class="energy-cat-glyph">reduce, redesign, delegate</span>
+          </div>
+          <ul class="energy-list">
+            <li>Cross-team escalations</li>
+            <li>Political stakeholder meetings</li>
+            <li>Board reporting cycles</li>
+            <li>All-day back-to-back calls</li>
+            <li>Long commute days</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tool-visual-cap">A week's entries from a senior client — patterns emerge, not single events</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       TOOL 3 — WHEEL OF CAREER (interactive)
+       ================================================================ -->
+  <section id="c1-tool-3" class="tool">
+    <div class="tool-header">
+      <div class="tool-index">03</div>
+      <div>
+        <div class="tool-kicker">Tool three &middot; Live-scorable visual</div>
+        <h2 class="tool-name">Wheel of Career</h2>
+      </div>
+      <div class="tool-actions">
+        <button class="tool-btn" onclick="copyScores()">Copy scores</button>
+        <button class="tool-btn" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <dl class="tool-meta">
+      <div>
+        <dt>What it is</dt>
+        <dd>A visual satisfaction map across ten career dimensions.</dd>
+      </div>
+      <div>
+        <dt>Best used when</dt>
+        <dd>The client thinks visually — or is struggling to articulate their dissatisfaction verbally.</dd>
+      </div>
+      <div>
+        <dt>Outcome</dt>
+        <dd>The imbalance becomes literally visible; the shape does the persuading.</dd>
+      </div>
+    </dl>
+
+    <div class="body">
+      <div class="prose">
+        <h3>How to use it</h3>
+        <p>
+          Read each of the ten categories. The client scores from 1 to 10.
+          <strong>Click any point along an axis in the wheel below to set that dimension's score</strong> —
+          the polygon and readout update live. Share your screen with the
+          client, or turn the laptop toward them.
+        </p>
+
+        <h3>Follow-up questions</h3>
+        <p>
+          What stands out? Which score surprises you? Which area is creating
+          the most dissatisfaction? Which single improvement would have the
+          greatest impact — not the biggest score, but the biggest ripple?
+        </p>
+      </div>
+
+      <aside class="margin-note">
+        <span class="label">Coach's note</span>
+        A perfectly-round low wheel (all fours) is not a wheel to be
+        fixed — it is often a life that has never asked for more. That is
+        a different conversation. Head toward values, not tasks.
+      </aside>
+    </div>
+
+    <div class="tool-visual" aria-label="Wheel of Career — interactive">
+      <div class="wheel-wrap">
+
+        <div class="wheel-frame">
+          <svg id="wheel" viewBox="0 0 500 460" role="img" aria-labelledby="wheelTitle">
+            <title id="wheelTitle">Wheel of Career — click any axis to score</title>
+
+            <!-- grid decagons at 2/4/6/8/10 -->
+            <polygon class="grid"       points="250,198 268.81,192.89 280.44,207.99 280.44,252.01 268.81,267.11 250,262 231.19,267.11 219.56,252.01 219.56,207.99 231.19,192.89"/>
+            <polygon class="grid"       points="250,166 287.62,155.78 310.87,185.99 310.87,274.01 287.62,304.22 250,294 212.38,304.22 189.13,274.01 189.13,185.99 212.38,155.78"/>
+            <polygon class="grid"       points="250,134 306.43,118.67 341.31,163.98 341.31,296.02 306.43,341.33 250,326 193.57,341.33 158.69,296.02 158.69,163.98 193.57,118.67"/>
+            <polygon class="grid"       points="250,102 325.24,81.56 371.74,141.98 371.74,318.02 325.24,378.44 250,358 174.76,378.44 128.26,318.02 128.26,141.98 174.76,81.56"/>
+            <polygon class="grid outer" points="250,70 344.05,44.44 402.17,119.97 402.17,340.03 344.05,415.56 250,390 155.95,415.56 97.83,340.03 97.83,119.97 155.95,44.44"/>
+
+            <!-- visible axes -->
+            <line class="axis" x1="250" y1="230" x2="250"    y2="70"/>
+            <line class="axis" x1="250" y1="230" x2="344.05" y2="100.56"/>
+            <line class="axis" x1="250" y1="230" x2="402.17" y2="180.56"/>
+            <line class="axis" x1="250" y1="230" x2="402.17" y2="279.44"/>
+            <line class="axis" x1="250" y1="230" x2="344.05" y2="359.44"/>
+            <line class="axis" x1="250" y1="230" x2="250"    y2="390"/>
+            <line class="axis" x1="250" y1="230" x2="155.95" y2="359.44"/>
+            <line class="axis" x1="250" y1="230" x2="97.83"  y2="279.44"/>
+            <line class="axis" x1="250" y1="230" x2="97.83"  y2="180.56"/>
+            <line class="axis" x1="250" y1="230" x2="155.95" y2="100.56"/>
+
+            <!-- ticks along top axis -->
+            <text class="tick" x="255" y="200">2</text>
+            <text class="tick" x="255" y="168">4</text>
+            <text class="tick" x="255" y="136">6</text>
+            <text class="tick" x="255" y="104">8</text>
+            <text class="tick" x="255" y="72">10</text>
+
+            <!-- INVISIBLE clickable axis strips (wider) -->
+            <g id="hits">
+              <line class="axis-hit" data-axis="0" x1="250" y1="230" x2="250"    y2="70"/>
+              <line class="axis-hit" data-axis="1" x1="250" y1="230" x2="344.05" y2="100.56"/>
+              <line class="axis-hit" data-axis="2" x1="250" y1="230" x2="402.17" y2="180.56"/>
+              <line class="axis-hit" data-axis="3" x1="250" y1="230" x2="402.17" y2="279.44"/>
+              <line class="axis-hit" data-axis="4" x1="250" y1="230" x2="344.05" y2="359.44"/>
+              <line class="axis-hit" data-axis="5" x1="250" y1="230" x2="250"    y2="390"/>
+              <line class="axis-hit" data-axis="6" x1="250" y1="230" x2="155.95" y2="359.44"/>
+              <line class="axis-hit" data-axis="7" x1="250" y1="230" x2="97.83"  y2="279.44"/>
+              <line class="axis-hit" data-axis="8" x1="250" y1="230" x2="97.83"  y2="180.56"/>
+              <line class="axis-hit" data-axis="9" x1="250" y1="230" x2="155.95" y2="100.56"/>
+            </g>
+
+            <!-- hover preview dot -->
+            <circle id="preview" class="cursor-preview" r="6" cx="-50" cy="-50" style="display:none"/>
+
+            <!-- filled score polygon -->
+            <polygon id="wheelPoly" class="plot" points=""/>
+
+            <!-- score dots (positions and classes set by JS) -->
+            <g id="dots"></g>
+
+            <!-- center dot -->
+            <circle class="center" cx="250" cy="230" r="3"/>
+
+            <!-- labels -->
+            <text class="lbl" x="250" y="52"  text-anchor="middle">Purpose</text>
+            <text class="lbl" x="358" y="90"  text-anchor="start">Income</text>
+            <text class="lbl" x="412" y="184" text-anchor="start">Growth</text>
+            <text class="lbl" x="412" y="283" text-anchor="start">Recognition</text>
+            <text class="lbl" x="358" y="380" text-anchor="start">Autonomy</text>
+            <text class="lbl" x="250" y="418" text-anchor="middle">Leadership</text>
+            <text class="lbl" x="142" y="380" text-anchor="end">Relationships</text>
+            <text class="lbl" x="88"  y="283" text-anchor="end">Creativity</text>
+            <text class="lbl" x="88"  y="184" text-anchor="end">Flexibility</text>
+            <text class="lbl" x="142" y="90"  text-anchor="end">Well-being</text>
+          </svg>
+
+          <div class="wheel-controls">
+            <button class="wheel-btn primary" onclick="clearWheel()">New client</button>
+            <button class="wheel-btn" onclick="resetWheel()">Load example</button>
+          </div>
+          <div class="wheel-legend" aria-hidden="true">
+            <span><span class="swatch high"></span>8 – 10 &middot; alive</span>
+            <span><span class="swatch mid"></span>5 – 7 &middot; workable</span>
+            <span><span class="swatch low"></span>1 – 4 &middot; needs attention</span>
+          </div>
+        </div>
+
+        <div class="wheel-readout" aria-live="polite">
+          <div class="wheel-readout-head">
+            <span>Scores</span>
+            <span class="total">Total <b id="totalScore">51</b>/100</span>
+          </div>
+          <ul id="readoutList"></ul>
+          <p class="wheel-hint">Click a row to reset a single axis</p>
+        </div>
+
+      </div>
+      <p class="tool-visual-cap">Click along any axis to score — from centre (1) to outer edge (10)</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       TOOL 4 — WORKING / NOT WORKING / MISSING
+       ================================================================ -->
+  <section id="c1-tool-4" class="tool">
+    <div class="tool-header">
+      <div class="tool-index">04</div>
+      <div>
+        <div class="tool-kicker">Tool four &middot; Fast, verbal</div>
+        <h2 class="tool-name">Working, Not Working, Missing</h2>
+      </div>
+      <div class="tool-actions">
+        <button class="tool-btn" onclick="window.print()">Print</button>
+      </div>
+    </div>
+
+    <dl class="tool-meta">
+      <div>
+        <dt>What it is</dt>
+        <dd>A three-column reflection that separates what to preserve, remove, and add.</dd>
+      </div>
+      <div>
+        <dt>Best used when</dt>
+        <dd>The client sees the whole situation as bad — or believes resignation is the only option.</dd>
+      </div>
+      <div>
+        <dt>Outcome</dt>
+        <dd>A more accurate picture: something is worth keeping, something is negotiable, something is truly absent.</dd>
+      </div>
+    </dl>
+
+    <div class="body">
+      <div class="prose">
+        <h3>How to use it</h3>
+        <p>
+          Ask the three questions in order, without letting the client
+          re-enter one column while writing in another. Complete the
+          <em>Working</em> column first — it is the hardest for a stuck
+          client, and setting the tone of what is worth honouring changes
+          the rest of the conversation.
+        </p>
+        <p>
+          Then <em>Not Working</em>. Then <em>Missing</em> — this is often
+          the most revealing column, because it names what is absent rather
+          than what is broken. What is absent is usually what the next
+          chapter of coaching is about.
+        </p>
+      </div>
+      <aside class="margin-note">
+        <span class="label">Watch for</span>
+        A client whose "Missing" column is longer than the other two
+        combined is not primarily dissatisfied — they are under-fed.
+        Consider whether Chapter Three (values &amp; success) should come
+        before any change conversation.
+      </aside>
+    </div>
+
+    <div class="tool-visual" aria-label="Working, Not Working, Missing — sample entries">
+      <div class="wnwm">
+        <div class="wnwm-col good">
+          <div class="wnwm-head">Working
+            <span class="wnwm-sub">what is worth keeping</span>
+          </div>
+          <ul class="wnwm-list">
+            <li>Salary and stability</li>
+            <li>Trusted, close-knit team</li>
+            <li>External reputation</li>
+            <li>Flexible schedule</li>
+            <li>Strong manager relationship</li>
+          </ul>
+        </div>
+        <div class="wnwm-col bad">
+          <div class="wnwm-head">Not working
+            <span class="wnwm-sub">what causes frustration</span>
+          </div>
+          <ul class="wnwm-list">
+            <li>Lack of autonomy on strategy</li>
+            <li>Organisational politics</li>
+            <li>Repetitive, low-craft work</li>
+            <li>Approval-heavy culture</li>
+            <li>Being the "reliable one" by default</li>
+          </ul>
+        </div>
+        <div class="wnwm-col miss">
+          <div class="wnwm-head">Missing
+            <span class="wnwm-sub">what is needed but absent</span>
+          </div>
+          <ul class="wnwm-list">
+            <li>Creative, generative work</li>
+            <li>A larger sense of meaning</li>
+            <li>Real developmental challenge</li>
+            <li>Peers at their own level</li>
+            <li>Room to say no</li>
+          </ul>
+        </div>
+      </div>
+      <p class="tool-visual-cap">Complete the columns in order — do not jump between them</p>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       CLOSE
+       ================================================================ -->
+  <section id="c1-section-close" class="close">
+    <div class="section-head">
+      <span class="section-num">Closing the chapter</span>
+      <h2 class="section-title">Before you move on</h2>
+      <p class="section-lede">
+        A chapter closes properly when the client can complete these three
+        sentences without hedging. If they can't yet, do not push to the
+        next chapter — one more session in the stuckness will save three
+        later.
+      </p>
+    </div>
+
+    <ul class="qs" style="margin-bottom: 2.25rem;">
+      <li>The part of my work that feels most alive right now is…</li>
+      <li>The part I have been quietly tolerating is…</li>
+      <li>The area I want to look at first, honestly, is…</li>
+    </ul>
+
+    <div class="bridge">
+      <div class="bridge-arrow">→</div>
+      <p>
+        <strong>Next: Chapter Two — Separating External Success from Internal Fulfilment.</strong>
+        Once the stuckness has a name, the next question is whose definition
+        of success the client has been living by.
+      </p>
+    </div>
+
+    <div class="journey" aria-label="The six-session career clarity journey">
+      <p class="journey-title">The six-session journey &middot; you are here</p>
+      <div class="journey-row">
+        <div class="journey-cell current"><span class="num">I.</span>Understanding the stuckness</div>
+        <div class="journey-cell"><span class="num">II.</span>Clarifying values &amp; redefining success</div>
+        <div class="journey-cell"><span class="num">III.</span>Strengths &amp; possibilities</div>
+        <div class="journey-cell"><span class="num">IV.</span>Exploring &amp; evaluating options</div>
+        <div class="journey-cell"><span class="num">V.</span>Fear, testing &amp; evidence</div>
+        <div class="journey-cell"><span class="num">VI.</span>Deciding &amp; the transition plan</div>
+      </div>
+    </div>
+  </section>
+
+
+  </article>
+  <article class="chapter" id="chapter-2" data-chapter="2">
+
+  <!-- ================================================================ COVER -->
+  <header class="cover">
+    <div class="cover-mark">
+      <span class="brand">Career Clarity</span>
+      <span class="eyebrow">A coach's field manual</span>
+    </div>
+
+    <div class="cover-chapter">
+      <div class="cover-num">II.</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:0.5rem;">Chapter Two &middot; Stage Two</div>
+        <h1 class="cover-title">Confidence and Visibility</h1>
+      </div>
+    </div>
+
+    <p class="cover-deck">
+      Once the client has a clearer sense of what they want, the next
+      barrier is being seen offering it. This chapter helps them move
+      from hesitation, self-doubt and fear of being visible to a
+      grounded, consistent way of putting themselves and their work
+      into the world.
+    </p>
+
+    <div class="cover-meta">
+      <div><strong>Use when</strong>The client knows the direction — but is quietly holding back.</div>
+      <div><strong>Time in session</strong>60 – 90 minutes, or a series of shorter sessions.</div>
+      <div><strong>Outcome</strong>Grounded self-trust, clearer positioning, sustainable visibility.</div>
+      <div><strong>Bridges to</strong>Chapter Three — Strengths, opportunity &amp; action.</div>
+    </div>
+  </header>
+
+  <!-- ================================================================ QUICKFIND -->
+  <section class="quickfind" aria-label="Quick find">
+    <div class="quickfind-head">
+      <div>
+        <span class="eyebrow">Quick find &middot; in-session lookup</span>
+        <h2>When the client says…</h2>
+      </div>
+      <div class="quickfind-help">
+        Click a phrase to jump to the right tool. Press <kbd>/</kbd> to focus, <kbd>?</kbd> for all shortcuts.
+      </div>
+    </div>
+    <div class="quickfind-chips">
+      <button class="chip" data-jump="#c2-part-hesitation">I know what I want to say, but I'm afraid to say it <small>Hesitation</small></button>
+      <button class="chip" data-jump="#c2-part-confidence">I don't feel credible enough <small>Confidence</small></button>
+      <button class="chip" data-jump="#c2-part-comparison">I compare myself with everyone <small>Comparison</small></button>
+      <button class="chip" data-jump="#c2-part-positioning">I don't know how to position myself <small>Positioning</small></button>
+      <button class="chip" data-jump="#c2-part-message">I have too many things to say <small>Message</small></button>
+      <button class="chip" data-jump="#c2-part-perfectionism">I wait until everything is perfect <small>Perfectionism</small></button>
+      <button class="chip" data-jump="#c2-part-judgment">I'm afraid of judgment <small>Judgment</small></button>
+      <button class="chip" data-jump="#c2-part-consistency">I show up once and then disappear <small>Consistency</small></button>
+      <button class="chip" data-jump="#c2-part-selfpromo">I don't want to look self-promotional <small>Reframe</small></button>
+      <button class="chip" data-jump="#c2-part-exposure">I'm confident privately, not publicly <small>Exposure</small></button>
+      <button class="chip" data-jump="#c2-part-platforms">I don't know where to start <small>Platforms</small></button>
+      <button class="chip" data-jump="#c2-part-opportunity">I'm visible, but it's not leading anywhere <small>Opportunity</small></button>
+    </div>
+    <p class="session-hint">Session mode is on. Framing and part-openers are hidden. Press <kbd>S</kbd> to exit.</p>
+  </section>
+
+  <!-- ================================================================ FRAMING -->
+  <section class="section-framing">
+    <div class="section-head">
+      <span class="section-num">01 &middot; Framing</span>
+      <h2 class="section-title">The job of this chapter</h2>
+      <p class="section-lede">
+        Visibility does not require a personality transplant. The tools here
+        do not manufacture confidence — they help the client uncover the
+        evidence they already have, define what they want to be known for,
+        and take repeatable action even while fear is present.
+      </p>
+    </div>
+
+    <div class="body">
+      <div class="prose">
+        <h3>The coaching outcome</h3>
+        <p>
+          Support a client in moving from hesitation, self-doubt and fear of
+          being seen to expressing themselves more confidently, positioning
+          their work clearly, and taking consistent visibility actions.
+        </p>
+
+        <h3>Example client situation</h3>
+        <p>
+          A talented professional knew they had more to offer but hesitated
+          to speak publicly, promote their work or take up space. Through
+          coaching, they explored the fear behind the hesitation, clarified
+          how they wanted to be known, strengthened their self-trust and
+          created a consistent visibility plan.
+        </p>
+        <p>
+          <em>Outcome:</em> increased self-confidence, clearer personal
+          positioning and greater willingness to be seen.
+        </p>
+
+        <h3>What this chapter is not</h3>
+        <p>
+          It is not a personal-branding masterclass. It is not about
+          becoming louder, more extroverted, or more polished. The goal
+          is not popularity — it is that the right people can find, trust
+          and choose the client.
+        </p>
+      </div>
+
+      <aside class="margin-note">
+        <span class="label">Coach's note</span>
+        Visibility often follows action, not the other way around.
+        Do not wait for the client to feel confident before they act —
+        their next small action is often what produces the confidence
+        the previous one was waiting for.
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================================================================ DIAGNOSTIC -->
+  <section id="c2-section-diag" class="section-diag">
+    <div class="section-head">
+      <span class="section-num">02 &middot; When to open which part</span>
+      <h2 class="section-title">If the client says this, reach for this part</h2>
+      <p class="section-lede">
+        The real barrier is rarely a general lack of confidence. Match
+        the sentence you actually hear to the row below and jump to the
+        right set of tools. Do not choose a tool because it looks
+        interesting — choose the barrier first.
+      </p>
+    </div>
+
+    <div class="diag">
+      <div class="diag-row" data-jump="#c2-part-hesitation">
+        <div class="diag-quote">I know what I want to say, but I'm afraid to say it.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Fear of Visibility Mapping &middot; Fear-Setting &middot; Exposure Ladder</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-confidence">
+        <div class="diag-quote">I don't feel credible enough.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Evidence of Capability Inventory &middot; Achievement Mapping &middot; Credibility Bank</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-comparison">
+        <div class="diag-quote">I compare myself with everyone.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Comparison Trigger Audit &middot; Own-Lane Positioning &middot; Progress Against Self</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-positioning">
+        <div class="diag-quote">I don't know how to position myself.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Audience–Problem–Value Map &middot; Personal Positioning Statement &middot; Brand Pillars</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-message">
+        <div class="diag-quote">I have too many things to say.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Message Clarity Map &middot; Content Pillars &middot; One-Core-Message</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-perfectionism">
+        <div class="diag-quote">I wait until everything is perfect.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Perfectionism Audit &middot; Minimum Viable Visibility &middot; 70 Percent Rule</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-judgment">
+        <div class="diag-quote">I'm afraid of judgment.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Judgment Fear Map &middot; Inner Critic vs Inner Mentor &middot; Circle of Control</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-consistency">
+        <div class="diag-quote">I show up once and then disappear.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Weekly Rhythm &middot; Minimum Consistency Plan &middot; Friction Reduction Audit</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-selfpromo">
+        <div class="diag-quote">I don't want to look self-promotional.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Service vs Self-Promotion Reframe &middot; Contribution-Based Visibility</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-exposure">
+        <div class="diag-quote">I'm confident privately, but not publicly.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Confidence Context Map &middot; Exposure Ladder &middot; Safe Audience Practice</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-platforms">
+        <div class="diag-quote">I don't know where to start.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Visibility Baseline &middot; Platform Selection Matrix &middot; First Ten Actions</div>
+      </div>
+      <div class="diag-row" data-jump="#c2-part-opportunity">
+        <div class="diag-quote">I'm visible, but it's not leading anywhere.</div>
+        <div class="diag-tools"><strong>Reach for</strong>Visibility-to-Opportunity Map &middot; Call-to-Action Review &middot; Offer Clarity Audit</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ QUESTIONS -->
+  <section id="c2-section-questions" class="section-questions">
+    <div class="section-head">
+      <span class="section-num">03 &middot; Session-opening questions</span>
+      <h2 class="section-title">Before you reach for any tool</h2>
+      <p class="section-lede">
+        Pick two or three of these to open. Follow the client's answer
+        rather than the list. The goal is a real conversation about
+        what visibility means for them.
+      </p>
+    </div>
+
+    <ul class="qs">
+      <li>What does being visible mean to you?</li>
+      <li>What situations make you hold back?</li>
+      <li>When do you feel most confident?</li>
+      <li>When do you become smaller or quieter?</li>
+      <li>What are you afraid people may think?</li>
+      <li>What do you imagine could happen if you became more visible?</li>
+      <li>What are you protecting yourself from?</li>
+      <li>What opportunities are you currently avoiding?</li>
+      <li>What is the cost of continuing to hide?</li>
+      <li>When did you first learn that being visible could feel unsafe?</li>
+    </ul>
+  </section>
+
+  <div class="pull">
+    <p>Confidence is not the entry ticket. It is what small, repeated action leaves behind.</p>
+    <cite>Working principle &middot; Chapter Two</cite>
+  </div>
+
+  <!-- ================================================================ PART: HESITATION -->
+  <section id="c2-part-hesitation" class="part">
+    <div class="part-head">
+      <div class="part-num">I</div>
+      <div>
+        <div class="part-kicker">Part one &middot; Understand the hesitation</div>
+        <h2 class="part-title">Locate the real barrier before doing anything else</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Ask before reaching for a tool</div>
+      <ul>
+        <li>What does being visible mean to you?</li>
+        <li>What are you afraid people may think?</li>
+        <li>What opportunities are you currently avoiding?</li>
+        <li>What is the cost of continuing to hide?</li>
+      </ul>
+    </div>
+
+    <!-- Tool 1 -->
+    <article id="c2-tool-1" class="tool headline">
+      <div class="tool-header">
+        <div class="tool-index">01</div>
+        <div>
+          <div class="tool-kicker">Tool one &middot; Diagnostic</div>
+          <h3 class="tool-name">Fear of Visibility Mapping</h3>
+        </div>
+        <div class="tool-actions"><button class="tool-btn" onclick="window.print()">Print</button></div>
+      </div>
+
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A structured exploration of the fears connected to being seen.</dd></div>
+        <div><dt>Best used when</dt><dd>The client says they lack confidence but the real issue is fear of consequences.</dd></div>
+        <div><dt>Outcome</dt><dd>The specific fear behind avoidance is named.</dd></div>
+      </dl>
+
+      <div class="body">
+        <div class="prose">
+          <h3>How to use it</h3>
+          <p>
+            For each visibility action the client is avoiding, walk through
+            four columns: the action, the fear it triggers, the predicted
+            consequence, and the actual evidence for it. Do not argue with
+            the fear — write it down as they say it.
+          </p>
+          <h3>Common fears</h3>
+        </div>
+        <aside class="margin-note">
+          <span class="label">Coach's note</span>
+          The gap between "predicted consequence" and "actual evidence"
+          is the tool. Do not close it too fast — let the client see it.
+        </aside>
+      </div>
+
+      <ul class="tool-list">
+        <li>Criticism</li><li>Rejection</li><li>Failure</li>
+        <li>Looking arrogant</li><li>Being misunderstood</li>
+        <li>Being exposed as inexperienced</li><li>Success creating pressure</li>
+        <li>Family or peer judgment</li><li>Attracting conflict</li>
+        <li>Becoming responsible for larger expectations</li>
+      </ul>
+
+      <div class="tool-visual">
+        <table class="fear-table">
+          <thead>
+            <tr>
+              <th>Visibility action</th><th>Fear</th>
+              <th>Predicted consequence</th><th>Actual evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="act">Post an opinion</td>
+              <td>People will judge me</td>
+              <td class="pred">I will lose credibility</td>
+              <td class="evid">No clear evidence — last post drew supportive replies</td>
+            </tr>
+            <tr>
+              <td class="act">Speak at an event</td>
+              <td>I will freeze</td>
+              <td class="pred">People will see me as incapable</td>
+              <td class="evid">Previous presentations went well; freezing has not happened</td>
+            </tr>
+            <tr>
+              <td class="act">Message a former mentor</td>
+              <td>Being a nuisance</td>
+              <td class="pred">They will ignore me</td>
+              <td class="evid">Two previous check-ins were welcomed</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="tool-visual-cap">Ask: which fear is strongest? Is this about visibility, or safety?</p>
+      </div>
+    </article>
+
+    <!-- Tool 2 -->
+    <article id="c2-tool-2" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">02</div>
+        <div>
+          <div class="tool-kicker">Tool two &middot; Diagnostic</div>
+          <h3 class="tool-name">Confidence Context Map</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A map of the situations where the client's confidence rises or falls.</dd></div>
+        <div><dt>Best used when</dt><dd>The client believes they are "not confident" in general.</dd></div>
+        <div><dt>Outcome</dt><dd>The client sees that confidence is contextual, not fixed.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Contexts to score</h3>
+      </div>
+      <ul class="tool-list">
+        <li>One-to-one conversations</li><li>Small groups</li><li>Senior audiences</li>
+        <li>Social media</li><li>Presentations</li><li>Networking</li>
+        <li>Sales conversations</li><li>Video</li><li>Writing</li>
+        <li>Meetings</li><li>Family or peer groups</li>
+      </ul>
+      <div class="prose">
+        <p>
+          For each: <em>Where do you already feel confident? What is different in those situations?
+          Who makes you feel safer? Which strengths remain present even when confidence drops?</em>
+        </p>
+      </div>
+    </article>
+
+    <!-- Tool 3 -->
+    <article id="c2-tool-3" class="tool headline">
+      <div class="tool-header">
+        <div class="tool-index">03</div>
+        <div>
+          <div class="tool-kicker">Tool three &middot; Baseline</div>
+          <h3 class="tool-name">Visibility Baseline</h3>
+        </div>
+        <div class="tool-actions"><button class="tool-btn" onclick="window.print()">Print</button></div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>An honest 1–10 review of the client's current visibility across eight dimensions.</dd></div>
+        <div><dt>Best used when</dt><dd>The client wants to become "more visible" but hasn't defined what that means.</dd></div>
+        <div><dt>Outcome</dt><dd>A clear, honest starting point they can measure against later.</dd></div>
+      </dl>
+
+      <div class="body">
+        <div class="prose">
+          <h3>How to use it</h3>
+          <p>
+            Read the eight dimensions. For each one, ask the client for a
+            score from 1 to 10 — no explanation until every score is on the
+            page. Then ask: which two would move the most if you focused
+            attention there?
+          </p>
+        </div>
+        <aside class="margin-note">
+          <span class="label">Coach's note</span>
+          A low <em>Consistency</em> score with a high <em>Clarity</em> score
+          points to a systems problem, not a courage problem. Different tool
+          set — jump to Part 9.
+        </aside>
+      </div>
+
+      <div class="tool-visual" aria-label="Visibility Baseline — sample scores">
+        <div class="bars">
+          <div class="bar-row"><span class="bar-label">Confidence</span><span class="bar-track"><span class="bar-fill mid" style="width:50%"></span></span><span class="bar-score"><b>5</b>/10</span></div>
+          <div class="bar-row"><span class="bar-label">Clarity</span><span class="bar-track"><span class="bar-fill" style="width:70%"></span></span><span class="bar-score"><b>7</b>/10</span></div>
+          <div class="bar-row"><span class="bar-label">Consistency</span><span class="bar-track"><span class="bar-fill low" style="width:30%"></span></span><span class="bar-score"><b>3</b>/10</span></div>
+          <div class="bar-row"><span class="bar-label">Reach</span><span class="bar-track"><span class="bar-fill mid" style="width:40%"></span></span><span class="bar-score"><b>4</b>/10</span></div>
+          <div class="bar-row"><span class="bar-label">Courage</span><span class="bar-track"><span class="bar-fill mid" style="width:50%"></span></span><span class="bar-score"><b>5</b>/10</span></div>
+          <div class="bar-row"><span class="bar-label">Positioning</span><span class="bar-track"><span class="bar-fill low" style="width:30%"></span></span><span class="bar-score"><b>3</b>/10</span></div>
+          <div class="bar-row"><span class="bar-label">Engagement</span><span class="bar-track"><span class="bar-fill mid" style="width:40%"></span></span><span class="bar-score"><b>4</b>/10</span></div>
+          <div class="bar-row"><span class="bar-label">Follow-through</span><span class="bar-track"><span class="bar-fill low" style="width:20%"></span></span><span class="bar-score"><b>2</b>/10</span></div>
+          <div class="bar-scale" aria-hidden="true">
+            <span></span>
+            <span class="bar-scale-track"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></span>
+            <span></span>
+          </div>
+        </div>
+        <p class="tool-visual-cap">Illustrative — clarity is decent, but nothing is being sustained</p>
+      </div>
+
+      <div class="prose">
+        <h3>Related review areas</h3>
+      </div>
+      <ul class="tool-list">
+        <li>How often they speak in meetings</li>
+        <li>How often they share ideas</li>
+        <li>Public profiles</li>
+        <li>Content frequency</li>
+        <li>Networking activity</li>
+        <li>Speaking opportunities</li>
+        <li>Self-promotion</li>
+        <li>Asking for opportunities</li>
+        <li>Following up</li>
+        <li>Sharing achievements</li>
+      </ul>
+    </article>
+
+    <!-- Tool 4 -->
+    <article id="c2-tool-4" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">04</div>
+        <div>
+          <div class="tool-kicker">Tool four &middot; Reframe</div>
+          <h3 class="tool-name">Cost of Invisibility</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>An honest look at what continuing to hold back is quietly costing.</dd></div>
+        <div><dt>Best used when</dt><dd>Avoidance feels safer than action.</dd></div>
+        <div><dt>Outcome</dt><dd>The client sees that invisibility is also a choice — with consequences.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Costs to name</h3>
+      </div>
+      <ul class="tool-list">
+        <li>Missed opportunities</li><li>Lower recognition</li>
+        <li>Limited income</li><li>Reduced influence</li>
+        <li>Resentment</li><li>Loss of confidence</li>
+        <li>Slower career progression</li><li>Others being chosen</li>
+        <li>Ideas remaining unheard</li><li>Feeling disconnected from potential</li>
+      </ul>
+      <div class="prose">
+        <p>
+          <em>What has staying invisible already cost you? What could it cost
+          over the next year? Who misses out when you do not share your work?
+          What are you teaching yourself each time you remain silent?</em>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: CONFIDENCE -->
+  <section id="c2-part-confidence" class="part">
+    <div class="part-head">
+      <div class="part-num">II</div>
+      <div>
+        <div class="part-kicker">Part two &middot; Build evidence-based confidence</div>
+        <h2 class="part-title">Ground the client in what they already know and have done</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>What have you already accomplished?</li>
+        <li>What do people come to you for?</li>
+        <li>Which strengths do you underestimate?</li>
+        <li>Where are you more capable than you give yourself credit for?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-5" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">05</div>
+        <div>
+          <div class="tool-kicker">Tool five &middot; Evidence</div>
+          <h3 class="tool-name">Evidence of Capability Inventory</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A structured list of evidence that the client is capable, experienced and valuable.</dd></div>
+        <div><dt>Best used when</dt><dd>The client says, "Who am I to speak?"</dd></div>
+        <div><dt>Outcome</dt><dd>Confidence becomes grounded in evidence rather than positive thinking.</dd></div>
+      </dl>
+      <div class="prose"><h3>Include</h3></div>
+      <ul class="tool-list">
+        <li>Achievements</li><li>Results</li><li>Skills</li>
+        <li>Qualifications</li><li>Challenges overcome</li>
+        <li>Problems solved</li><li>Promotions</li>
+        <li>Testimonials</li><li>Client outcomes</li>
+        <li>Difficult situations handled</li>
+      </ul>
+      <div class="prose">
+        <p>
+          For each entry: <em>What did you do? What skill did it require?
+          What result did it create? What does this prove about you? Where
+          else could this capability be useful?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-6" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">06</div>
+        <div>
+          <div class="tool-kicker">Tool six &middot; Evidence</div>
+          <h3 class="tool-name">Achievement Mapping</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A detailed review of important achievements, broken down.</dd></div>
+        <div><dt>Best used when</dt><dd>The client dismisses achievements as luck or "anyone could do it."</dd></div>
+        <div><dt>Outcome</dt><dd>The client recognises their own role in creating the result.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>For each achievement, name</h3>
+        <p>
+          <em>Situation &middot; Challenge &middot; Action &middot; Strength used
+          &middot; Result &middot; Learning &middot; Future relevance.</em>
+          Do not let the client jump from Situation straight to Result —
+          the strength and action in the middle are the work.
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-7" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">07</div>
+        <div>
+          <div class="tool-kicker">Tool seven &middot; Story</div>
+          <h3 class="tool-name">Expertise Timeline</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A timeline showing how the client's expertise developed over time.</dd></div>
+        <div><dt>Best used when</dt><dd>The client doesn't see how their background forms a coherent area of expertise.</dd></div>
+        <div><dt>Outcome</dt><dd>The client identifies the story behind their authority.</dd></div>
+      </dl>
+      <div class="prose"><h3>Include across the timeline</h3></div>
+      <ul class="tool-list">
+        <li>Education</li><li>Roles</li><li>Projects</li>
+        <li>Failures</li><li>Lessons</li><li>Specialised experience</li>
+        <li>Industry exposure</li><li>Personal experiences</li>
+        <li>Turning points</li><li>Skills developed over time</li>
+      </ul>
+      <div class="prose">
+        <p>
+          <em>What have you learned repeatedly? Which themes appear across
+          your journey? What perspective have you earned through experience?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-8" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">08</div>
+        <div>
+          <div class="tool-kicker">Tool eight &middot; External evidence</div>
+          <h3 class="tool-name">Feedback Review</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A review of what others consistently say about the client's work.</dd></div>
+        <div><dt>Best used when</dt><dd>The client can't evaluate their own value objectively.</dd></div>
+        <div><dt>Outcome</dt><dd>The client receives external evidence of credibility.</dd></div>
+      </dl>
+      <div class="prose"><h3>Sources to pull from</h3></div>
+      <ul class="tool-list">
+        <li>Performance reviews</li><li>Testimonials</li>
+        <li>Client messages</li><li>Colleague feedback</li>
+        <li>Recommendations</li><li>Audience responses</li>
+        <li>Informal comments</li>
+      </ul>
+      <div class="prose">
+        <p>
+          <em>Which themes repeat? What do people value most? What impact do
+          they experience? Which strengths have you been ignoring? What feedback
+          feels difficult to accept?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-9" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">09</div>
+        <div>
+          <div class="tool-kicker">Tool nine &middot; Between-session</div>
+          <h3 class="tool-name">Credibility Bank</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A written record of proof the client can revisit before high-visibility moments.</dd></div>
+        <div><dt>Best used when</dt><dd>Confidence drops right before a presentation, post, or important conversation.</dd></div>
+        <div><dt>Outcome</dt><dd>A practical, portable way to reconnect with evidence in the moment.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Possible entries</h3>
+        <p>
+          Successful projects, positive feedback, challenges overcome, speaking
+          experience, client results, qualifications, published work, invitations,
+          recognition, and moments of courage. Before a visible action, ask the
+          client to review three relevant entries.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: COMPARISON -->
+  <section id="c2-part-comparison" class="part">
+    <div class="part-head">
+      <div class="part-num">III</div>
+      <div>
+        <div class="part-kicker">Part three &middot; Understanding comparison &amp; self-doubt</div>
+        <h2 class="part-title">Move attention off other people's timelines</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>Who do you compare yourself with?</li>
+        <li>What part of their journey are you not seeing?</li>
+        <li>How does comparison change your behaviour?</li>
+        <li>What is your own lane?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-10" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">10</div>
+        <div>
+          <div class="tool-kicker">Tool ten &middot; Diagnostic</div>
+          <h3 class="tool-name">Comparison Trigger Audit</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A log of the situations that reliably trigger comparison.</dd></div>
+        <div><dt>Best used when</dt><dd>Comparison regularly interrupts visibility.</dd></div>
+        <div><dt>Outcome</dt><dd>The client sees the pattern before it controls their next action.</dd></div>
+      </dl>
+      <div class="tool-visual">
+        <table class="mini-table">
+          <thead><tr><th>Trigger</th><th>Thought</th><th>Emotion</th><th>Behaviour</th></tr></thead>
+          <tbody>
+            <tr><td>Seeing a peer's post</td><td>They are far ahead</td><td>Inadequacy</td><td>Avoid posting</td></tr>
+            <tr><td>Hearing someone speak</td><td>I am not articulate enough</td><td>Shame</td><td>Stay silent</td></tr>
+            <tr><td>Scrolling LinkedIn</td><td>Everyone else is doing this better</td><td>Discouragement</td><td>Close the app</td></tr>
+          </tbody>
+        </table>
+        <p class="tool-visual-cap">Track for a week — patterns emerge, not single events</p>
+      </div>
+    </article>
+
+    <article id="c2-tool-11" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">11</div>
+        <div>
+          <div class="tool-kicker">Tool eleven &middot; Reframe</div>
+          <h3 class="tool-name">Social Media Reality Check</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A distinction between someone's visible output and their full reality.</dd></div>
+        <div><dt>Best used when</dt><dd>The client treats others' public success as proof of personal inadequacy.</dd></div>
+        <div><dt>Outcome</dt><dd>Comparison becomes more realistic and less self-diminishing.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>What is invisible in a curated feed</h3>
+      </div>
+      <ul class="tool-list">
+        <li>Years of practice behind one polished post</li>
+        <li>Hidden team, editor, coach or ghostwriter</li>
+        <li>Existing audience the client did not start with</li>
+        <li>Financial support that made experiments possible</li>
+        <li>Previous failures that were quietly deleted</li>
+        <li>A different starting point in life or industry</li>
+      </ul>
+    </article>
+
+    <article id="c2-tool-12" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">12</div>
+        <div>
+          <div class="tool-kicker">Tool twelve &middot; Positioning</div>
+          <h3 class="tool-name">Strengths Differentiation Exercise</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>An exploration of what makes the client's contribution distinct.</dd></div>
+        <div><dt>Best used when</dt><dd>The client believes the market is "too crowded".</dd></div>
+        <div><dt>Outcome</dt><dd>Clear differentiation without needing to claim to be "the best".</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>People may choose me because…</h3>
+      </div>
+      <ul class="tool-list">
+        <li>Experience</li><li>Perspective</li><li>Personality</li>
+        <li>Values</li><li>Method</li><li>Audience understanding</li>
+        <li>Communication style</li><li>Cultural background</li>
+        <li>Combination of skills</li><li>Personal story</li>
+      </ul>
+    </article>
+
+    <article id="c2-tool-13" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">13</div>
+        <div>
+          <div class="tool-kicker">Tool thirteen &middot; Positioning</div>
+          <h3 class="tool-name">Own-Lane Positioning</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A positioning prompt focused on the client's own path, not competitors.</dd></div>
+        <div><dt>Best used when</dt><dd>The client is distracted by what everyone else is doing.</dd></div>
+        <div><dt>Outcome</dt><dd>A clearer sense of the client's own professional lane.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Complete each sentence</h3>
+        <p>
+          <em>I care deeply about… I understand… I have experience in…
+          I help people with… I approach it differently by…
+          I want to be known for…</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-14" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">14</div>
+        <div>
+          <div class="tool-kicker">Tool fourteen &middot; Tracking</div>
+          <h3 class="tool-name">Progress Against Self Tracker</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A record of progress compared with the client's previous behaviour — not with others.</dd></div>
+        <div><dt>Best used when</dt><dd>The client judges progress only through likes, followers or external metrics.</dd></div>
+        <div><dt>Outcome</dt><dd>Progress becomes linked to courage and consistency, not popularity.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Track weekly</h3>
+      </div>
+      <ul class="tool-list">
+        <li>Number of posts</li><li>Meetings spoken in</li>
+        <li>Pitches made</li><li>Videos recorded</li>
+        <li>Invitations accepted</li><li>New conversations</li>
+        <li>Confidence before / after</li><li>Recovery after discomfort</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: POSITIONING -->
+  <section id="c2-part-positioning" class="part">
+    <div class="part-head">
+      <div class="part-num">IV</div>
+      <div>
+        <div class="part-kicker">Part four &middot; Clarify personal positioning</div>
+        <h2 class="part-title">Define what the client wants to be known for</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>What do you want to be known for?</li>
+        <li>Who do you most want to help?</li>
+        <li>What problem do you understand deeply?</li>
+        <li>What would you still talk about even if engagement were low?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-15" class="tool headline">
+      <div class="tool-header">
+        <div class="tool-index">15</div>
+        <div>
+          <div class="tool-kicker">Tool fifteen &middot; Positioning</div>
+          <h3 class="tool-name">Audience–Problem–Value Map</h3>
+        </div>
+        <div class="tool-actions"><button class="tool-btn" onclick="window.print()">Print</button></div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Clarifies who the client helps, what they help with, and the change they create.</dd></div>
+        <div><dt>Best used when</dt><dd>The client's positioning is vague or too broad.</dd></div>
+        <div><dt>Outcome</dt><dd>A clearer professional message the client can actually say out loud.</dd></div>
+      </dl>
+
+      <div class="tool-visual" aria-label="Audience Problem Value flow">
+        <div class="flow">
+          <div class="flow-row">
+            <div class="flow-cell">
+              <span class="lbl">Audience</span>
+              Senior professionals in externally successful careers
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-cell">
+              <span class="lbl">Problem</span>
+              Feel stuck, disconnected from meaning, unsure what "next" is
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-cell">
+              <span class="lbl">Value</span>
+              Clarity, confidence, values-aligned decisions and a plan
+            </div>
+          </div>
+        </div>
+        <p class="tool-visual-cap">Read as one sentence: <em>I help [audience] with [problem] so that [value].</em></p>
+      </div>
+    </article>
+
+    <article id="c2-tool-16" class="tool headline">
+      <div class="tool-header">
+        <div class="tool-index">16</div>
+        <div>
+          <div class="tool-kicker">Tool sixteen &middot; Positioning</div>
+          <h3 class="tool-name">Personal Positioning Statement</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A concise, repeatable statement of what the client does and why it matters.</dd></div>
+        <div><dt>Best used when</dt><dd>The client struggles to introduce themselves or explain their work.</dd></div>
+        <div><dt>Outcome</dt><dd>A sentence they can use in meetings, bios, and introductions.</dd></div>
+      </dl>
+
+      <div class="tool-visual">
+        <div class="positioning">
+          <p>
+            I help <span class="slot">[audience]</span> move from
+            <span class="slot">[problem]</span> to
+            <span class="slot">[outcome]</span> through
+            <span class="slot">[approach]</span>.
+          </p>
+          <p>
+            I am known for helping <span class="slot">[audience]</span> solve
+            <span class="slot">[problem]</span> by combining
+            <span class="slot">[experience or method]</span>.
+          </p>
+          <div class="example">
+            <strong>Example</strong>
+            I help senior professionals who feel stuck in externally successful
+            careers gain clarity and make values-aligned decisions through
+            coaching that combines strategy, self-inquiry and practical
+            transition planning.
+          </div>
+        </div>
+        <p class="tool-visual-cap">Test the sentence out loud — if it feels stiff, cut a slot</p>
+      </div>
+    </article>
+
+    <article id="c2-tool-17" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">17</div>
+        <div>
+          <div class="tool-kicker">Tool seventeen &middot; Positioning</div>
+          <h3 class="tool-name">Unique Experience Map</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A map of the experiences that give the client a distinct perspective.</dd></div>
+        <div><dt>Best used when</dt><dd>The client believes their background is "too scattered".</dd></div>
+        <div><dt>Outcome</dt><dd>Scatter becomes differentiation.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>Industries</li><li>Roles</li><li>Countries</li>
+        <li>Cultures</li><li>Personal challenges</li>
+        <li>Professional transitions</li><li>Education</li>
+        <li>Skills</li><li>Interests</li><li>Lived experiences</li>
+      </ul>
+      <div class="prose">
+        <p>
+          <em>Which combinations are unusual? What have you seen that others
+          may not have? What can you connect that others often keep separate?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-18" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">18</div>
+        <div>
+          <div class="tool-kicker">Tool eighteen &middot; Positioning</div>
+          <h3 class="tool-name">Expertise Intersection</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Finding the intersection of several areas of credibility.</dd></div>
+        <div><dt>Best used when</dt><dd>The client has several interests and does not know how to bring them together.</dd></div>
+        <div><dt>Outcome</dt><dd>A more distinctive area of expertise.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Overlap</h3>
+        <p>
+          What the client knows &middot; what they have experienced &middot;
+          what they care about &middot; what others ask them about &middot;
+          what the market values.
+        </p>
+        <p>
+          <em>Example:</em> Leadership + career transitions + international
+          business + personal development.
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-19" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">19</div>
+        <div>
+          <div class="tool-kicker">Tool nineteen &middot; Positioning</div>
+          <h3 class="tool-name">Personal Brand Pillars</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Three to five themes the client wants to be associated with.</dd></div>
+        <div><dt>Best used when</dt><dd>The client needs structure for what to communicate consistently.</dd></div>
+        <div><dt>Outcome</dt><dd>Coherent themes across content, conversations and opportunities.</dd></div>
+      </dl>
+      <div class="tool-visual">
+        <div class="pillars">
+          <span class="pill">Career clarity</span>
+          <span class="pill">Leadership</span>
+          <span class="pill">Confidence</span>
+          <span class="pill">Decision-making</span>
+          <span class="pill">Meaningful success</span>
+        </div>
+        <p class="tool-visual-cap">Test each pillar: <em>Could I speak about this repeatedly? Does the audience care?</em></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: MESSAGE -->
+  <section id="c2-part-message" class="part">
+    <div class="part-head">
+      <div class="part-num">V</div>
+      <div>
+        <div class="part-kicker">Part five &middot; Clarify the message</div>
+        <h2 class="part-title">Turn expertise into something clear and repeatable</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>What is the central idea you want people to remember?</li>
+        <li>What do you believe that is worth sharing?</li>
+        <li>What questions do people already ask you?</li>
+        <li>What message feels both useful and true?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-20" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">20</div>
+        <div>
+          <div class="tool-kicker">Tool twenty &middot; Message</div>
+          <h3 class="tool-name">Message Clarity Map</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A structure for turning expertise into a clear message.</dd></div>
+        <div><dt>Best used when</dt><dd>The client has knowledge but communicates in a scattered way.</dd></div>
+        <div><dt>Outcome</dt><dd>Clearer, more focused communication the audience can follow.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Include, in order</h3>
+        <p>
+          <em>Core belief &middot; audience problem &middot; key insight
+          &middot; supporting example &middot; practical takeaway &middot;
+          desired action.</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-21" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">21</div>
+        <div>
+          <div class="tool-kicker">Tool twenty-one &middot; Message</div>
+          <h3 class="tool-name">Content Pillars</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A small number of recurring content themes.</dd></div>
+        <div><dt>Best used when</dt><dd>The client doesn't know what to post or speak about consistently.</dd></div>
+        <div><dt>Outcome</dt><dd>Content becomes easier to plan and more recognisable.</dd></div>
+      </dl>
+      <div class="tool-visual">
+        <div class="pillars">
+          <span class="pill">Career clarity</span>
+          <span class="pill">Confidence &amp; visibility</span>
+          <span class="pill">Leadership transitions</span>
+          <span class="pill">Personal lessons</span>
+          <span class="pill">Coaching questions</span>
+        </div>
+        <p class="tool-visual-cap">Aim for four or five — fewer if the client is starting out</p>
+      </div>
+    </article>
+
+    <article id="c2-tool-22" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">22</div>
+        <div>
+          <div class="tool-kicker">Tool twenty-two &middot; Message</div>
+          <h3 class="tool-name">One-Core-Message Exercise</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Reducing many ideas down to one central message.</dd></div>
+        <div><dt>Best used when</dt><dd>The client communicates too many ideas at once.</dd></div>
+        <div><dt>Outcome</dt><dd>The client becomes easier to understand — and easier to remember.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>The prompt</h3>
+        <p>
+          <em>If people remembered only one thing from my work, I would
+          want it to be…</em>
+        </p>
+        <p>
+          Then: <em>Why does this matter? What supports this belief?
+          What stories illustrate it? How could I express it in different ways?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-23" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">23</div>
+        <div>
+          <div class="tool-kicker">Tool twenty-three &middot; Message</div>
+          <h3 class="tool-name">Audience Questions Bank</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A running list of real questions the client's audience is already asking.</dd></div>
+        <div><dt>Best used when</dt><dd>The client doesn't know what content would actually be useful.</dd></div>
+        <div><dt>Outcome</dt><dd>Visibility becomes audience-focused instead of self-focused.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>Client conversations</li><li>Comments</li>
+        <li>Search questions</li><li>Sales calls</li>
+        <li>Emails</li><li>Team discussions</li>
+        <li>Community groups</li><li>Personal experience</li>
+      </ul>
+    </article>
+
+    <article id="c2-tool-24" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">24</div>
+        <div>
+          <div class="tool-kicker">Tool twenty-four &middot; Prioritise</div>
+          <h3 class="tool-name">Topic Prioritisation Matrix</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A tool for choosing which topics to communicate first.</dd></div>
+        <div><dt>Best used when</dt><dd>The client has many ideas but limited capacity.</dd></div>
+        <div><dt>Outcome</dt><dd>Focus on the topics with the strongest value.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Score each topic on</h3>
+        <p>
+          Relevance &middot; expertise &middot; audience interest &middot;
+          differentiation &middot; connection to offer &middot; ease of
+          explanation.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: JUDGMENT -->
+  <section id="c2-part-judgment" class="part">
+    <div class="part-head">
+      <div class="part-num">VI</div>
+      <div>
+        <div class="part-kicker">Part six &middot; Address fear of judgment</div>
+        <h2 class="part-title">Stop treating every opinion as equally important</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>Whose judgment are you most afraid of?</li>
+        <li>What are you assuming they will think?</li>
+        <li>Which opinions genuinely matter to you?</li>
+        <li>Can someone misunderstand you without you being wrong?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-25" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">25</div>
+        <div>
+          <div class="tool-kicker">Tool twenty-five &middot; Diagnostic</div>
+          <h3 class="tool-name">Judgment Fear Map</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A tool for identifying the specific people and consequences the client fears.</dd></div>
+        <div><dt>Best used when</dt><dd>The client says, "People will judge me."</dd></div>
+        <div><dt>Outcome</dt><dd>The fear becomes specific rather than universal.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>Family</li><li>Colleagues</li><li>Former colleagues</li>
+        <li>Industry peers</li><li>Strangers</li><li>Friends</li>
+        <li>Competitors</li><li>Senior leaders</li>
+      </ul>
+      <div class="prose">
+        <p>
+          <em>What do you imagine they will say? Why would that matter?
+          Is the fear about rejection, belonging, or credibility?
+          What is the realistic consequence? How would you respond?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-26" class="tool headline">
+      <div class="tool-header">
+        <div class="tool-index">26</div>
+        <div>
+          <div class="tool-kicker">Tool twenty-six &middot; Reframe</div>
+          <h3 class="tool-name">Inner Critic vs Inner Mentor</h3>
+        </div>
+        <div class="tool-actions"><button class="tool-btn" onclick="window.print()">Print</button></div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A written dialogue between the fearful internal voice and a wiser, constructive one.</dd></div>
+        <div><dt>Best used when</dt><dd>The client's strongest criticism comes from within.</dd></div>
+        <div><dt>Outcome</dt><dd>The client learns to respond to self-doubt rather than obey it.</dd></div>
+      </dl>
+
+      <div class="tool-visual" aria-label="Inner critic vs inner mentor dialogue">
+        <div class="dialogue">
+          <div class="dialogue-col critic">
+            <div class="dialogue-title">Inner critic</div>
+            <ul class="dialogue-list">
+              <li>You will embarrass yourself.</li>
+              <li>Others already know more than you.</li>
+              <li>Who are you to speak about this?</li>
+              <li>Wait until you are more ready.</li>
+            </ul>
+          </div>
+          <div class="dialogue-col mentor">
+            <div class="dialogue-title">Inner mentor</div>
+            <ul class="dialogue-list">
+              <li>You may feel uncomfortable, but discomfort is not humiliation.</li>
+              <li>You do not need to know everything to share what you genuinely know.</li>
+              <li>You have already lived through the experience you would speak from.</li>
+              <li>Ready is a decision, not a feeling.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="tool-visual-cap">Write the critic first, exactly as it sounds. Then draft the mentor's reply, once, in one sitting.</p>
+      </div>
+    </article>
+
+    <article id="c2-tool-27" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">27</div>
+        <div>
+          <div class="tool-kicker">Tool twenty-seven &middot; Filter</div>
+          <h3 class="tool-name">Opinion Separation Exercise</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Separating feedback into useful, preference, projection and noise.</dd></div>
+        <div><dt>Best used when</dt><dd>The client treats all opinions as equally important.</dd></div>
+        <div><dt>Outcome</dt><dd>The client becomes more selective about what to absorb.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Four categories</h3>
+        <p>
+          <strong>Useful feedback</strong> — specific, informed, relevant.<br>
+          <strong>Preference</strong> — someone likes a different style.<br>
+          <strong>Projection</strong> — the opinion reflects the other person's fear or values, not the work.<br>
+          <strong>Noise</strong> — uninformed or irrelevant criticism.
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-28" class="tool headline">
+      <div class="tool-header">
+        <div class="tool-index">28</div>
+        <div>
+          <div class="tool-kicker">Tool twenty-eight &middot; Focus</div>
+          <h3 class="tool-name">Circle of Control</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Separating what the client can control from what they cannot.</dd></div>
+        <div><dt>Best used when</dt><dd>The client is focused on external reactions.</dd></div>
+        <div><dt>Outcome</dt><dd>Energy returns to controllable actions.</dd></div>
+      </dl>
+
+      <div class="tool-visual" aria-label="Circle of Control — inside and outside your control">
+        <div class="control">
+          <div class="control-panel can">
+            <div class="control-title">Inside your control</div>
+            <ul class="control-list">
+              <li>Preparation</li>
+              <li>The message you actually send</li>
+              <li>Consistency of showing up</li>
+              <li>Integrity and honesty</li>
+              <li>How you respond to reactions</li>
+              <li>What you learn</li>
+              <li>The boundaries you set</li>
+            </ul>
+          </div>
+          <div class="control-panel cannot">
+            <div class="control-title">Outside your control</div>
+            <ul class="control-list">
+              <li>Everyone's opinion</li>
+              <li>Platform algorithms</li>
+              <li>Immediate results</li>
+              <li>Being misunderstood</li>
+              <li>Competitors' actions</li>
+              <li>Whether a given person likes you</li>
+            </ul>
+          </div>
+        </div>
+        <p class="tool-visual-cap">Return the client to the left column whenever the right column takes over</p>
+      </div>
+    </article>
+
+    <article id="c2-tool-29" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">29</div>
+        <div>
+          <div class="tool-kicker">Tool twenty-nine &middot; Preparation</div>
+          <h3 class="tool-name">Rejection Rehearsal</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Mentally preparing for a negative response without catastrophising it.</dd></div>
+        <div><dt>Best used when</dt><dd>Fear of rejection prevents applications, pitches, invitations, or public sharing.</dd></div>
+        <div><dt>Outcome</dt><dd>The client becomes more emotionally prepared for discomfort.</dd></div>
+      </dl>
+      <div class="prose">
+        <p>
+          <em>What might rejection sound like? How would you respond?
+          What would you learn? Who would you speak to? What action
+          would you take next? What would this rejection not mean about you?</em>
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: PERFECTIONISM -->
+  <section id="c2-part-perfectionism" class="part">
+    <div class="part-head">
+      <div class="part-num">VII</div>
+      <div>
+        <div class="part-kicker">Part seven &middot; Address perfectionism</div>
+        <h2 class="part-title">Stop confusing standards with avoidance</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>What does "ready" mean to you?</li>
+        <li>How will you know when something is good enough?</li>
+        <li>What do you gain by delaying? What do you lose?</li>
+        <li>Would you expect this level of perfection from someone else?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-30" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">30</div>
+        <div>
+          <div class="tool-kicker">Tool thirty &middot; Diagnostic</div>
+          <h3 class="tool-name">Perfectionism Audit</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A review of how perfectionism is actually affecting the client's behaviour.</dd></div>
+        <div><dt>Best used when</dt><dd>The client spends excessive time preparing but rarely publishes or speaks.</dd></div>
+        <div><dt>Outcome</dt><dd>The client distinguishes quality from avoidance.</dd></div>
+      </dl>
+      <div class="tool-visual">
+        <table class="mini-table">
+          <thead><tr><th>Task</th><th>Standard applied</th><th>Delay it created</th><th>Fear behind it</th><th>Good-enough version</th></tr></thead>
+          <tbody>
+            <tr><td>Publish article</td><td>"Original, viral"</td><td>3 months</td><td>Being ordinary</td><td>Useful, honest, 800 words</td></tr>
+            <tr><td>Record intro video</td><td>"Studio quality"</td><td>6 weeks</td><td>Being judged on appearance</td><td>One take, phone, natural</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article id="c2-tool-31" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">31</div>
+        <div>
+          <div class="tool-kicker">Tool thirty-one &middot; Action</div>
+          <h3 class="tool-name">Minimum Viable Visibility</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>The smallest useful visibility action the client can actually take today.</dd></div>
+        <div><dt>Best used when</dt><dd>Visibility feels too large or overwhelming.</dd></div>
+        <div><dt>Outcome</dt><dd>The client begins with something manageable.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>One thoughtful comment</li><li>One short post</li>
+        <li>One meeting contribution</li><li>One introduction</li>
+        <li>One recorded video (not yet published)</li>
+        <li>One message to a potential collaborator</li>
+      </ul>
+    </article>
+
+    <article id="c2-tool-32" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">32</div>
+        <div>
+          <div class="tool-kicker">Tool thirty-two &middot; Cycle</div>
+          <h3 class="tool-name">Draft – Publish – Learn</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A three-step cycle: create a reasonable draft, publish or share, review what was learned.</dd></div>
+        <div><dt>Best used when</dt><dd>The client believes clarity must come before action.</dd></div>
+        <div><dt>Outcome</dt><dd>Confidence grows through experience, not pre-analysis.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>After each cycle, ask</h3>
+        <p>
+          <em>What worked? What felt uncomfortable? What response did you
+          receive? What would you improve? What will you repeat?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-33" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">33</div>
+        <div>
+          <div class="tool-kicker">Tool thirty-three &middot; Standard</div>
+          <h3 class="tool-name">The 70 Percent Rule</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A commitment to act when the work is roughly 70% ready rather than waiting for perfection.</dd></div>
+        <div><dt>Best used when</dt><dd>The client endlessly edits, rehearses or delays.</dd></div>
+        <div><dt>Outcome</dt><dd>The client learns that useful work does not need to be flawless.</dd></div>
+      </dl>
+      <div class="prose">
+        <p>
+          Important distinction: the rule is for low-risk visibility actions,
+          not situations that require legal, medical, or technical accuracy.
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-34" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">34</div>
+        <div>
+          <div class="tool-kicker">Tool thirty-four &middot; Experiment</div>
+          <h3 class="tool-name">Imperfect Action Experiment</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A deliberate experiment in sharing something useful but not over-polished.</dd></div>
+        <div><dt>Best used when</dt><dd>The client needs evidence that imperfection is survivable.</dd></div>
+        <div><dt>Outcome</dt><dd>The client experiences that action creates more progress than more preparation.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>Publish a short reflection</li>
+        <li>Ask a real question publicly</li>
+        <li>Share a lesson without a designed graphic</li>
+        <li>Record a simple one-take video</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: SELF-PROMOTION REFRAME -->
+  <section id="c2-part-selfpromo" class="part">
+    <div class="part-head">
+      <div class="part-num">VIII</div>
+      <div>
+        <div class="part-kicker">Part eight &middot; Reframe self-promotion</div>
+        <h2 class="part-title">Show up as contribution, not performance</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>What does self-promotion mean to you?</li>
+        <li>Who could benefit from knowing about your work?</li>
+        <li>What happens when capable people stay invisible?</li>
+        <li>Can sharing value be an act of service?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-35" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">35</div>
+        <div>
+          <div class="tool-kicker">Tool thirty-five &middot; Reframe</div>
+          <h3 class="tool-name">Service vs Self-Promotion Reframe</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A shift from "I am asking for attention" to "I am making useful work easier to find."</dd></div>
+        <div><dt>Best used when</dt><dd>The client associates visibility with arrogance.</dd></div>
+        <div><dt>Outcome</dt><dd>Visibility becomes contribution, not performance.</dd></div>
+      </dl>
+      <div class="prose">
+        <p>
+          Instead of <em>"Look at me,"</em> use
+          <em>"Here is something that may help you."</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-36" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">36</div>
+        <div>
+          <div class="tool-kicker">Tool thirty-six &middot; Planning</div>
+          <h3 class="tool-name">Contribution-Based Visibility</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Planning visibility around useful contribution instead of self-presentation.</dd></div>
+        <div><dt>Best used when</dt><dd>The client feels uncomfortable talking about themselves.</dd></div>
+        <div><dt>Outcome</dt><dd>The client creates value while becoming visible.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>Teach</li><li>Explain</li><li>Clarify</li>
+        <li>Encourage</li><li>Share a framework</li>
+        <li>Share a lesson</li><li>Offer a practical tool</li>
+        <li>Ask a thoughtful question</li><li>Connect people</li>
+      </ul>
+    </article>
+
+    <article id="c2-tool-37" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">37</div>
+        <div>
+          <div class="tool-kicker">Tool thirty-seven &middot; Filter</div>
+          <h3 class="tool-name">Value Before Validation</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Measuring usefulness of the message before reactions to it.</dd></div>
+        <div><dt>Best used when</dt><dd>The client's confidence depends heavily on likes or praise.</dd></div>
+        <div><dt>Outcome</dt><dd>The client becomes less dependent on immediate validation.</dd></div>
+      </dl>
+      <div class="prose">
+        <p>
+          <em>Is this true? Is this useful? Is this relevant? Is this aligned
+          with my work? Would even one person benefit from this?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-38" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">38</div>
+        <div>
+          <div class="tool-kicker">Tool thirty-eight &middot; Message form</div>
+          <h3 class="tool-name">Proof Through Stories</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Using examples, experiences and outcomes instead of unsupported claims.</dd></div>
+        <div><dt>Best used when</dt><dd>The client wants to communicate credibility without sounding boastful.</dd></div>
+        <div><dt>Outcome</dt><dd>The client demonstrates value through evidence.</dd></div>
+      </dl>
+      <div class="prose">
+        <p>
+          Simple structure: <em>Situation &middot; challenge &middot; insight
+          &middot; action &middot; result &middot; lesson.</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-39" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">39</div>
+        <div>
+          <div class="tool-kicker">Tool thirty-nine &middot; Planning</div>
+          <h3 class="tool-name">Generosity-Based Content Plan</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A visibility plan built around what the client can give away.</dd></div>
+        <div><dt>Best used when</dt><dd>The client wants to be visible in a way that feels authentic.</dd></div>
+        <div><dt>Outcome</dt><dd>Visibility becomes consistent with the client's values.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>Questions</li><li>Lessons</li><li>Frameworks</li>
+        <li>Common mistakes</li><li>Case examples</li>
+        <li>Reflections</li><li>Resources</li><li>Practical exercises</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: EXPOSURE -->
+  <section id="c2-part-exposure" class="part">
+    <div class="part-head">
+      <div class="part-num">IX</div>
+      <div>
+        <div class="part-kicker">Part nine &middot; Build courage through exposure</div>
+        <h2 class="part-title">Start where the client can tolerate it, then climb</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>What is the smallest visible action you could tolerate?</li>
+        <li>What feels uncomfortable but still manageable?</li>
+        <li>What would be one level more challenging?</li>
+        <li>Who could be your safest audience?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-40" class="tool headline">
+      <div class="tool-header">
+        <div class="tool-index">40</div>
+        <div>
+          <div class="tool-kicker">Tool forty &middot; Live-scorable</div>
+          <h3 class="tool-name">Exposure Ladder</h3>
+        </div>
+        <div class="tool-actions">
+          <button class="tool-btn" id="ladderClear">Clear</button>
+          <button class="tool-btn" onclick="window.print()">Print</button>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A sequence of visibility actions from least to most uncomfortable.</dd></div>
+        <div><dt>Best used when</dt><dd>The client wants to be visible but gets overwhelmed by large actions.</dd></div>
+        <div><dt>Outcome</dt><dd>Confidence develops through gradual, repeated practice.</dd></div>
+      </dl>
+
+      <div class="body">
+        <div class="prose">
+          <h3>How to use it live</h3>
+          <p>
+            Read the ladder together and ask the client:
+            <em>which rung are you standing on right now — the highest one you
+            do without hesitation?</em> Click that rung. The next rung up will
+            automatically be marked as the stretch. That is this month's
+            visibility work.
+          </p>
+        </div>
+        <aside class="margin-note">
+          <span class="label">Coach's note</span>
+          Do not jump the client three rungs up. Fear absorbed too quickly
+          reinforces itself. One rung, until it becomes ordinary.
+        </aside>
+      </div>
+
+      <div class="tool-visual" aria-label="Exposure Ladder — click the client's current rung">
+        <div class="ladder-wrap">
+          <div class="ladder" id="ladder">
+            <div class="rung" data-rung="1" data-band="safe"><span class="rung-num">1</span><span class="rung-label">Write privately, no audience</span><span class="rung-tag">Safe</span></div>
+            <div class="rung" data-rung="2" data-band="safe"><span class="rung-num">2</span><span class="rung-label">Share with one trusted person</span><span class="rung-tag">Safe</span></div>
+            <div class="rung" data-rung="3" data-band="stretch"><span class="rung-num">3</span><span class="rung-label">Comment publicly on someone else's work</span><span class="rung-tag">Stretch</span></div>
+            <div class="rung" data-rung="4" data-band="stretch"><span class="rung-num">4</span><span class="rung-label">Publish a short post</span><span class="rung-tag">Stretch</span></div>
+            <div class="rung" data-rung="5" data-band="stretch"><span class="rung-num">5</span><span class="rung-label">Record a private video (don't publish)</span><span class="rung-tag">Stretch</span></div>
+            <div class="rung" data-rung="6" data-band="bold"><span class="rung-num">6</span><span class="rung-label">Publish a video</span><span class="rung-tag">Bold</span></div>
+            <div class="rung" data-rung="7" data-band="bold"><span class="rung-num">7</span><span class="rung-label">Speak in a small group</span><span class="rung-tag">Bold</span></div>
+            <div class="rung" data-rung="8" data-band="bold"><span class="rung-num">8</span><span class="rung-label">Lead a public session</span><span class="rung-tag">Bold</span></div>
+          </div>
+        </div>
+        <p class="ladder-caption">Click the rung the client is currently on — the next rung will be flagged as this month's practice.</p>
+      </div>
+    </article>
+
+    <article id="c2-tool-41" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">41</div>
+        <div>
+          <div class="tool-kicker">Tool forty-one &middot; Practice</div>
+          <h3 class="tool-name">Safe Audience Practice</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Practising visibility with a supportive audience before going fully public.</dd></div>
+        <div><dt>Best used when</dt><dd>The client needs rehearsal and gentle feedback.</dd></div>
+        <div><dt>Outcome</dt><dd>The client gains familiarity before higher-stakes visibility.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>Coach</li><li>Friend</li><li>Peer group</li>
+        <li>Team</li><li>Small professional community</li>
+        <li>Private online group</li>
+      </ul>
+    </article>
+
+    <article id="c2-tool-42" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">42</div>
+        <div>
+          <div class="tool-kicker">Tool forty-two &middot; Rehearsal</div>
+          <h3 class="tool-name">Speaking Rehearsal</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Practising a message aloud until it becomes clearer and more natural.</dd></div>
+        <div><dt>Best used when</dt><dd>The client knows what they want to say but freezes in the moment.</dd></div>
+        <div><dt>Outcome</dt><dd>Fluency and readiness in the pressured moment.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>Introduction</li><li>Personal positioning</li>
+        <li>Short story</li><li>Point of view</li>
+        <li>Presentation opening</li><li>Offer explanation</li>
+        <li>Response to a difficult question</li>
+      </ul>
+    </article>
+
+    <article id="c2-tool-43" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">43</div>
+        <div>
+          <div class="tool-kicker">Tool forty-three &middot; Plan</div>
+          <h3 class="tool-name">Visibility Expansion Plan</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A gradual plan for increasing audience, frequency or difficulty over time.</dd></div>
+        <div><dt>Best used when</dt><dd>The client wants sustainable growth rather than a sudden leap.</dd></div>
+        <div><dt>Outcome</dt><dd>Visibility expands at a manageable pace.</dd></div>
+      </dl>
+      <div class="prose">
+        <h3>Example month-by-month</h3>
+        <p>
+          <em>Month 1 —</em> comment and write short posts.<br>
+          <em>Month 2 —</em> publish longer reflections and join discussions.<br>
+          <em>Month 3 —</em> record videos or speak in small groups.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: CONSISTENCY -->
+  <section id="c2-part-consistency" class="part">
+    <div class="part-head">
+      <div class="part-num">X</div>
+      <div>
+        <div class="part-kicker">Part ten &middot; Build consistency</div>
+        <h2 class="part-title">Replace bursts of motivation with a repeatable system</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>What causes you to disappear?</li>
+        <li>Are you relying on confidence or a system?</li>
+        <li>What is the smallest level of consistency you can maintain?</li>
+        <li>What would you continue even when engagement is low?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-44" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">44</div>
+        <div>
+          <div class="tool-kicker">Tool forty-four &middot; Tracking</div>
+          <h3 class="tool-name">Visibility Habit Tracker</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A record of visibility actions with confidence before and after.</dd></div>
+        <div><dt>Best used when</dt><dd>The client wants consistency and measurable progress.</dd></div>
+        <div><dt>Outcome</dt><dd>Effort, courage and learning become visible over time.</dd></div>
+      </dl>
+      <div class="tool-visual">
+        <table class="mini-table">
+          <thead><tr><th>Action</th><th>Planned</th><th>Completed</th><th>Confidence before</th><th>Confidence after</th><th>Learning</th></tr></thead>
+          <tbody>
+            <tr><td>Publish post</td><td>1</td><td>1</td><td>4</td><td>7</td><td>Fear reduced after posting</td></tr>
+            <tr><td>Speak in meeting</td><td>2</td><td>1</td><td>5</td><td>6</td><td>Needed better preparation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article id="c2-tool-45" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">45</div>
+        <div>
+          <div class="tool-kicker">Tool forty-five &middot; Plan</div>
+          <h3 class="tool-name">Minimum Consistency Plan</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>The smallest visibility routine the client can realistically sustain.</dd></div>
+        <div><dt>Best used when</dt><dd>The client creates ambitious plans and then stops.</dd></div>
+        <div><dt>Outcome</dt><dd>Consistency becomes realistic.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>One post per week</li><li>Two thoughtful comments</li>
+        <li>One new professional conversation</li>
+        <li>One meeting contribution</li><li>One follow-up</li>
+      </ul>
+    </article>
+
+    <article id="c2-tool-46" class="tool headline">
+      <div class="tool-header">
+        <div class="tool-index">46</div>
+        <div>
+          <div class="tool-kicker">Tool forty-six &middot; Rhythm</div>
+          <h3 class="tool-name">Weekly Visibility Rhythm</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A repeatable weekly structure the client can live inside.</dd></div>
+        <div><dt>Best used when</dt><dd>The client struggles with irregular action.</dd></div>
+        <div><dt>Outcome</dt><dd>Visibility becomes part of the calendar, not a mood.</dd></div>
+      </dl>
+
+      <div class="tool-visual" aria-label="Weekly Visibility Rhythm — Monday to Friday">
+        <div class="week">
+          <div class="day"><div class="day-name">Monday</div><div class="day-action">Choose one idea</div></div>
+          <div class="day"><div class="day-name">Tuesday</div><div class="day-action">Draft</div></div>
+          <div class="day"><div class="day-name">Wednesday</div><div class="day-action">Publish</div></div>
+          <div class="day"><div class="day-name">Thursday</div><div class="day-action">Engage &amp; reply</div></div>
+          <div class="day"><div class="day-name">Friday</div><div class="day-action">Review &amp; capture learning</div></div>
+        </div>
+        <p class="tool-visual-cap">Do not add days; protect the ones that are here</p>
+      </div>
+    </article>
+
+    <article id="c2-tool-47" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">47</div>
+        <div>
+          <div class="tool-kicker">Tool forty-seven &middot; System</div>
+          <h3 class="tool-name">Friction Reduction Audit</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>Identifying what makes visibility unnecessarily difficult.</dd></div>
+        <div><dt>Best used when</dt><dd>The client intends to be consistent but the process feels too demanding.</dd></div>
+        <div><dt>Outcome</dt><dd>A simpler system with fewer failure points.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>No content ideas</li><li>Too many platforms</li>
+        <li>Complex design</li><li>Lack of time</li>
+        <li>Fear before posting</li><li>No system for saving ideas</li>
+        <li>No clear audience</li><li>Excessive editing</li>
+      </ul>
+      <div class="prose">
+        <p>
+          <em>What step creates the most resistance? What can be simplified?
+          Prepared in advance? Removed? Repeated?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-48" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">48</div>
+        <div>
+          <div class="tool-kicker">Tool forty-eight &middot; Tracking</div>
+          <h3 class="tool-name">Accountability Tracker</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A record of commitments, deadlines and follow-through.</dd></div>
+        <div><dt>Best used when</dt><dd>The client gains insight in sessions but then delays action.</dd></div>
+        <div><dt>Outcome</dt><dd>Visibility commitments stay concrete and reviewable.</dd></div>
+      </dl>
+      <div class="tool-visual">
+        <table class="mini-table">
+          <thead><tr><th>Action</th><th>Deadline</th><th>Status</th><th>Learning</th><th>Next step</th></tr></thead>
+          <tbody>
+            <tr><td>Publish introduction</td><td>Friday</td><td>Complete</td><td>Less fear than expected</td><td>Publish again next week</td></tr>
+            <tr><td>Contact event organiser</td><td>Tuesday</td><td>Pending</td><td>Avoided due to fear</td><td>Send before noon</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: PLATFORMS -->
+  <section id="c2-part-platforms" class="part">
+    <div class="part-head">
+      <div class="part-num">XI</div>
+      <div>
+        <div class="part-kicker">Part eleven &middot; Choose the right platform</div>
+        <h2 class="part-title">Trade "everywhere" for a place the client can actually own</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>Where is your audience already present?</li>
+        <li>Which format suits your strengths?</li>
+        <li>Which platform feels sustainable?</li>
+        <li>What can you stop doing?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-49" class="tool headline">
+      <div class="tool-header">
+        <div class="tool-index">49</div>
+        <div>
+          <div class="tool-kicker">Tool forty-nine &middot; Decision</div>
+          <h3 class="tool-name">Platform Selection Matrix</h3>
+        </div>
+        <div class="tool-actions"><button class="tool-btn" onclick="window.print()">Print</button></div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A comparison of possible visibility platforms across the criteria that matter.</dd></div>
+        <div><dt>Best used when</dt><dd>The client is trying to be everywhere.</dd></div>
+        <div><dt>Outcome</dt><dd>Focus on the platform most likely to serve the goal.</dd></div>
+      </dl>
+
+      <div class="tool-visual" aria-label="Platform selection matrix">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th class="score-h">Audience fit</th>
+              <th class="score-h">Strength fit</th>
+              <th class="score-h">Effort</th>
+              <th class="score-h">Opportunity</th>
+              <th class="score-h">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">LinkedIn</td>
+              <td class="score h9">9</td><td class="score h8">8</td>
+              <td class="score h6">6</td><td class="score h9">9</td>
+              <td class="total">32</td>
+            </tr>
+            <tr>
+              <td class="name">In-person events</td>
+              <td class="score h8">8</td><td class="score h9">9</td>
+              <td class="score h7">7</td><td class="score h9">9</td>
+              <td class="total">33</td>
+            </tr>
+            <tr>
+              <td class="name">Instagram</td>
+              <td class="score h6">6</td><td class="score h5">5</td>
+              <td class="score h8">8</td><td class="score h5">5</td>
+              <td class="total">24</td>
+            </tr>
+            <tr>
+              <td class="name">Newsletter</td>
+              <td class="score h7">7</td><td class="score h8">8</td>
+              <td class="score h5">5</td><td class="score h8">8</td>
+              <td class="total">28</td>
+            </tr>
+            <tr>
+              <td class="name">Podcast guesting</td>
+              <td class="score h8">8</td><td class="score h7">7</td>
+              <td class="score h4">4</td><td class="score h8">8</td>
+              <td class="total">27</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="tool-visual-cap">Highest total is a starting point — but check <em>Effort</em> honestly against actual capacity</p>
+      </div>
+    </article>
+
+    <article id="c2-tool-50" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">50</div>
+        <div>
+          <div class="tool-kicker">Tool fifty &middot; Simplify</div>
+          <h3 class="tool-name">One Audience · One Platform · One Message</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A simplification strategy: one primary audience, one primary platform, one central message.</dd></div>
+        <div><dt>Best used when</dt><dd>The client is overwhelmed by visibility advice.</dd></div>
+        <div><dt>Outcome</dt><dd>The client develops focus and consistency.</dd></div>
+      </dl>
+    </article>
+
+    <article id="c2-tool-51" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">51</div>
+        <div>
+          <div class="tool-kicker">Tool fifty-one &middot; Momentum</div>
+          <h3 class="tool-name">First Ten Actions List</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A list of ten simple, concrete visibility actions to start with.</dd></div>
+        <div><dt>Best used when</dt><dd>The client wants momentum but doesn't know what to do first.</dd></div>
+        <div><dt>Outcome</dt><dd>The client begins with concrete action, not planning.</dd></div>
+      </dl>
+      <ol class="tool-list wide" style="list-style: decimal inside;">
+        <li>Update profile headline</li>
+        <li>Write positioning statement</li>
+        <li>Comment on three relevant posts</li>
+        <li>Share one professional lesson</li>
+        <li>Contact one former colleague</li>
+        <li>Ask for one testimonial</li>
+        <li>Join one relevant event</li>
+        <li>Offer one short talk</li>
+        <li>Publish one case example</li>
+        <li>Follow up with two contacts</li>
+      </ol>
+    </article>
+  </section>
+
+  <!-- ================================================================ PART: OPPORTUNITY -->
+  <section id="c2-part-opportunity" class="part">
+    <div class="part-head">
+      <div class="part-num">XII</div>
+      <div>
+        <div class="part-kicker">Part twelve &middot; Connect visibility to opportunity</div>
+        <h2 class="part-title">Make sure visibility is going somewhere</h2>
+      </div>
+    </div>
+    <div class="part-questions">
+      <div class="label">Coaching questions</div>
+      <ul>
+        <li>What do you want visibility to lead to?</li>
+        <li>Who needs to know about your work?</li>
+        <li>What action should people take after seeing it?</li>
+        <li>Are you building relationships or only publishing?</li>
+      </ul>
+    </div>
+
+    <article id="c2-tool-52" class="tool headline">
+      <div class="tool-header">
+        <div class="tool-index">52</div>
+        <div>
+          <div class="tool-kicker">Tool fifty-two &middot; Strategy</div>
+          <h3 class="tool-name">Visibility-to-Opportunity Map</h3>
+        </div>
+        <div class="tool-actions"><button class="tool-btn" onclick="window.print()">Print</button></div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A map connecting visibility actions to actual professional outcomes.</dd></div>
+        <div><dt>Best used when</dt><dd>The client is visible but unclear about why.</dd></div>
+        <div><dt>Outcome</dt><dd>Visibility becomes strategic instead of decorative.</dd></div>
+      </dl>
+
+      <div class="tool-visual" aria-label="Visibility to opportunity flow">
+        <div class="flow">
+          <div class="flow-row">
+            <div class="flow-cell"><span class="lbl">Visibility action</span>LinkedIn posts</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-cell"><span class="lbl">Intended audience</span>Senior professionals</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-cell"><span class="lbl">Desired outcome</span>Coaching enquiries</div>
+          </div>
+          <div class="flow-row">
+            <div class="flow-cell"><span class="lbl">Visibility action</span>Speaking events</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-cell"><span class="lbl">Intended audience</span>HR leaders</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-cell"><span class="lbl">Desired outcome</span>Corporate workshops</div>
+          </div>
+          <div class="flow-row">
+            <div class="flow-cell"><span class="lbl">Visibility action</span>Networking calls</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-cell"><span class="lbl">Intended audience</span>Industry peers</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-cell"><span class="lbl">Desired outcome</span>Referrals</div>
+          </div>
+          <div class="flow-row">
+            <div class="flow-cell"><span class="lbl">Visibility action</span>Case studies</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-cell"><span class="lbl">Intended audience</span>Potential clients</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-cell"><span class="lbl">Desired outcome</span>Trust and conversion</div>
+          </div>
+        </div>
+        <p class="tool-visual-cap">If any row's outcome is vague, that row's visibility action is decoration</p>
+      </div>
+    </article>
+
+    <article id="c2-tool-53" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">53</div>
+        <div>
+          <div class="tool-kicker">Tool fifty-three &middot; Review</div>
+          <h3 class="tool-name">Call-to-Action Review</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A review of what the client actually asks the audience to do next.</dd></div>
+        <div><dt>Best used when</dt><dd>The client shares useful content but receives no opportunities.</dd></div>
+        <div><dt>Outcome</dt><dd>The audience is given a clearer next step.</dd></div>
+      </dl>
+      <ul class="tool-list">
+        <li>Comment</li><li>Connect</li>
+        <li>Book a conversation</li><li>Download a resource</li>
+        <li>Attend an event</li><li>Share the post</li>
+        <li>Send a message</li><li>Join a mailing list</li>
+      </ul>
+    </article>
+
+    <article id="c2-tool-54" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">54</div>
+        <div>
+          <div class="tool-kicker">Tool fifty-four &middot; Review</div>
+          <h3 class="tool-name">Audience Alignment Check</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A review of whether the client is reaching the people relevant to their goals.</dd></div>
+        <div><dt>Best used when</dt><dd>Visibility is growing but not producing relevant results.</dd></div>
+        <div><dt>Outcome</dt><dd>The client adjusts message or channel to the right audience.</dd></div>
+      </dl>
+      <div class="prose">
+        <p>
+          <em>Who is currently engaging? Is that the intended audience?
+          What does the audience actually care about? Is the content
+          addressing their real problems? Where else are they present?
+          What relationships need to be built?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-55" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">55</div>
+        <div>
+          <div class="tool-kicker">Tool fifty-five &middot; Review</div>
+          <h3 class="tool-name">Offer Clarity Audit</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A review of whether people actually understand what the client offers.</dd></div>
+        <div><dt>Best used when</dt><dd>The client is known but not receiving enquiries.</dd></div>
+        <div><dt>Outcome</dt><dd>Visibility connects to a clear, understandable offer.</dd></div>
+      </dl>
+      <div class="prose">
+        <p>
+          Check: <em>Who is it for? What problem does it solve? What outcome
+          does it create? How does it work? Why is the client credible?
+          How does someone take the next step?</em>
+        </p>
+      </div>
+    </article>
+
+    <article id="c2-tool-56" class="tool">
+      <div class="tool-header">
+        <div class="tool-index">56</div>
+        <div>
+          <div class="tool-kicker">Tool fifty-six &middot; Tracking</div>
+          <h3 class="tool-name">Relationship-Building Tracker</h3>
+        </div>
+      </div>
+      <dl class="tool-meta">
+        <div><dt>What it is</dt><dd>A record of the professional relationships being developed.</dd></div>
+        <div><dt>Best used when</dt><dd>The client treats visibility only as content creation.</dd></div>
+        <div><dt>Outcome</dt><dd>Visibility becomes relational, not just performative.</dd></div>
+      </dl>
+      <div class="tool-visual">
+        <table class="mini-table">
+          <thead><tr><th>Person</th><th>Context</th><th>Last contact</th><th>Value offered</th><th>Next step</th></tr></thead>
+          <tbody>
+            <tr><td>HR leader</td><td>Event</td><td>12 Aug</td><td>Shared framework</td><td>Follow up next week</td></tr>
+            <tr><td>Former colleague</td><td>LinkedIn</td><td>15 Aug</td><td>Reconnected</td><td>Schedule call</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================================================================ CLOSE -->
+  <section id="c2-section-close" class="close">
+    <div class="section-head">
+      <span class="section-num">Closing the chapter</span>
+      <h2 class="section-title">Before you move on</h2>
+      <p class="section-lede">
+        This chapter closes properly when the client is doing something
+        visible — not when they merely understand why they should. Give
+        them a plan they can carry into the week.
+      </p>
+    </div>
+
+    <div class="section-head" style="margin-top:2rem;">
+      <span class="section-num">A 30-day starting plan</span>
+      <h2 class="section-title" style="font-size:1.5rem;">If the client wants a first month, hand them this</h2>
+    </div>
+
+    <div class="plan">
+      <div class="plan-week">
+        <div class="plan-name">Week 1</div>
+        <div class="plan-title">Clarify</div>
+        <ul class="plan-list">
+          <li>Define target audience</li>
+          <li>Write positioning statement</li>
+          <li>Choose three brand pillars</li>
+          <li>Pick one primary platform</li>
+        </ul>
+      </div>
+      <div class="plan-week">
+        <div class="plan-name">Week 2</div>
+        <div class="plan-title">Prepare</div>
+        <ul class="plan-list">
+          <li>Create an ideas bank</li>
+          <li>Draft two posts</li>
+          <li>Practise a short introduction</li>
+          <li>Ask for one testimonial</li>
+        </ul>
+      </div>
+      <div class="plan-week">
+        <div class="plan-name">Week 3</div>
+        <div class="plan-title">Show up</div>
+        <ul class="plan-list">
+          <li>Publish one post</li>
+          <li>Comment meaningfully on five posts</li>
+          <li>Speak once in a meeting</li>
+          <li>Contact one connection</li>
+        </ul>
+      </div>
+      <div class="plan-week">
+        <div class="plan-name">Week 4</div>
+        <div class="plan-title">Expand</div>
+        <ul class="plan-list">
+          <li>Publish again</li>
+          <li>Record one short video</li>
+          <li>Ask for one speaking or collaboration opportunity</li>
+          <li>Review progress and learning</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:3rem;">
+      <span class="section-num">Session-close sentences</span>
+      <h2 class="section-title" style="font-size:1.5rem;">The client should be able to finish these</h2>
+    </div>
+
+    <ul class="qs" style="margin-bottom: 2.25rem;">
+      <li>What I want to be known for is…</li>
+      <li>The smallest visible action I will take this week is…</li>
+      <li>When fear returns, I will remind myself that…</li>
+    </ul>
+
+    <div class="bridge">
+      <div class="bridge-arrow">→</div>
+      <p>
+        <strong>Next: Chapter Three — Strengths &amp; Possibilities.</strong>
+        With clearer positioning and consistent visibility, the client
+        can start attracting — and evaluating — the opportunities their
+        work is now visible enough to receive.
+      </p>
+    </div>
+
+    <div class="journey" aria-label="The six-session career clarity journey">
+      <p class="journey-title">The six-session journey &middot; you are here</p>
+      <div class="journey-row">
+        <div class="journey-cell"><span class="num">I.</span>Understanding the stuckness</div>
+        <div class="journey-cell current"><span class="num">II.</span>Confidence &amp; visibility</div>
+        <div class="journey-cell"><span class="num">III.</span>Strengths &amp; possibilities</div>
+        <div class="journey-cell"><span class="num">IV.</span>Exploring &amp; evaluating options</div>
+        <div class="journey-cell"><span class="num">V.</span>Fear, testing &amp; evidence</div>
+        <div class="journey-cell"><span class="num">VI.</span>Deciding &amp; the transition plan</div>
+      </div>
+    </div>
+  </section>
+
+
+  </article>
+</main>
+
+<div class="kbd-overlay" id="kbdOverlay" aria-hidden="true" role="dialog" aria-label="Keyboard shortcuts">
+  <div class="kbd-card">
+    <h3>Keyboard shortcuts</h3>
+    <dl>
+      <dt><kbd>I</kbd> / <kbd>II</kbd></dt><dd>Switch between chapters</dd>
+      <dt><kbd>1</kbd>–<kbd>9</kbd>, <kbd>O</kbd></dt><dd>Jump between the active chapter's sections</dd>
+      <dt><kbd>D</kbd></dt><dd>Jump to Diagnostic</dd>
+      <dt><kbd>Q</kbd></dt><dd>Jump to Coaching Questions (Chapter I)</dd>
+      <dt><kbd>C</kbd></dt><dd>Jump to Chapter Close</dd>
+      <dt><kbd>/</kbd></dt><dd>Focus Quick-Find chips</dd>
+      <dt><kbd>S</kbd></dt><dd>Toggle Session mode</dd>
+      <dt><kbd>T</kbd></dt><dd>Toggle theme (light · dark)</dd>
+      <dt><kbd>P</kbd></dt><dd>Print</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close overlays</dd>
+    </dl>
+    <p class="close-hint">Click anywhere or press <kbd>Esc</kbd> to close</p>
+  </div>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // -------- Theme --------
+  const THEME_KEY = 'careerclarity-theme';
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : cur === 'light' ? 'dark'
+                : (matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem(THEME_KEY, next);
+    showToast('Theme: ' + next);
+  }
+
+  // -------- Session mode --------
+  const SESSION_KEY = 'careerclarity-session';
+  if (localStorage.getItem(SESSION_KEY) === '1') { document.body.classList.add('session'); document.getElementById('sessionBtn').classList.add('on'); }
+  document.getElementById('sessionBtn').addEventListener('click', toggleSession);
+  function toggleSession() {
+    const on = document.body.classList.toggle('session');
+    document.getElementById('sessionBtn').classList.toggle('on', on);
+    localStorage.setItem(SESSION_KEY, on ? '1' : '0');
+    showToast(on ? 'Session mode: framing hidden' : 'Session mode: off');
+  }
+
+  // -------- Chapter switching --------
+  const CHAPTER_KEY = 'careerclarity-chapter';
+  function activeChapter() { return document.querySelector('.chapter.active')?.dataset.chapter || '1'; }
+  function setChapter(n, opts) {
+    opts = opts || {};
+    document.querySelectorAll('.chapter').forEach(c => c.classList.toggle('active', c.dataset.chapter === n));
+    document.querySelectorAll('.subnav').forEach(s => s.classList.toggle('active', s.dataset.chapter === n));
+    document.querySelectorAll('.chapter-tab').forEach(t => t.classList.toggle('active', t.dataset.chapter === n));
+    localStorage.setItem(CHAPTER_KEY, n);
+    if (opts.scroll !== false) window.scrollTo({ top: 0, behavior: 'auto' });
+    if (opts.hash !== false) history.replaceState(null, '', '#chapter-' + n);
+  }
+  document.querySelectorAll('.chapter-tab').forEach(tab => {
+    tab.addEventListener('click', e => { e.preventDefault(); setChapter(tab.dataset.chapter); showToast('Chapter ' + (tab.dataset.chapter === '1' ? 'I' : 'II')); });
+  });
+  // Initial chapter selection: URL hash > localStorage > default
+  (function initChapter() {
+    const hash = location.hash;
+    const m = hash.match(/^#(?:chapter-)?(c?)(\d)(?:-.*)?/);
+    let ch = null;
+    if (hash.startsWith('#c2-') || hash === '#chapter-2') ch = '2';
+    else if (hash.startsWith('#c1-') || hash === '#chapter-1') ch = '1';
+    else ch = localStorage.getItem(CHAPTER_KEY) || '1';
+    setChapter(ch, { scroll: false, hash: false });
+    // If URL points to a specific target, scroll to it after chapter is shown
+    if (hash && !/^#chapter-\d$/.test(hash)) {
+      requestAnimationFrame(() => {
+        const el = document.querySelector(hash);
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    }
+  })();
+
+  // -------- Jump chips / rows --------
+  document.querySelectorAll('[data-jump]').forEach(el => {
+    el.setAttribute('tabindex', '0');
+    el.addEventListener('click', () => jumpTo(el.getAttribute('data-jump')));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jumpTo(el.getAttribute('data-jump')); } });
+  });
+  function jumpTo(sel) {
+    if (!sel) return;
+    // Auto-switch chapter based on target's prefix
+    if (sel.startsWith('#c1-')) setChapter('1', { scroll: false });
+    else if (sel.startsWith('#c2-')) setChapter('2', { scroll: false });
+    const target = document.querySelector(sel);
+    if (!target) return;
+    // give browser a tick for chapter to become visible
+    requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
+    });
+  }
+
+  // -------- Sub-nav active highlighting --------
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = document.querySelector('.subnav.active a[href="#' + entry.target.id + '"]');
+      if (!link) return;
+      if (entry.isIntersecting && entry.intersectionRatio > 0.15) {
+        document.querySelectorAll('.subnav.active a').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.15, 0.5, 1] });
+  document.querySelectorAll('.subnav a[data-nav]').forEach(a => {
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) io.observe(el);
+  });
+
+  // -------- Toast --------
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  // -------- Wheel of Career (Chapter 1) --------
+  (function initWheel() {
+    const svg = document.getElementById('wheel');
+    if (!svg) return;
+    const CATS = ['Purpose','Income','Growth','Recognition','Autonomy','Leadership','Relationships','Creativity','Flexibility','Well-being'];
+    const EXAMPLE = [4,8,5,7,3,6,7,3,4,4];
+    const CX = 250, CY = 230, R_UNIT = 16;
+    const angles = CATS.map((_, i) => -Math.PI/2 + i * (2*Math.PI/CATS.length));
+    const units  = angles.map(a => ({ x: Math.cos(a), y: Math.sin(a) }));
+    let scores = EXAMPLE.slice();
+
+    const poly    = document.getElementById('wheelPoly');
+    const dotsG   = document.getElementById('dots');
+    const preview = document.getElementById('preview');
+    const readout = document.getElementById('readoutList');
+    const totalEl = document.getElementById('totalScore');
+
+    CATS.forEach((_, i) => {
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('id', 'dot-' + i);
+      c.setAttribute('r', '5');
+      dotsG.appendChild(c);
+    });
+    function pointFor(i, s) { const r = s * R_UNIT; return { x: CX + r*units[i].x, y: CY + r*units[i].y }; }
+    function classFor(s) { return s >= 8 ? 'dot-high' : s >= 5 ? 'dot-mid' : 'dot-low'; }
+    function scClassFor(s) { return s >= 8 ? 'sc high' : s >= 5 ? 'sc mid' : 'sc low'; }
+    function redraw() {
+      const pts = scores.map((s, i) => pointFor(i, s || 0));
+      poly.setAttribute('points', pts.map(p => p.x.toFixed(2) + ',' + p.y.toFixed(2)).join(' '));
+      pts.forEach((p, i) => {
+        const dot = document.getElementById('dot-' + i);
+        if (scores[i] === 0) { dot.setAttribute('style', 'display:none'); }
+        else { dot.setAttribute('style', ''); dot.setAttribute('cx', p.x.toFixed(2)); dot.setAttribute('cy', p.y.toFixed(2)); dot.setAttribute('class', classFor(scores[i])); }
+      });
+      readout.innerHTML = '';
+      scores.forEach((s, i) => {
+        const li = document.createElement('li');
+        li.setAttribute('data-axis', i);
+        li.innerHTML = '<span class="cat">' + CATS[i] + '</span><span class="' + scClassFor(s) + '">' + (s || '—') + '</span>';
+        li.addEventListener('click', () => { scores[i] = 0; redraw(); });
+        readout.appendChild(li);
+      });
+      totalEl.textContent = scores.reduce((a,b) => a+b, 0);
+    }
+    redraw();
+    function svgCoordsFromEvent(evt) {
+      const rect = svg.getBoundingClientRect();
+      return { x: ((evt.clientX - rect.left) / rect.width) * 500, y: ((evt.clientY - rect.top) / rect.height) * 460 };
+    }
+    document.querySelectorAll('.axis-hit').forEach(line => {
+      const axis = parseInt(line.dataset.axis, 10);
+      line.addEventListener('click', (e) => {
+        const { x, y } = svgCoordsFromEvent(e);
+        const d = Math.hypot(x - CX, y - CY);
+        scores[axis] = Math.max(1, Math.min(10, Math.round(d / R_UNIT)));
+        redraw();
+      });
+      line.addEventListener('mousemove', (e) => {
+        const { x, y } = svgCoordsFromEvent(e);
+        const d = Math.hypot(x - CX, y - CY);
+        const s = Math.max(1, Math.min(10, Math.round(d / R_UNIT)));
+        const p = pointFor(axis, s);
+        preview.setAttribute('cx', p.x); preview.setAttribute('cy', p.y); preview.style.display = '';
+      });
+      line.addEventListener('mouseleave', () => { preview.style.display = 'none'; });
+    });
+    window.clearWheel = function() { scores = new Array(CATS.length).fill(0); redraw(); showToast('Wheel cleared'); };
+    window.resetWheel = function() { scores = EXAMPLE.slice(); redraw(); showToast('Example scores loaded'); };
+    window.copyScores = function() {
+      const lines = CATS.map((c, i) => c + ': ' + (scores[i] || 0) + '/10');
+      const total = scores.reduce((a,b) => a+b, 0);
+      const text = 'Wheel of Career — session scores\n' + lines.join('\n') + '\n\nTotal: ' + total + '/100';
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => showToast('Scores copied'), () => showToast('Copy failed'));
+      else showToast('Clipboard not available');
+    };
+  })();
+
+  // -------- Exposure Ladder (Chapter 2) --------
+  (function initLadder() {
+    const ladder = document.getElementById('ladder');
+    if (!ladder) return;
+    const rungs = Array.from(ladder.querySelectorAll('.rung'));
+    const LADDER_KEY = 'ch2-ladder';
+    const savedRung = parseInt(localStorage.getItem(LADDER_KEY) || '0', 10);
+    function paintLadder(currentIdx) {
+      rungs.forEach(r => r.classList.remove('current','next'));
+      if (currentIdx < 1) return;
+      const cur = rungs.find(r => parseInt(r.dataset.rung,10) === currentIdx);
+      if (cur) cur.classList.add('current');
+      const nxt = rungs.find(r => parseInt(r.dataset.rung,10) === currentIdx + 1);
+      if (nxt) nxt.classList.add('next');
+    }
+    rungs.forEach(rung => {
+      rung.addEventListener('click', () => {
+        const idx = parseInt(rung.dataset.rung, 10);
+        const target = rung.classList.contains('current') ? 0 : idx;
+        paintLadder(target);
+        localStorage.setItem(LADDER_KEY, String(target));
+        showToast(target === 0 ? 'Ladder cleared' : target === rungs.length ? 'Top rung — plan a new challenge' : 'Rung ' + target + ' · Next: ' + (target + 1));
+      });
+    });
+    paintLadder(savedRung);
+    const clr = document.getElementById('ladderClear');
+    if (clr) clr.addEventListener('click', () => { paintLadder(0); localStorage.setItem(LADDER_KEY, '0'); showToast('Ladder cleared'); });
+  })();
+
+  // -------- Keyboard shortcuts --------
+  const kbd = document.getElementById('kbdOverlay');
+  document.getElementById('helpBtn').addEventListener('click', () => kbd.classList.add('open'));
+  kbd.addEventListener('click', () => kbd.classList.remove('open'));
+
+  const KEYMAP = {
+    '1': {
+      '1':'#c1-tool-1','2':'#c1-tool-2','3':'#c1-tool-3','4':'#c1-tool-4',
+      'd':'#c1-section-diag','q':'#c1-section-questions','c':'#c1-section-close'
+    },
+    '2': {
+      '1':'#c2-part-hesitation','2':'#c2-part-confidence','3':'#c2-part-comparison',
+      '4':'#c2-part-positioning','5':'#c2-part-message','6':'#c2-part-judgment',
+      '7':'#c2-part-perfectionism','8':'#c2-part-exposure','9':'#c2-part-consistency',
+      'o':'#c2-part-opportunity','d':'#c2-section-diag','q':'#c2-section-questions','c':'#c2-section-close'
+    }
+  };
+  document.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // Chapter switch
+    if (e.key === 'i' || e.key === 'I') { setChapter('1'); showToast('Chapter I'); return; }
+    if (e.key === 'v' || e.key === 'V') { setChapter('2'); showToast('Chapter II'); return; }
+    // Global controls
+    switch (e.key) {
+      case 's': case 'S': toggleSession(); return;
+      case 't': case 'T': toggleTheme(); return;
+      case 'p': case 'P': window.print(); return;
+      case '?': kbd.classList.add('open'); return;
+      case 'Escape': kbd.classList.remove('open'); return;
+      case '/':
+        e.preventDefault();
+        const firstChip = document.querySelector('.chapter.active .quickfind-chips .chip');
+        if (firstChip) { firstChip.scrollIntoView({ behavior: 'smooth', block: 'center' }); firstChip.focus(); }
+        return;
+    }
+    // Chapter-relative jumps
+    const map = KEYMAP[activeChapter()] || {};
+    const key = e.key.toLowerCase();
+    if (map[key]) jumpTo(map[key]);
+  });
+</script>

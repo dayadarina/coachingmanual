@@ -1,16 +1,18 @@
 # Career Clarity — a Coach's Field Manual
 
-*Beyond by Vera*
+A working manual for coaches supporting clients through career clarity
+and professional visibility. Navigable in a live session, printable as
+a client handout, usable in either light or dark theme.
 
-A working manual for coaches supporting clients through career clarity and
-professional visibility. Each chapter is a self-contained, printable HTML
-page: navigable during a live session, printable as a client handout,
-and usable in either light or dark theme.
+## Open the manual
+
+**[index.html](index.html)** — the combined manual. All chapters live in
+one page; switch between them from the chapter tabs in the top nav.
 
 ## Chapters
 
-| # | Title | Status |
-|---|-------|--------|
+| # | Title | Also available standalone |
+|---|-------|---------------------------|
 | I. | Understanding the Stuckness | [chapters/01-understanding-stuckness.html](chapters/01-understanding-stuckness.html) |
 | II. | Confidence and Visibility | [chapters/02-confidence-visibility.html](chapters/02-confidence-visibility.html) |
 | III. | Strengths and Possibilities | *planned* |
