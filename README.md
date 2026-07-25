@@ -16,6 +16,7 @@ one page; switch between them from the chapter tabs in the top nav.
 | 0. | Contracting *(foundations · every session begins here)* | [chapters/00-contracting.html](chapters/00-contracting.html) |
 | I. | Understanding the Stuckness | [chapters/01-understanding-stuckness.html](chapters/01-understanding-stuckness.html) |
 | II. | Confidence and Visibility | [chapters/02-confidence-visibility.html](chapters/02-confidence-visibility.html) |
+| T. | Client Topics *(field reference · 40 presenting issues)* | [chapters/03-client-topics.html](chapters/03-client-topics.html) |
 | III. | Strengths and Possibilities | *planned* |
 | IV. | Exploring and Evaluating Options | *planned* |
 | V. | Fear, Testing and Evidence | *planned* |

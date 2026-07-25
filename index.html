@@ -941,6 +941,8 @@
   .palette-item.type-tool    .palette-item-badge { color: var(--teal-deep); border-color: var(--teal-mid); }
   .palette-item.type-part    .palette-item-badge { color: var(--sienna); border-color: var(--sienna); }
   .palette-item.type-section .palette-item-badge { color: var(--slate); }
+  .palette-item.type-topic   .palette-item-badge { color: var(--sienna); border-color: var(--wheat); background: var(--wheat-soft); }
+  .palette-item.type-phrase  .palette-item-badge { color: var(--wheat); border-color: var(--wheat); }
   .palette-item.type-chapter .palette-item-badge { color: var(--ink); background: var(--wheat); border-color: var(--wheat); }
   .palette-item-title {
     font-family: var(--serif); font-size: 1rem; color: var(--ink);
@@ -1036,6 +1038,10 @@
       <span class="chapter-tab-num">II</span>
       <span class="chapter-tab-title">Visibility</span>
     </a>
+    <a class="chapter-tab" data-chapter="3" href="#chapter-3" title="Chapter T · Client Topics (40 presenting issues · field reference)">
+      <span class="chapter-tab-num">T</span>
+      <span class="chapter-tab-title">Topics</span>
+    </a>
   </nav>
 
   <button class="search-chip" id="paletteBtn" title="Search anything (/ or Cmd/Ctrl+K)">
@@ -1102,6 +1108,20 @@
     <a href="#c2-part-consistency"   data-nav>Consistency <span class="k">9</span></a>
     <a href="#c2-part-opportunity"   data-nav>Opportunity <span class="k">O</span></a>
     <a href="#c2-section-close"      data-nav>Close <span class="k">C</span></a>
+  </div>
+</nav>
+
+<nav class="subnav" data-chapter="3" aria-label="Chapter T sections">
+  <div class="subnav-inner">
+    <a href="#c3-part-career"        data-nav>Career <span class="k">1</span></a>
+    <a href="#c3-part-confidence"    data-nav>Confidence <span class="k">2</span></a>
+    <a href="#c3-part-relationships" data-nav>Relationships <span class="k">3</span></a>
+    <a href="#c3-part-leadership"    data-nav>Leadership <span class="k">4</span></a>
+    <a href="#c3-part-purpose"       data-nav>Purpose <span class="k">5</span></a>
+    <a href="#c3-part-performance"   data-nav>Performance <span class="k">6</span></a>
+    <a href="#c3-part-wellbeing"     data-nav>Wellbeing <span class="k">7</span></a>
+    <a href="#c3-part-transitions"   data-nav>Transitions <span class="k">8</span></a>
+    <a href="#c3-section-close"      data-nav>Close <span class="k">C</span></a>
   </div>
 </nav>
 
@@ -5430,6 +5450,1329 @@
 
 
   </article>
+  <article class="chapter" id="chapter-3" data-chapter="3">
+    
+  <!-- COVER -->
+  <header class="cover">
+    <div class="cover-mark">
+      <span class="brand">Career Clarity</span>
+      <span class="eyebrow">A coach's field manual · Chapter T</span>
+    </div>
+    <div class="cover-chapter">
+      <div class="cover-num">T.</div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:0.5rem;">Field reference · A routing layer over the tool library</div>
+        <h1 class="cover-title">Client Topics</h1>
+      </div>
+    </div>
+    <p class="cover-deck">
+      Forty of the presenting issues clients most often arrive with.
+      For each one: what they say, what's often really underneath,
+      the questions to open with, and which tools from the manual to reach for.
+      Not a stage in the arc — a lookup layer.
+    </p>
+    <div class="cover-meta">
+      <div><strong>Use</strong>Five minutes before the client arrives · or the moment they say the thing.</div>
+      <div><strong>Time</strong>15 seconds to find the topic · the questions do the rest.</div>
+      <div><strong>Outcome</strong>A starting focus and 3 – 5 tools already in mind.</div>
+      <div><strong>Applies to</strong>Every chapter — the topics route into the existing tool library.</div>
+    </div>
+  </header>
+
+  <!-- QUICK FINDER — all 40 topics grouped by category -->
+  <section class="topics-finder">
+    <h2>All 40 topics · click to jump</h2>
+    <p class="hint">Or press <b>/</b> and type — the palette searches every topic here.</p>
+    <div class="topics-finder-cats">
+      <div class="topics-finder-cat">
+        <h3>Career direction &amp; change</h3>
+        <ul>
+          <li><a href="#c3-topic-1">"I'm at a crossroads"</a></li>
+          <li><a href="#c3-topic-2">"I want to change careers"</a></li>
+          <li><a href="#c3-topic-3">"I've been made redundant"</a></li>
+          <li><a href="#c3-topic-4">"I've just been promoted"</a></li>
+          <li><a href="#c3-topic-5">"I'm a new manager"</a></li>
+          <li><a href="#c3-topic-6">"I'm returning to work after a break"</a></li>
+        </ul>
+      </div>
+      <div class="topics-finder-cat">
+        <h3>Confidence &amp; identity</h3>
+        <ul>
+          <li><a href="#c3-topic-7">"I feel like an imposter"</a></li>
+          <li><a href="#c3-topic-8">"I've lost my confidence"</a></li>
+          <li><a href="#c3-topic-9">"I compare myself with everyone"</a></li>
+          <li><a href="#c3-topic-10">"I'm too perfectionist to act"</a></li>
+          <li><a href="#c3-topic-11">"I don't feel credible enough"</a></li>
+        </ul>
+      </div>
+      <div class="topics-finder-cat">
+        <h3>Difficult conversations &amp; relationships</h3>
+        <ul>
+          <li><a href="#c3-topic-12">"I need to have a hard conversation"</a></li>
+          <li><a href="#c3-topic-13">"There's someone I can't work with"</a></li>
+          <li><a href="#c3-topic-14">"I don't set boundaries"</a></li>
+          <li><a href="#c3-topic-15">"I'm not being heard"</a></li>
+          <li><a href="#c3-topic-16">"I want to say no more often"</a></li>
+          <li><a href="#c3-topic-17">"I need to give hard feedback"</a></li>
+          <li><a href="#c3-topic-18">"I might have to let someone go"</a></li>
+        </ul>
+      </div>
+      <div class="topics-finder-cat">
+        <h3>Leadership &amp; management</h3>
+        <ul>
+          <li><a href="#c3-topic-19">"I'm not being seen as a leader"</a></li>
+          <li><a href="#c3-topic-20">"I'm leading through change"</a></li>
+          <li><a href="#c3-topic-21">"My team isn't performing"</a></li>
+          <li><a href="#c3-topic-22">"I struggle to delegate"</a></li>
+          <li><a href="#c3-topic-23">"I need more executive presence"</a></li>
+        </ul>
+      </div>
+      <div class="topics-finder-cat">
+        <h3>Purpose, meaning, mid-life</h3>
+        <ul>
+          <li><a href="#c3-topic-24">"It all looks good but feels empty"</a></li>
+          <li><a href="#c3-topic-25">"I don't know what my values are"</a></li>
+          <li><a href="#c3-topic-26">"I want more meaning in my work"</a></li>
+          <li><a href="#c3-topic-27">"I'm in a mid-life reassessment"</a></li>
+        </ul>
+      </div>
+      <div class="topics-finder-cat">
+        <h3>Performance &amp; focus</h3>
+        <ul>
+          <li><a href="#c3-topic-28">"I'm completely overwhelmed"</a></li>
+          <li><a href="#c3-topic-29">"I can't focus"</a></li>
+          <li><a href="#c3-topic-30">"I keep procrastinating"</a></li>
+          <li><a href="#c3-topic-31">"I don't know what to prioritise"</a></li>
+          <li><a href="#c3-topic-32">"I have too much on"</a></li>
+        </ul>
+      </div>
+      <div class="topics-finder-cat">
+        <h3>Wellbeing &amp; burnout</h3>
+        <ul>
+          <li><a href="#c3-topic-33">"I think I'm burnt out"</a></li>
+          <li><a href="#c3-topic-34">"I'm anxious about work all the time"</a></li>
+          <li><a href="#c3-topic-35">"I can't switch off"</a></li>
+          <li><a href="#c3-topic-36">"I'm losing sleep over this"</a></li>
+          <li><a href="#c3-topic-37">"I'm grieving something"</a></li>
+        </ul>
+      </div>
+      <div class="topics-finder-cat">
+        <h3>Life transitions</h3>
+        <ul>
+          <li><a href="#c3-topic-38">"Something big has just changed"</a></li>
+          <li><a href="#c3-topic-39">"I'm about to become a parent"</a></li>
+          <li><a href="#c3-topic-40">"The kids have left home"</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================ PART I — CAREER ================ -->
+  <section id="c3-part-career" class="part">
+    <div class="part-head">
+      <div class="part-num">I</div>
+      <div>
+        <div class="part-kicker">Category one</div>
+        <h2 class="part-title">Career direction &amp; change</h2>
+      </div>
+    </div>
+
+    <article id="c3-topic-1" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I've reached a crossroads and I don't know which way to go</div>
+        <div class="topic-num">01 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        A quiet accumulation of dissatisfactions the client has been dismissing — plus a fear of the wrong choice.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What are the options you're actively holding?</li>
+          <li>What have you already ruled out — and is that ruling honest, or fearful?</li>
+          <li>Which choice, if you don't take it, will you regret in five years?</li>
+          <li>What's the smallest experiment that would give you real information?</li>
+          <li>Whose voice is loudest in this decision — and is it yours?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-1">Current Reality Mapping</a>
+          <a href="#c1-tool-3">Wheel of Career</a>
+          <a href="#c1-tool-4">Working / Not Working / Missing</a>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Refer out if</span>
+        Decision paralysis is combined with <strong>persistent low mood, intrusive thoughts, or sustained anxiety</strong> — that's therapy territory, not coaching.
+      </div>
+    </article>
+
+    <article id="c3-topic-2" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I want to change careers but I don't know to what</div>
+        <div class="topic-num">02 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Motivation to leave is stronger than curiosity about what to move toward — an "away-from" without an "toward".
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What are you moving away from — and what are you moving toward?</li>
+          <li>Which parts of your current work do you still love?</li>
+          <li>What have you always been quietly curious about?</li>
+          <li>If you had to describe your ideal day in five years, what would it contain?</li>
+          <li>Who around you seems to be doing something that pulls your attention?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-2">Energy Audit</a>
+          <a href="#c1-tool-4">Working / Not Working / Missing</a>
+          <span class="notool">Career Possibility Map (Ch III planned)</span>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Watch for</span>
+        A client who wants change but never tests anything. Small experiments beat perfect plans.
+      </div>
+    </article>
+
+    <article id="c3-topic-3" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I've been made redundant</div>
+        <div class="topic-num">03 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Practical worry mixed with identity loss and, often, shame — even when it wasn't personal.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>How are you actually — not what you're supposed to feel?</li>
+          <li>What are you telling yourself this means about you?</li>
+          <li>What's the practical picture — runway, obligations, deadlines?</li>
+          <li>What does this make possible that wasn't possible before?</li>
+          <li>Who needs to know, and how do you want to say it?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-5">Evidence of Capability Inventory</a>
+          <a href="#c2-tool-9">Credibility Bank</a>
+          <a href="#c2-tool-8">Feedback Review</a>
+          <span class="notool">Financial Runway (Ch VI planned)</span>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Refer out if</span>
+        <strong>Ongoing depression, sleep loss beyond 2–3 weeks, or a shame spiral</strong> — that's a therapist or GP alongside coaching.
+      </div>
+    </article>
+
+    <article id="c3-topic-4" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I've just been promoted and I'm terrified I can't do it</div>
+        <div class="topic-num">04 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Classic imposter response to a step-up. Skills are usually already there; the role identity hasn't caught up.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What made them promote you? What did they see?</li>
+          <li>What would this role look like if you already believed you deserved it?</li>
+          <li>What would you stop doing that belonged to your old role?</li>
+          <li>Who could be your first three real conversations in this seat?</li>
+          <li>What's the first small win that would land you in the role?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-5">Evidence of Capability Inventory</a>
+          <a href="#c2-tool-9">Credibility Bank</a>
+          <a href="#c2-tool-26">Inner Critic vs Inner Mentor</a>
+          <a href="#c2-tool-16">Personal Positioning Statement</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-5" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm managing people for the first time and I'm making it up as I go</div>
+        <div class="topic-num">05 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Loss of the old competence (individual contributor) before the new one (leader) has arrived. Also often: guilt about "not doing real work".
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What kind of manager do you want to be — and who modelled that for you?</li>
+          <li>What are you doing that only you can do — and what could someone else do?</li>
+          <li>What are you avoiding because it feels uncomfortable?</li>
+          <li>What does your team need from you that they're not getting?</li>
+          <li>Where are you still doing the old job because it feels safer?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c0-tool-2">Relationship Contract Checklist</a> <span class="notool">(for team contracting)</span>
+          <a href="#c2-tool-16">Personal Positioning Statement</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-6" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm going back to work after a long break and I don't know who I am now</div>
+        <div class="topic-num">06 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Real identity shift (parenthood, illness, care, sabbatical) meeting a career that has moved on. Confidence often bruised.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What did the break teach you about what matters?</li>
+          <li>What have you kept, and what has changed?</li>
+          <li>What kind of work would fit the person you are now — not the one who left?</li>
+          <li>What's the smallest re-entry you could tolerate?</li>
+          <li>Who could remind you what you're capable of?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-7">Expertise Timeline</a>
+          <a href="#c2-tool-17">Unique Experience Map</a>
+          <a href="#c2-tool-5">Evidence of Capability Inventory</a>
+          <a href="#c1-tool-3">Wheel of Career</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================ PART II — CONFIDENCE ================ -->
+  <section id="c3-part-confidence" class="part">
+    <div class="part-head">
+      <div class="part-num">II</div>
+      <div>
+        <div class="part-kicker">Category two</div>
+        <h2 class="part-title">Confidence &amp; identity</h2>
+      </div>
+    </div>
+
+    <article id="c3-topic-7" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I feel like an imposter — like they'll find out I don't really know</div>
+        <div class="topic-num">07 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Fear of exposure combined with unrealistic standards and, often, a recent step-up in responsibility.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What triggered this feeling — a specific moment, situation, or person?</li>
+          <li>What would "competent enough" actually look like — and who decides?</li>
+          <li>Whose voice is the "you're a fraud" voice?</li>
+          <li>When do you feel most yourself in this role?</li>
+          <li>What would you say to a colleague saying exactly this to you?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-5">Evidence of Capability Inventory</a>
+          <a href="#c2-tool-9">Credibility Bank</a>
+          <a href="#c2-tool-26">Inner Critic vs Inner Mentor</a>
+          <a href="#c2-tool-8">Feedback Review</a>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Refer out if</span>
+        Persistent, high-distress imposter thoughts <strong>affecting sleep or functioning</strong>.
+      </div>
+    </article>
+
+    <article id="c3-topic-8" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I used to be confident. I don't know where it went</div>
+        <div class="topic-num">08 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Something specific — a rejection, a failure, a difficult manager — that has calcified into a generalised story. The story is bigger than the event.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>When did you notice it start to slip?</li>
+          <li>What happened around that time?</li>
+          <li>What did you use to trust about yourself?</li>
+          <li>Where does the old confidence still show up, even in small ways?</li>
+          <li>What have you started avoiding since?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-2">Confidence Context Map</a>
+          <a href="#c2-tool-5">Evidence of Capability Inventory</a>
+          <a href="#c2-tool-7">Expertise Timeline</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-9" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I compare myself with everyone and it paralyses me</div>
+        <div class="topic-num">09 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Comparison is usually a proxy for a value the client is not honouring in themselves.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>Who exactly are you comparing with — and what specifically do they seem to have?</li>
+          <li>What are you assuming from incomplete information?</li>
+          <li>What would you have to give up to have their life?</li>
+          <li>What is comparison stopping you from doing?</li>
+          <li>What would "your own lane" even look like?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-10">Comparison Trigger Audit</a>
+          <a href="#c2-tool-11">Social Media Reality Check</a>
+          <a href="#c2-tool-13">Own-Lane Positioning</a>
+          <a href="#c2-tool-14">Progress Against Self Tracker</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-10" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm too perfectionist to actually finish anything</div>
+        <div class="topic-num">10 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Perfectionism as a socially acceptable form of avoidance — fear of being judged for the thing that <em>is</em> shipped.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What does "ready" mean to you?</li>
+          <li>What are you afraid an imperfect result will reveal about you?</li>
+          <li>What's the cost of delaying — and who else pays it?</li>
+          <li>Would you expect this standard from someone else?</li>
+          <li>What would you publish today if you had to?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-30">Perfectionism Audit</a>
+          <a href="#c2-tool-31">Minimum Viable Visibility</a>
+          <a href="#c2-tool-33">The 70 Percent Rule</a>
+          <a href="#c2-tool-34">Imperfect Action Experiment</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-11" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I don't feel credible enough to say what I know</div>
+        <div class="topic-num">11 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Credibility that <em>is</em> there, unrecognised — combined with a very high internal bar the client wouldn't apply to anyone else.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What do people already come to you for?</li>
+          <li>Where have you already earned the right to speak?</li>
+          <li>What would "credible enough" require — and is that a real bar?</li>
+          <li>Who's already listening to you — and what do they hear?</li>
+          <li>What would you say if credentials weren't the question?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-5">Evidence of Capability Inventory</a>
+          <a href="#c2-tool-7">Expertise Timeline</a>
+          <a href="#c2-tool-8">Feedback Review</a>
+          <a href="#c2-tool-9">Credibility Bank</a>
+          <a href="#c2-tool-12">Strengths Differentiation</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================ PART III — RELATIONSHIPS ================ -->
+  <section id="c3-part-relationships" class="part">
+    <div class="part-head">
+      <div class="part-num">III</div>
+      <div>
+        <div class="part-kicker">Category three</div>
+        <h2 class="part-title">Difficult conversations &amp; relationships</h2>
+      </div>
+    </div>
+
+    <article id="c3-topic-12" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I have a hard conversation coming and I'm dreading it</div>
+        <div class="topic-num">12 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        The client is rehearsing worst-case reactions instead of preparing their own message. Usually clearer with structure.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What is the one sentence you'd need them to hear?</li>
+          <li>What outcome do you actually want — and what would be acceptable?</li>
+          <li>What are you not saying, and why?</li>
+          <li>What are you assuming about how they'll respond — and how certain is that?</li>
+          <li>What would you regret not saying?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-42">Speaking Rehearsal</a>
+          <a href="#c2-tool-28">Circle of Control</a>
+          <a href="#c2-tool-26">Inner Critic vs Inner Mentor</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-13" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">There's a colleague / boss I can't work with</div>
+        <div class="topic-num">13 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        A stuck story — often years old — plus a fear that the client is the problem.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What does this person represent for you — beyond who they are?</li>
+          <li>What's the pattern between you? Who does what, when?</li>
+          <li>What's within your control here — and what isn't?</li>
+          <li>What would you do differently if you weren't afraid of the response?</li>
+          <li>What would peace with this look like — even without them changing?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-28">Circle of Control</a>
+          <a href="#c2-tool-25">Judgment Fear Map</a>
+          <a href="#c2-tool-42">Speaking Rehearsal</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-14" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I don't set boundaries. I say yes to everything</div>
+        <div class="topic-num">14 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Usually about being liked, being needed, or being seen as reliable — and a fear of what "no" would cost.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What do you think will happen if you say no?</li>
+          <li>Who taught you that saying no wasn't safe?</li>
+          <li>What is saying yes actually costing you?</li>
+          <li>Where in your body do you feel a "no" before you override it?</li>
+          <li>What's one boundary you'd like to hold this week?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-28">Circle of Control</a>
+          <a href="#c2-tool-42">Speaking Rehearsal</a>
+          <span class="notool">Boundaries toolkit (Ch IV planned)</span>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Watch for</span>
+        Chronic over-giving that has roots in earlier trauma — refer to therapy alongside coaching.
+      </div>
+    </article>
+
+    <article id="c3-topic-15" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm not being heard in this room</div>
+        <div class="topic-num">15 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Sometimes a real dynamic; sometimes the client is speaking in a way that hides the point. Both are worth checking.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What specifically are you trying to say — in one sentence?</li>
+          <li>How do you usually enter the conversation? What tone, what opening?</li>
+          <li>Who <em>does</em> get heard in that room, and what do they do differently?</li>
+          <li>Is this about being heard, or being agreed with?</li>
+          <li>What would landing look like — for them, not just for you?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-22">One-Core-Message Exercise</a>
+          <a href="#c2-tool-16">Personal Positioning Statement</a>
+          <a href="#c2-tool-42">Speaking Rehearsal</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-16" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I want to say no more often — I just don't know how</div>
+        <div class="topic-num">16 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        The client already knows how — they know the words. What's missing is permission and tolerance for the other person's reaction.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What would you say no to right now if there were no cost?</li>
+          <li>What is the smallest, lowest-stakes no you could practise this week?</li>
+          <li>What are you afraid will happen if you say it?</li>
+          <li>What would a graceful no sound like in your voice?</li>
+          <li>What's the yes you're protecting by saying no?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-40">Exposure Ladder</a>
+          <a href="#c2-tool-42">Speaking Rehearsal</a>
+          <a href="#c2-tool-29">Rejection Rehearsal</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-17" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I need to give someone hard feedback and I keep putting it off</div>
+        <div class="topic-num">17 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Care about the person mixed with fear of the moment. Usually the delay is worse than the conversation.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What is the one thing they most need to hear?</li>
+          <li>What are you protecting them (and yourself) from?</li>
+          <li>What does their growth look like if you say it well?</li>
+          <li>What would you want, if you were them?</li>
+          <li>When and where would you actually do this?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-22">One-Core-Message Exercise</a>
+          <a href="#c2-tool-42">Speaking Rehearsal</a>
+          <a href="#c2-tool-28">Circle of Control</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-18" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I might have to let someone go and I feel terrible</div>
+        <div class="topic-num">18 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        The right decision meeting genuine care. The feeling is proportionate; it doesn't need to change the decision.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>Is the decision made, or are you still deciding?</li>
+          <li>What have you already tried, and what's left?</li>
+          <li>What would be true for them if you kept them and it wasn't working?</li>
+          <li>How can you make this conversation as clean and dignified as possible?</li>
+          <li>What support do you need before, during, and after?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-28">Circle of Control</a>
+          <a href="#c2-tool-42">Speaking Rehearsal</a>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Coach's boundary</span>
+        Legal, HR and process advice is out of scope — refer them to HR or an employment specialist for the mechanics.
+      </div>
+    </article>
+  </section>
+
+  <!-- ================ PART IV — LEADERSHIP ================ -->
+  <section id="c3-part-leadership" class="part">
+    <div class="part-head">
+      <div class="part-num">IV</div>
+      <div>
+        <div class="part-kicker">Category four</div>
+        <h2 class="part-title">Leadership &amp; management</h2>
+      </div>
+    </div>
+
+    <article id="c3-topic-19" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm doing the work but I'm not being seen as a leader</div>
+        <div class="topic-num">19 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        A gap between operational excellence and visible strategic contribution. Often a positioning problem, not a competence one.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What does "being seen as a leader" look like — concretely, in this organisation?</li>
+          <li>Who <em>is</em> seen that way, and what do they do that you don't?</li>
+          <li>What are you doing that only you can do?</li>
+          <li>What are you doing that quietly de-positions you?</li>
+          <li>Which relationships would move the needle most?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-3">Visibility Baseline</a>
+          <a href="#c2-tool-15">Audience–Problem–Value Map</a>
+          <a href="#c2-tool-52">Visibility-to-Opportunity Map</a>
+          <a href="#c2-tool-56">Relationship-Building Tracker</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-20" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm leading through a lot of change and it's exhausting</div>
+        <div class="topic-num">20 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        The client is carrying the emotional weight of a change they didn't fully choose — and often has no one to be a leader <em>to</em>.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What's the change actually about — beyond what's stated?</li>
+          <li>Where are <em>you</em> in this change — resistant, ahead, in between?</li>
+          <li>What does your team need from you they're not asking for?</li>
+          <li>What's the story you're telling about this change? Is it the one you want?</li>
+          <li>Who's holding <em>you</em> right now?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-2">Energy Audit</a>
+          <a href="#c2-tool-28">Circle of Control</a>
+          <span class="notool">Leading change toolkit (Ch IV planned)</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-21" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">My team isn't performing and I don't know why</div>
+        <div class="topic-num">21 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Often: unclear contract with the team, avoided conversations, or the client absorbing performance instead of naming it.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What does "not performing" mean — specifically, in observable terms?</li>
+          <li>What have they explicitly agreed to that isn't happening?</li>
+          <li>What conversations have you had with each person about this?</li>
+          <li>What might they say about you as a manager right now?</li>
+          <li>What are you avoiding?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c0-tool-2">Relationship Contract Checklist</a>
+          <a href="#c0-tool-35">Group Coaching Contract</a>
+          <a href="#c2-tool-28">Circle of Control</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-22" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I know I need to delegate more — I just can't</div>
+        <div class="topic-num">22 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Identity attachment to the doing, distrust that others will do it right, or a martyr pattern being reinforced by the organisation.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What are you afraid will happen if you let go?</li>
+          <li>What are you holding onto because it makes you feel useful?</li>
+          <li>What would need to be true for you to trust it done differently?</li>
+          <li>What is not-delegating costing your team's growth?</li>
+          <li>What is the smallest thing you could delegate this week?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-2">Energy Audit</a>
+          <a href="#c2-tool-28">Circle of Control</a>
+          <a href="#c2-tool-40">Exposure Ladder</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-23" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I need more executive presence — I get told I'm too junior in the room</div>
+        <div class="topic-num">23 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        "Presence" is usually a bundle of specific behaviours: concise language, longer silences, framing at altitude, holding a room's attention. Learnable.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What specifically has been said to you? Whose words?</li>
+          <li>When have you already had presence in a room? What was different?</li>
+          <li>What do you do when you feel out of your depth in front of seniors?</li>
+          <li>What would you say if you spoke only when you had something to add?</li>
+          <li>Whose presence do you admire — and what do they actually do?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-16">Personal Positioning Statement</a>
+          <a href="#c2-tool-22">One-Core-Message Exercise</a>
+          <a href="#c2-tool-42">Speaking Rehearsal</a>
+          <a href="#c2-tool-2">Confidence Context Map</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================ PART V — PURPOSE ================ -->
+  <section id="c3-part-purpose" class="part">
+    <div class="part-head">
+      <div class="part-num">V</div>
+      <div>
+        <div class="part-kicker">Category five</div>
+        <h2 class="part-title">Purpose, meaning &amp; mid-life</h2>
+      </div>
+    </div>
+
+    <article id="c3-topic-24" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">Everything looks good from the outside — but it feels empty</div>
+        <div class="topic-num">24 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        External definitions of success achieved, internal ones untended. Often guilt about "not being grateful enough".
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>Whose definition of success have you been living?</li>
+          <li>What are you allowed to want, even now?</li>
+          <li>When did you last feel really alive at work?</li>
+          <li>What would you have to admit to yourself for this to change?</li>
+          <li>What are you afraid it would cost to want something different?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-1">Current Reality Mapping</a>
+          <a href="#c1-tool-3">Wheel of Career</a>
+          <a href="#c1-tool-4">Working / Not Working / Missing</a>
+          <span class="notool">External vs Internal Success (Ch III planned)</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-25" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I don't know what my values are anymore</div>
+        <div class="topic-num">25 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Life stage change, a betrayal of values that hasn't been named, or old values that no longer fit but haven't been replaced.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>When have you felt most in integrity in the last year?</li>
+          <li>When have you felt most out of it?</li>
+          <li>What would you defend if it came under attack?</li>
+          <li>What values did you inherit? Which are still yours?</li>
+          <li>What would you want said about you in five years?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-4">Working / Not Working / Missing</a>
+          <span class="notool">Values Card Sort (Ch III planned)</span>
+          <span class="notool">Peak Experience Reflection (Ch III planned)</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-26" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I want more meaning in my work</div>
+        <div class="topic-num">26 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Often: the meaning is available in the current role but not being noticed, or the client conflates "meaning" with "big change" when small re-design would do it.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What part of your current work already means something to you?</li>
+          <li>What kind of meaning are you looking for — contribution, craft, community, cause?</li>
+          <li>What could you change without leaving?</li>
+          <li>Who else benefits from what you do, and do you let yourself see it?</li>
+          <li>What's the smallest experiment in meaning you could run this month?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-2">Energy Audit</a>
+          <span class="notool">Ikigai-Inspired Exploration (Ch III planned)</span>
+          <span class="notool">Job Crafting (Ch III planned)</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-27" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm in that mid-life "is this all?" thing</div>
+        <div class="topic-num">27 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        A real developmental threshold — half-time. The old story has run; the new one hasn't yet arrived. Not a crisis, a reassessment.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What has fallen off the list of things you care about?</li>
+          <li>What's on the list now that wasn't ten years ago?</li>
+          <li>What do you want the second half to be about?</li>
+          <li>What are you afraid it would cost to want it?</li>
+          <li>What have you been outgrowing without naming?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-3">Wheel of Career</a>
+          <span class="notool">Success Redefinition (Ch III planned)</span>
+          <span class="notool">Three Future Selves (Ch IV planned)</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================ PART VI — PERFORMANCE ================ -->
+  <section id="c3-part-performance" class="part">
+    <div class="part-head">
+      <div class="part-num">VI</div>
+      <div>
+        <div class="part-kicker">Category six</div>
+        <h2 class="part-title">Performance &amp; focus</h2>
+      </div>
+    </div>
+
+    <article id="c3-topic-28" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm completely overwhelmed</div>
+        <div class="topic-num">28 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        The list is real, but the overwhelm is usually about a specific unmade decision the client has been avoiding.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>If we had one hour, what one thing would move the most?</li>
+          <li>What are you holding that isn't yours to hold?</li>
+          <li>What decision, if you made it, would drop several things off the list?</li>
+          <li>What's on the list because it should be there, versus because it matters?</li>
+          <li>What have you been trying to do that no human could do?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-4">Working / Not Working / Missing</a>
+          <a href="#c1-tool-2">Energy Audit</a>
+          <a href="#c2-tool-28">Circle of Control</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-29" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I can't focus on anything anymore</div>
+        <div class="topic-num">29 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Could be environment, overload, or avoidance of the thing that actually matters. Sometimes it's grief or low-level burnout.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>When did the focus start slipping?</li>
+          <li>What can you still focus on? What's different about it?</li>
+          <li>Is this everything, or is there one specific thing you're avoiding?</li>
+          <li>What are you asking yourself to do that doesn't fit your brain?</li>
+          <li>What would help you find 90 protected minutes tomorrow?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-2">Energy Audit</a>
+          <a href="#c2-tool-47">Friction Reduction Audit</a>
+          <a href="#c2-tool-46">Weekly Visibility Rhythm</a>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Refer out if</span>
+        Focus loss is <strong>sudden and severe, or accompanied by low mood</strong> — consider GP or therapy. Also worth exploring adult ADHD screening if lifelong.
+      </div>
+    </article>
+
+    <article id="c3-topic-30" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I keep procrastinating on the thing that matters most</div>
+        <div class="topic-num">30 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Procrastination is almost always about fear, not laziness — fear of failure, of finishing, of being judged for the outcome.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What are you afraid will happen if you start?</li>
+          <li>What are you afraid will happen if you finish?</li>
+          <li>What would "the smallest first move" actually be — 15 minutes' worth?</li>
+          <li>What are you gaining by not starting?</li>
+          <li>What would you tell yourself if this were someone else's project?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-30">Perfectionism Audit</a>
+          <a href="#c2-tool-31">Minimum Viable Visibility</a>
+          <a href="#c2-tool-33">The 70 Percent Rule</a>
+          <a href="#c2-tool-34">Imperfect Action Experiment</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-31" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I don't know what to prioritise — everything feels urgent</div>
+        <div class="topic-num">31 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Missing clarity of purpose — with no top-level "what am I here to do?", everything defaults to urgent.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What do you actually get paid to do — in one sentence?</li>
+          <li>If you did only three things this quarter, which three?</li>
+          <li>What is urgent because it's loud, and what is important because it moves the work?</li>
+          <li>What would happen if you didn't do the bottom half of the list?</li>
+          <li>Whose priorities are you carrying that aren't yours?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-1">Current Reality Mapping</a>
+          <a href="#c2-tool-24">Topic Prioritisation Matrix</a>
+          <a href="#c2-tool-28">Circle of Control</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-32" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I just have too much on and there's no room to breathe</div>
+        <div class="topic-num">32 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Often: an unwillingness to disappoint someone, combined with a false belief that "next week will be quieter".
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What have you said yes to that you'd say no to today?</li>
+          <li>What can be delegated, deferred, or dropped — this week?</li>
+          <li>Who would you need to disappoint to protect your capacity?</li>
+          <li>What is the story you tell about "when things calm down"?</li>
+          <li>What would 20% less on the plate make possible?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-2">Energy Audit</a>
+          <a href="#c2-tool-47">Friction Reduction Audit</a>
+          <a href="#c2-tool-28">Circle of Control</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================ PART VII — WELLBEING ================ -->
+  <section id="c3-part-wellbeing" class="part">
+    <div class="part-head">
+      <div class="part-num">VII</div>
+      <div>
+        <div class="part-kicker">Category seven</div>
+        <h2 class="part-title">Wellbeing &amp; burnout</h2>
+      </div>
+    </div>
+
+    <article id="c3-topic-33" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I think I'm burnt out</div>
+        <div class="topic-num">33 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        The three classic signs: exhaustion that rest doesn't fix, cynicism about the work, and reduced sense of effectiveness. Real, and not solvable by "trying harder".
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>How long has this been building — really?</li>
+          <li>What have you been overriding? What signals did you dismiss?</li>
+          <li>What does rest currently look like for you — and is it actually restorative?</li>
+          <li>What is non-negotiable, and what is only feeling non-negotiable?</li>
+          <li>What are you protecting by not stopping?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-2">Energy Audit</a>
+          <a href="#c1-tool-1">Current Reality Mapping</a>
+          <a href="#c2-tool-28">Circle of Control</a>
+          <a href="#c2-tool-45">Minimum Consistency Plan</a> <span class="notool">(recovery version)</span>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Refer out if</span>
+        Symptoms include <strong>persistent hopelessness, physical symptoms, or inability to function</strong>. Coaching supports; a GP and/or therapist may need to be alongside.
+      </div>
+    </article>
+
+    <article id="c3-topic-34" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm anxious about work all the time</div>
+        <div class="topic-num">34 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        A specific unresolved thing plus a general sense of being under-resourced. Sometimes an environment issue in coach's clothing.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What specifically are you anxious about? (Not "everything" — the specific thing.)</li>
+          <li>When did this start? What changed?</li>
+          <li>Is the anxiety telling you something true about the situation?</li>
+          <li>What's within your control to change this week?</li>
+          <li>What support are you not currently using?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-28">Circle of Control</a>
+          <a href="#c2-tool-25">Judgment Fear Map</a>
+          <a href="#c1-tool-2">Energy Audit</a>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Refer out if</span>
+        Anxiety is <strong>generalised, persistent, or affecting sleep, appetite, or safety</strong>. That's a therapist or GP conversation — not primary coaching material.
+      </div>
+    </article>
+
+    <article id="c3-topic-35" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I can't switch off — work is in my head all evening</div>
+        <div class="topic-num">35 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Ambient uncertainty (unfinished decisions, difficult conversations, over-identification with work as identity).
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What are you still trying to figure out when you're not at work?</li>
+          <li>What decision is your head still processing that you haven't made?</li>
+          <li>What did "off" used to look like for you — and when did it last happen?</li>
+          <li>What's the smallest boundary you could actually keep this week?</li>
+          <li>Who are you when you're not at work?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-2">Energy Audit</a>
+          <a href="#c2-tool-46">Weekly Visibility Rhythm</a>
+          <a href="#c2-tool-28">Circle of Control</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-36" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm losing sleep over this</div>
+        <div class="topic-num">36 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Usually a specific unresolved event or relationship — the body is asking for a conversation the mind has been avoiding.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What specifically are you awake with at 3am?</li>
+          <li>What conversation have you been meaning to have?</li>
+          <li>What action have you been meaning to take?</li>
+          <li>If you dealt with the one thing, would the rest quieten?</li>
+          <li>What would let you sleep tonight, even if nothing were resolved?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c2-tool-28">Circle of Control</a>
+          <a href="#c2-tool-42">Speaking Rehearsal</a>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Refer out if</span>
+        Insomnia is <strong>chronic (weeks+), or accompanied by physical symptoms</strong>. GP first.
+      </div>
+    </article>
+
+    <article id="c3-topic-37" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm grieving something — a role, a colleague, an old self</div>
+        <div class="topic-num">37 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Real grief, often unspoken because it doesn't fit the professional context. Loss of identity, opportunity, colleague, or the future you thought you were building.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What have you lost — and can you name it out loud?</li>
+          <li>What does it deserve, that you haven't given it?</li>
+          <li>Who else knows you're grieving this?</li>
+          <li>What would honour what was, before moving on?</li>
+          <li>What are you not letting yourself want yet?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-4">Working / Not Working / Missing</a>
+          <a href="#c2-tool-2">Confidence Context Map</a>
+        </div>
+      </div>
+      <div class="topic-refer"><span class="topic-label">Refer out if</span>
+        Grief is <strong>from a bereavement, or is complex/traumatic</strong>. Grief counselling and coaching can run alongside; don't try to do therapist work.
+      </div>
+    </article>
+  </section>
+
+  <!-- ================ PART VIII — TRANSITIONS ================ -->
+  <section id="c3-part-transitions" class="part">
+    <div class="part-head">
+      <div class="part-num">VIII</div>
+      <div>
+        <div class="part-kicker">Category eight</div>
+        <h2 class="part-title">Life transitions</h2>
+      </div>
+    </div>
+
+    <article id="c3-topic-38" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">Something big has just changed in my life</div>
+        <div class="topic-num">38 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        A discontinuity that reveals which parts of the client's identity were structural and which were scaffolding.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What has actually happened, in a sentence?</li>
+          <li>What does this change about how you spend your time, your money, your energy?</li>
+          <li>Who are you in this new picture that you weren't in the old one?</li>
+          <li>What of the old still fits, and what needs to go?</li>
+          <li>What's the first small decision that would give you a foothold?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-1">Current Reality Mapping</a>
+          <a href="#c1-tool-4">Working / Not Working / Missing</a>
+          <a href="#c2-tool-2">Confidence Context Map</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-39" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">I'm about to become a parent and I don't know what happens to my career</div>
+        <div class="topic-num">39 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Identity in flux mixed with practical worry mixed with social stories about what parents "should" want. All three deserve air.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What do <em>you</em> actually want — separated from what you think you should want?</li>
+          <li>What's non-negotiable? What is genuinely up for change?</li>
+          <li>Who models this transition well to you? Who models it badly?</li>
+          <li>What's the conversation you need to have with your partner / manager / self?</li>
+          <li>What would you like to have decided, and by when?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-3">Wheel of Career</a>
+          <a href="#c1-tool-4">Working / Not Working / Missing</a>
+          <a href="#c2-tool-42">Speaking Rehearsal</a>
+        </div>
+      </div>
+    </article>
+
+    <article id="c3-topic-40" class="topic">
+      <header class="topic-header">
+        <div class="topic-quote">The kids have left home and I don't know what my life is for now</div>
+        <div class="topic-num">40 / 40</div>
+      </header>
+      <div class="topic-block topic-underneath"><span class="topic-label">Often underneath</span>
+        Reclaimed time meeting an identity built around a role that has ended. Often also: a marriage that hasn't been the primary focus for years.
+      </div>
+      <div class="topic-block topic-questions"><span class="topic-label">Open with</span>
+        <ul>
+          <li>What used to matter to you before the parenting years — and does any of it still?</li>
+          <li>What are you now free to want that you weren't before?</li>
+          <li>What's the story you've been telling about "this is my role"?</li>
+          <li>What relationship needs re-contracting now (partner, work, self)?</li>
+          <li>If the next chapter had a title, what might it be?</li>
+        </ul>
+      </div>
+      <div class="topic-block topic-tools"><span class="topic-label">Reach for</span>
+        <div class="tools-list">
+          <a href="#c1-tool-3">Wheel of Career</a>
+          <a href="#c1-tool-4">Working / Not Working / Missing</a>
+          <span class="notool">Success Redefinition (Ch III planned)</span>
+          <span class="notool">Three Future Selves (Ch IV planned)</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CLOSE -->
+  <section id="c3-section-close" class="close">
+    <div class="section-head">
+      <span class="section-num">Closing the section</span>
+      <h2 class="section-title">How to use this chapter well</h2>
+      <p class="section-lede">
+        Client Topics is a routing layer, not a script. The client's real work is
+        rarely the first topic they name — treat these entries as a way to open
+        the door, not a diagnosis.
+      </p>
+    </div>
+
+    <div style="max-width:40rem;">
+      <p style="font-family:var(--serif);font-size:1rem;line-height:1.55;color:var(--ink)">
+        Read the topic. Note the underneath. Ask two of the questions
+        (not all five). Reach for one tool. Contract with the client
+        before you take anything further. And always: if the presenting
+        issue is bigger than coaching, refer with respect — coaching runs
+        <em>alongside</em> therapy, medicine and specialist advice, not instead of them.
+      </p>
+    </div>
+
+    <div class="journey" style="margin-top:2.5rem;" aria-label="Where this chapter sits">
+      <p class="journey-title">The manual · you are here</p>
+      <div class="journey-row">
+        <div class="journey-cell"><span class="num">0.</span>Contracting</div>
+        <div class="journey-cell"><span class="num">I.</span>Understanding the stuckness</div>
+        <div class="journey-cell"><span class="num">II.</span>Confidence &amp; visibility</div>
+        <div class="journey-cell current"><span class="num">T.</span>Client Topics · field reference</div>
+      </div>
+    </div>
+  </section>
+
+
+  </article>
 </main>
 
 <div class="kbd-overlay" id="kbdOverlay" aria-hidden="true" role="dialog" aria-label="Keyboard shortcuts">
@@ -5518,8 +6861,9 @@
     const hash = location.hash;
     let ch = null;
     if (hash.startsWith('#c0-') || hash === '#chapter-0') ch = '0';
-    else if (hash.startsWith('#c2-') || hash === '#chapter-2') ch = '2';
     else if (hash.startsWith('#c1-') || hash === '#chapter-1') ch = '1';
+    else if (hash.startsWith('#c2-') || hash === '#chapter-2') ch = '2';
+    else if (hash.startsWith('#c3-') || hash === '#chapter-3') ch = '3';
     else ch = localStorage.getItem(CHAPTER_KEY) || '0';
     setChapter(ch, { scroll: false, hash: false });
     // If URL points to a specific target, scroll to it after chapter is shown
@@ -5543,6 +6887,7 @@
     if (sel.startsWith('#c0-')) setChapter('0', { scroll: false });
     else if (sel.startsWith('#c1-')) setChapter('1', { scroll: false });
     else if (sel.startsWith('#c2-')) setChapter('2', { scroll: false });
+    else if (sel.startsWith('#c3-')) setChapter('3', { scroll: false });
     const target = document.querySelector(sel);
     if (!target) return;
     // give browser a tick for chapter to become visible
@@ -5569,7 +6914,7 @@
   });
 
   // -------- Command palette (search everything) --------
-  const CH_LABELS = { '0': '0 · Contracting', '1': 'I · The Stuckness', '2': 'II · Confidence & Visibility' };
+  const CH_LABELS = { '0': '0 · Contracting', '1': 'I · The Stuckness', '2': 'II · Confidence & Visibility', '3': 'T · Client Topics' };
   const INDEX = [];
   document.querySelectorAll('.chapter').forEach(chapter => {
     const chNum = chapter.dataset.chapter;
@@ -5586,6 +6931,21 @@
       const title = part.querySelector('.part-title')?.textContent.trim();
       const kicker = part.querySelector('.part-kicker')?.textContent.trim() || '';
       if (part.id && title) INDEX.push({ type: 'part', chapter: chNum, title: title, subtitle: kicker, crumb: chLabel, href: '#' + part.id });
+    });
+    // Topic cards (Chapter T)
+    chapter.querySelectorAll('.topic').forEach(topic => {
+      const q = topic.querySelector('.topic-quote')?.textContent.trim();
+      const partName = topic.closest('.part')?.querySelector('.part-title')?.textContent.trim();
+      if (topic.id && q) {
+        INDEX.push({
+          type: 'topic',
+          chapter: chNum,
+          title: '"' + q + '"',
+          subtitle: partName ? 'Client topic · ' + partName : 'Client topic',
+          crumb: chLabel + (partName ? ' · ' + partName : ''),
+          href: '#' + topic.id
+        });
+      }
     });
     // Tools
     chapter.querySelectorAll('.tool').forEach(tool => {
@@ -5616,8 +6976,8 @@
     q = q.trim().toLowerCase();
     if (!q) return INDEX.slice();
     const tokens = q.split(/\s+/);
-    // score = number of tokens matched; higher first; tool > part > phrase > section > chapter
-    const typeOrder = { tool: 0, part: 1, section: 2, phrase: 3, chapter: 4 };
+    // score = number of tokens matched; higher first; tool/topic > part > phrase > section > chapter
+    const typeOrder = { tool: 0, topic: 0, part: 1, section: 2, phrase: 3, chapter: 4 };
     return INDEX
       .map(item => {
         const hay = (item.title + ' ' + (item.subtitle || '') + ' ' + item.crumb).toLowerCase();
@@ -5639,10 +6999,10 @@
       return;
     }
     // Group by chapter
-    const groups = { '0': [], '1': [], '2': [] };
+    const groups = { '0': [], '1': [], '2': [], '3': [] };
     currentResults.forEach(r => groups[r.chapter].push(r));
     let html = '';
-    ['0','1','2'].forEach(ch => {
+    ['0','1','2','3'].forEach(ch => {
       if (!groups[ch] || !groups[ch].length) return;
       html += '<div class="palette-group">' + CH_LABELS[ch] + '</div>';
       groups[ch].forEach((item, i) => {
@@ -5836,10 +7196,15 @@
       '4':'#c2-part-positioning','5':'#c2-part-message','6':'#c2-part-judgment',
       '7':'#c2-part-perfectionism','8':'#c2-part-exposure','9':'#c2-part-consistency',
       'o':'#c2-part-opportunity','d':'#c2-section-diag','q':'#c2-section-questions','c':'#c2-section-close'
+    },
+    '3': {
+      '1':'#c3-part-career','2':'#c3-part-confidence','3':'#c3-part-relationships',
+      '4':'#c3-part-leadership','5':'#c3-part-purpose','6':'#c3-part-performance',
+      '7':'#c3-part-wellbeing','8':'#c3-part-transitions','c':'#c3-section-close'
     }
   };
-  const CHAPTERS = ['0','1','2'];
-  const CHAPTER_LABELS = {'0':'0 · Contracting','1':'I · The Stuckness','2':'II · Confidence & Visibility'};
+  const CHAPTERS = ['0','1','2','3'];
+  const CHAPTER_LABELS = {'0':'0 · Contracting','1':'I · The Stuckness','2':'II · Confidence & Visibility','3':'T · Client Topics'};
   function stepChapter(delta) {
     const cur = activeChapter();
     const idx = CHAPTERS.indexOf(cur);
