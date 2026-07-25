@@ -833,6 +833,121 @@
   .kbd-card dd { margin: 0; color: var(--slate); }
   .kbd-card .close-hint { margin-top: 1.25rem; font-size: 0.78rem; color: var(--slate); text-align: center; }
 
+  /* -------- COMMAND PALETTE -------- */
+  .search-chip {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.35rem 0.6rem 0.35rem 0.75rem;
+    border: 1px solid var(--rule); border-radius: 999px;
+    background: var(--paper);
+    color: var(--slate); cursor: pointer;
+    font-family: var(--sans); font-size: 0.74rem; font-weight: 600;
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .search-chip:hover { color: var(--ink); border-color: var(--sienna); }
+  .search-chip .lens { color: var(--sienna); font-size: 0.95rem; line-height: 1; }
+  .search-chip kbd {
+    background: var(--paper-warm); border: 1px solid var(--rule);
+    border-radius: 2px; padding: 0.05rem 0.35rem;
+    font-family: var(--sans); font-size: 0.65rem; color: var(--slate); font-weight: 700;
+  }
+  @media (max-width: 640px) { .search-chip .search-label { display: none; } }
+
+  .palette {
+    position: fixed; inset: 0;
+    background: color-mix(in oklab, var(--ink) 55%, transparent);
+    display: none; justify-content: center; align-items: flex-start;
+    padding-top: 6vh; z-index: 250;
+  }
+  .palette.open { display: flex; }
+  .palette-card {
+    width: min(44rem, calc(100% - 2rem));
+    max-height: 80vh;
+    background: var(--paper);
+    border: 1px solid var(--rule); border-radius: 4px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.4);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .palette-search {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .palette-lens { font-size: 1.15rem; color: var(--sienna); line-height: 1; }
+  .palette-input {
+    flex: 1; border: 0; outline: 0; background: transparent;
+    font-family: var(--sans); font-size: 1rem; color: var(--ink);
+    padding: 0.15rem 0;
+  }
+  .palette-input::placeholder { color: var(--dust); }
+  .palette-results { overflow-y: auto; padding: 0.4rem 0 0.6rem; }
+  .palette-group {
+    padding: 0.7rem 1.1rem 0.35rem;
+    font-family: var(--sans); font-weight: 700;
+    font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--sienna);
+    position: sticky; top: 0;
+    background: color-mix(in oklab, var(--paper) 96%, transparent);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    z-index: 1;
+  }
+  .palette-item {
+    padding: 0.6rem 1.1rem;
+    cursor: pointer;
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 0.7rem; align-items: baseline;
+    border-left: 3px solid transparent;
+  }
+  .palette-item:hover { background: var(--paper-warm); }
+  .palette-item.selected {
+    background: var(--wheat-soft);
+    border-left-color: var(--sienna);
+  }
+  .palette-item-badge {
+    font-family: var(--sans); font-size: 0.6rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 700; color: var(--dust);
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--rule); border-radius: 2px;
+    white-space: nowrap;
+  }
+  .palette-item.type-tool    .palette-item-badge { color: var(--teal-deep); border-color: var(--teal-mid); }
+  .palette-item.type-part    .palette-item-badge { color: var(--sienna); border-color: var(--sienna); }
+  .palette-item.type-section .palette-item-badge { color: var(--slate); }
+  .palette-item.type-chapter .palette-item-badge { color: var(--ink); background: var(--wheat); border-color: var(--wheat); }
+  .palette-item-title {
+    font-family: var(--serif); font-size: 1rem; color: var(--ink);
+    line-height: 1.3;
+  }
+  .palette-item-title small {
+    display: block;
+    font-family: var(--sans); font-size: 0.74rem;
+    color: var(--slate); margin-top: 0.15rem;
+    text-transform: none; letter-spacing: 0;
+  }
+  .palette-item-crumb {
+    font-family: var(--sans); font-size: 0.7rem;
+    color: var(--slate); white-space: nowrap;
+  }
+  .palette-item.selected .palette-item-crumb { color: var(--sienna); font-weight: 700; }
+  .palette-empty {
+    padding: 2.25rem 1rem; text-align: center;
+    font-family: var(--serif); font-style: italic;
+    color: var(--slate);
+  }
+  .palette-hints {
+    padding: 0.55rem 1.1rem;
+    display: flex; gap: 1.1rem; flex-wrap: wrap;
+    border-top: 1px solid var(--rule);
+    background: var(--paper-warm);
+    font-family: var(--sans); font-size: 0.68rem; color: var(--slate);
+  }
+  .palette-hints kbd {
+    background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 2px; padding: 0.05rem 0.35rem;
+    font-family: var(--sans); font-size: 0.64rem; color: var(--ink); font-weight: 700;
+  }
+
   /* -------- TOAST -------- */
   .toast {
     position: fixed; bottom: 1.25rem; left: 50%;
@@ -895,6 +1010,11 @@
     </a>
   </nav>
   <div class="topbar-tools">
+    <button class="search-chip" id="paletteBtn" title="Search anything (/ or Cmd/Ctrl+K)">
+      <span class="lens">⌕</span>
+      <span class="search-label">Search</span>
+      <kbd>/</kbd>
+    </button>
     <button class="topbar-btn" id="sessionBtn" title="Session mode (S)">Session</button>
     <button class="topbar-btn" id="themeBtn"   title="Theme (T)">Theme</button>
     <button class="topbar-btn" onclick="window.print()" title="Print (P)">Print</button>
@@ -982,7 +1102,7 @@
         <span class="eyebrow">Quick find &middot; in-session lookup</span>
         <h2>Right now, I need to…</h2>
       </div>
-      <div class="quickfind-help">Click a phrase to jump to the right tool. Press <kbd>/</kbd> to focus.</div>
+      <div class="quickfind-help">Click a phrase to jump — or press <kbd>/</kbd> to search across every chapter.</div>
     </div>
     <div class="quickfind-chips">
       <button class="chip" data-jump="#c0-tool-2">Open the first paid session <small>Relationship</small></button>
@@ -2442,7 +2562,7 @@
         <h2>When the client says…</h2>
       </div>
       <div class="quickfind-help">
-        Click a phrase to jump to the right tool. Press <kbd>/</kbd> to focus, <kbd>?</kbd> for all shortcuts.
+        Click a phrase to jump — or press <kbd>/</kbd> to search across every chapter, <kbd>?</kbd> for all shortcuts.
       </div>
     </div>
     <div class="quickfind-chips">
@@ -3168,7 +3288,7 @@
         <h2>When the client says…</h2>
       </div>
       <div class="quickfind-help">
-        Click a phrase to jump to the right tool. Press <kbd>/</kbd> to focus, <kbd>?</kbd> for all shortcuts.
+        Click a phrase to jump — or press <kbd>/</kbd> to search across every chapter, <kbd>?</kbd> for all shortcuts.
       </div>
     </div>
     <div class="quickfind-chips">
@@ -5276,12 +5396,12 @@
   <div class="kbd-card">
     <h3>Keyboard shortcuts</h3>
     <dl>
+      <dt><kbd>/</kbd> or <kbd>⌘K</kbd></dt><dd>Search anything — every tool, part and section</dd>
       <dt><kbd>[</kbd> / <kbd>]</kbd></dt><dd>Previous / next chapter</dd>
       <dt><kbd>1</kbd>–<kbd>9</kbd>, <kbd>O</kbd></dt><dd>Jump between the active chapter's sections</dd>
       <dt><kbd>D</kbd></dt><dd>Jump to Diagnostic</dd>
       <dt><kbd>Q</kbd></dt><dd>Jump to Coaching Questions (Chapter I)</dd>
       <dt><kbd>C</kbd></dt><dd>Jump to Chapter Close</dd>
-      <dt><kbd>/</kbd></dt><dd>Focus Quick-Find chips</dd>
       <dt><kbd>S</kbd></dt><dd>Toggle Session mode</dd>
       <dt><kbd>T</kbd></dt><dd>Toggle theme (light · dark)</dd>
       <dt><kbd>P</kbd></dt><dd>Print</dd>
@@ -5289,6 +5409,24 @@
       <dt><kbd>Esc</kbd></dt><dd>Close overlays</dd>
     </dl>
     <p class="close-hint">Click anywhere or press <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+
+<div class="palette" id="palette" role="dialog" aria-label="Command palette" aria-hidden="true">
+  <div class="palette-card">
+    <div class="palette-search">
+      <span class="palette-lens">⌕</span>
+      <input class="palette-input" id="paletteInput" type="text"
+             placeholder="Search tools, parts, sections, or a client phrase…"
+             autocomplete="off" spellcheck="false" aria-label="Search"/>
+    </div>
+    <div class="palette-results" id="paletteResults"></div>
+    <div class="palette-hints">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> jump</span>
+      <span><kbd>esc</kbd> close</span>
+      <span><kbd>/</kbd> or <kbd>⌘K</kbd> anywhere to open</span>
+    </div>
   </div>
 </div>
 
@@ -5389,6 +5527,139 @@
     const el = document.querySelector(a.getAttribute('href'));
     if (el) io.observe(el);
   });
+
+  // -------- Command palette (search everything) --------
+  const CH_LABELS = { '0': '0 · Contracting', '1': 'I · The Stuckness', '2': 'II · Confidence & Visibility' };
+  const INDEX = [];
+  document.querySelectorAll('.chapter').forEach(chapter => {
+    const chNum = chapter.dataset.chapter;
+    const chLabel = CH_LABELS[chNum] || 'Chapter ' + chNum;
+    INDEX.push({ type: 'chapter', chapter: chNum, title: chLabel, crumb: 'Cover', href: '#chapter-' + chNum });
+    // Sections at the chapter level (framing, diag, questions, close)
+    chapter.querySelectorAll(':scope > section').forEach(sec => {
+      if (!sec.id) return;
+      const t = sec.querySelector('.section-head .section-title');
+      if (t) INDEX.push({ type: 'section', chapter: chNum, title: t.textContent.trim(), crumb: chLabel, href: '#' + sec.id });
+    });
+    // Parts
+    chapter.querySelectorAll('.part').forEach(part => {
+      const title = part.querySelector('.part-title')?.textContent.trim();
+      const kicker = part.querySelector('.part-kicker')?.textContent.trim() || '';
+      if (part.id && title) INDEX.push({ type: 'part', chapter: chNum, title: title, subtitle: kicker, crumb: chLabel, href: '#' + part.id });
+    });
+    // Tools
+    chapter.querySelectorAll('.tool').forEach(tool => {
+      const name = tool.querySelector('.tool-name')?.textContent.trim();
+      const kicker = tool.querySelector('.tool-kicker')?.textContent.trim() || '';
+      const idx = tool.querySelector('.tool-index')?.textContent.trim() || '';
+      const partName = tool.closest('.part')?.querySelector('.part-title')?.textContent.trim();
+      if (tool.id && name) {
+        const crumb = chLabel + (partName ? ' · ' + partName : '');
+        INDEX.push({ type: 'tool', chapter: chNum, title: name, subtitle: (idx ? 'Tool ' + idx.replace('.', '') + ' · ' : '') + kicker, crumb: crumb, href: '#' + tool.id });
+      }
+    });
+    // Quickfind chips as phrase entries
+    chapter.querySelectorAll('.quickfind-chips .chip[data-jump]').forEach(chip => {
+      const label = chip.querySelector('small')?.textContent.trim() || '';
+      const text = chip.childNodes[0]?.textContent.trim() || chip.textContent.trim();
+      INDEX.push({ type: 'phrase', chapter: chNum, title: '"' + text + '"', subtitle: label ? 'Client phrase · jumps to ' + label : 'Client phrase', crumb: chLabel, href: chip.getAttribute('data-jump') });
+    });
+  });
+
+  const palette = document.getElementById('palette');
+  const paletteInput = document.getElementById('paletteInput');
+  const paletteResults = document.getElementById('paletteResults');
+  let selectedIdx = 0;
+  let currentResults = [];
+
+  function filterIndex(q) {
+    q = q.trim().toLowerCase();
+    if (!q) return INDEX.slice();
+    const tokens = q.split(/\s+/);
+    // score = number of tokens matched; higher first; tool > part > phrase > section > chapter
+    const typeOrder = { tool: 0, part: 1, section: 2, phrase: 3, chapter: 4 };
+    return INDEX
+      .map(item => {
+        const hay = (item.title + ' ' + (item.subtitle || '') + ' ' + item.crumb).toLowerCase();
+        const matched = tokens.every(t => hay.includes(t));
+        if (!matched) return null;
+        // Bonus if the query starts the title
+        const starts = item.title.toLowerCase().startsWith(tokens[0]) ? 1 : 0;
+        return { item, score: starts * 10 - typeOrder[item.type] };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score)
+      .map(x => x.item);
+  }
+
+  function renderPalette(q) {
+    currentResults = filterIndex(q).slice(0, 60);
+    if (!currentResults.length) {
+      paletteResults.innerHTML = '<div class="palette-empty">No matches. Try another word.</div>';
+      return;
+    }
+    // Group by chapter
+    const groups = { '0': [], '1': [], '2': [] };
+    currentResults.forEach(r => groups[r.chapter].push(r));
+    let html = '';
+    ['0','1','2'].forEach(ch => {
+      if (!groups[ch] || !groups[ch].length) return;
+      html += '<div class="palette-group">' + CH_LABELS[ch] + '</div>';
+      groups[ch].forEach((item, i) => {
+        const idx = currentResults.indexOf(item);
+        const badge = item.type.charAt(0).toUpperCase() + item.type.slice(1);
+        html += '<div class="palette-item type-' + item.type + '" data-idx="' + idx + '" data-href="' + item.href + '">' +
+                '<span class="palette-item-badge">' + badge + '</span>' +
+                '<span class="palette-item-title">' + item.title +
+                  (item.subtitle ? '<small>' + item.subtitle + '</small>' : '') +
+                '</span>' +
+                '<span class="palette-item-crumb">' + item.crumb + '</span>' +
+                '</div>';
+      });
+    });
+    paletteResults.innerHTML = html;
+    updatePaletteSelection();
+  }
+
+  function updatePaletteSelection() {
+    const items = paletteResults.querySelectorAll('.palette-item');
+    items.forEach(el => el.classList.remove('selected'));
+    const sel = paletteResults.querySelector('.palette-item[data-idx="' + selectedIdx + '"]');
+    if (sel) {
+      sel.classList.add('selected');
+      sel.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function openPalette() {
+    palette.classList.add('open');
+    palette.setAttribute('aria-hidden', 'false');
+    paletteInput.value = '';
+    selectedIdx = 0;
+    renderPalette('');
+    requestAnimationFrame(() => paletteInput.focus());
+  }
+  function closePalette() {
+    palette.classList.remove('open');
+    palette.setAttribute('aria-hidden', 'true');
+  }
+
+  paletteInput.addEventListener('input', e => { selectedIdx = 0; renderPalette(e.target.value); });
+  paletteInput.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (currentResults.length) { selectedIdx = Math.min(selectedIdx + 1, currentResults.length - 1); updatePaletteSelection(); } }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (currentResults.length) { selectedIdx = Math.max(selectedIdx - 1, 0); updatePaletteSelection(); } }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      const item = currentResults[selectedIdx];
+      if (item) { closePalette(); jumpTo(item.href); }
+    } else if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
+  });
+  paletteResults.addEventListener('click', e => {
+    const el = e.target.closest('.palette-item');
+    if (el) { const href = el.dataset.href; closePalette(); jumpTo(href); }
+  });
+  palette.addEventListener('click', e => { if (e.target === palette) closePalette(); });
+  document.getElementById('paletteBtn').addEventListener('click', openPalette);
 
   // -------- Toast --------
   const toast = document.getElementById('toast');
@@ -5537,6 +5808,10 @@
     showToast(CHAPTER_LABELS[next]);
   }
   document.addEventListener('keydown', (e) => {
+    // Cmd/Ctrl+K opens palette from anywhere (even inside inputs)
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); openPalette(); return;
+    }
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -5552,8 +5827,7 @@
       case 'Escape': kbd.classList.remove('open'); return;
       case '/':
         e.preventDefault();
-        const firstChip = document.querySelector('.chapter.active .quickfind-chips .chip');
-        if (firstChip) { firstChip.scrollIntoView({ behavior: 'smooth', block: 'center' }); firstChip.focus(); }
+        openPalette();
         return;
     }
     // Chapter-relative jumps
